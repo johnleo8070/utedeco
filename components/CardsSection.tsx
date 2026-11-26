@@ -1,10 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
-import { fadeUpVariants, containerVariants } from '@/lib/animations'
 
 interface Card {
   id: string
@@ -38,66 +36,41 @@ export function CardsSection({
   }
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
-        >
+        <div className="text-center mb-12 md:mb-16">
           {subtitle && (
-            <motion.p
-              variants={fadeUpVariants}
-              custom={0}
-              className="text-secondary font-semibold mb-2"
-            >
+            <p className="text-secondary font-semibold mb-2">
               {subtitle}
-            </motion.p>
+            </p>
           )}
-          <motion.h2
-            variants={fadeUpVariants}
-            custom={1}
-            className="text-4xl md:text-5xl font-bold text-foreground mb-4"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             {title}
-          </motion.h2>
+          </h2>
           {description && (
-            <motion.p
-              variants={fadeUpVariants}
-              custom={2}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto"
-            >
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               {description}
-            </motion.p>
+            </p>
           )}
-        </motion.div>
+        </div>
 
         {/* Cards Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className={`grid gap-8 ${colsClass[cols]}`}
-        >
-          {cards.map((card, i) => (
-            <motion.div
+        <div className={`grid gap-8 ${colsClass[cols]}`}>
+          {cards.map((card) => (
+            <div
               key={card.id}
-              variants={fadeUpVariants}
-              custom={i}
-              whileHover={{ y: -8 }}
-              className="group"
+              className="group transition-transform duration-300 hover:-translate-y-2"
             >
-              <div className="h-full rounded-xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-xl transition-all duration-300">
+              <div className="h-full flex flex-col rounded-xl overflow-hidden bg-card border border-border shadow-sm hover:shadow-xl transition-all duration-300">
                 {/* Image */}
-                <div className="relative h-48 md:h-56 overflow-hidden bg-muted">
+                <div className="relative h-48 md:h-56 shrink-0 overflow-hidden bg-muted">
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    loading="eager"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {card.icon && (
@@ -108,7 +81,7 @@ export function CardsSection({
                 </div>
 
                 {/* Content */}
-                <div className="p-6 md:p-8 flex flex-col justify-between h-full">
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-1">
                   <div>
                     <h3 className="text-xl md:text-2xl font-bold text-card-foreground mb-3">
                       {card.title}
@@ -119,7 +92,7 @@ export function CardsSection({
                       <ul className="space-y-2 mb-6">
                         {card.features.map((feature, j) => (
                           <li key={j} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <span className="w-1.5 h-1.5 bg-secondary rounded-full" />
+                            <span className="w-1.5 h-1.5 bg-secondary rounded-full shrink-0" />
                             {feature}
                           </li>
                         ))}
@@ -128,10 +101,7 @@ export function CardsSection({
                   </div>
 
                   {card.link && (
-                    <motion.div
-                      whileHover={{ x: 4 }}
-                      className="flex items-center"
-                    >
+                    <div className="flex items-center">
                       <Link
                         href={card.link.href}
                         className="flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
@@ -139,13 +109,13 @@ export function CardsSection({
                         {card.link.label}
                         <ArrowRight className="w-4 h-4" />
                       </Link>
-                    </motion.div>
+                    </div>
                   )}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

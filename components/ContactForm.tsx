@@ -79,17 +79,11 @@ export function ContactForm() {
   ]
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-12">
           {/* Contact Information */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
+          <div className="space-y-8 min-w-0">
             <div>
               <h3 className="text-2xl font-bold text-foreground mb-6">Get in Touch</h3>
               <p className="text-muted-foreground">
@@ -100,21 +94,19 @@ export function ContactForm() {
             {contactInfo.map((item, i) => {
               const Icon = item.icon
               return (
-                <motion.div
+                <div
                   key={i}
-                  variants={fadeUpVariants}
-                  custom={i}
                   className="flex gap-4"
                 >
                   <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center flex-shrink-0">
                     <Icon className="w-6 h-6 text-charcoal" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-semibold text-foreground mb-1">{item.title}</h4>
                     {item.link ? (
                       <a
                         href={item.link}
-                        className="text-muted-foreground hover:text-primary transition-colors"
+                        className="text-muted-foreground hover:text-primary transition-colors break-all"
                       >
                         {item.content}
                       </a>
@@ -122,19 +114,13 @@ export function ContactForm() {
                       <p className="text-muted-foreground">{item.content}</p>
                     )}
                   </div>
-                </motion.div>
+                </div>
               )
             })}
-          </motion.div>
+          </div>
 
           {/* Contact Form */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="md:col-span-2"
-          >
+          <div className="md:col-span-2 min-w-0">
             {submitted && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
@@ -158,7 +144,7 @@ export function ContactForm() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              <motion.div variants={fadeUpVariants} custom={0} className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
                     Full Name *
@@ -187,9 +173,9 @@ export function ContactForm() {
                     placeholder="Your phone number"
                   />
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div variants={fadeUpVariants} custom={1} className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">
                     Email Address *
@@ -223,9 +209,9 @@ export function ContactForm() {
                     <option value="consultancy">Business Consultancy</option>
                   </select>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div variants={fadeUpVariants} custom={2}>
+              <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
                   Message *
                 </label>
@@ -238,9 +224,9 @@ export function ContactForm() {
                   className="w-full px-4 py-3 rounded-lg border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
                   placeholder="Tell us about your inquiry..."
                 />
-              </motion.div>
+              </div>
 
-              <motion.div variants={fadeUpVariants} custom={3}>
+              <div>
                 <button
                   type="submit"
                   disabled={loading}
@@ -248,17 +234,13 @@ export function ContactForm() {
                 >
                   {loading ? 'Sending...' : 'Send Message'}
                 </button>
-              </motion.div>
+              </div>
 
-              <motion.p
-                variants={fadeUpVariants}
-                custom={4}
-                className="text-sm text-muted-foreground text-center"
-              >
+              <p className="text-sm text-muted-foreground text-center">
                 We respect your privacy. Your information is secure and confidential.
-              </motion.p>
+              </p>
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

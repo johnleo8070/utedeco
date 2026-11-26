@@ -157,7 +157,7 @@ export default function Services() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero Section */}
         <Hero
           title="Comprehensive Real Estate Solutions"

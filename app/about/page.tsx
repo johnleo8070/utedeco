@@ -3,7 +3,6 @@ import { Stats } from '@/components/Stats'
 import { CTA } from '@/components/CTA'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { CheckCircle2 } from 'lucide-react'
 
@@ -67,7 +66,7 @@ export default function About() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero Section */}
         <Hero
           title="Our Story of Excellence"
@@ -101,6 +100,8 @@ export default function About() {
                   src="/images/property-management-team.png"
                   alt="Professional property management team inspecting buildings"
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="eager"
                   className="object-cover"
                 />
               </div>

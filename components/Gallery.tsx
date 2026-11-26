@@ -1,10 +1,8 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { fadeUpVariants, containerVariants } from '@/lib/animations'
 
 interface GalleryItem {
   id: string
@@ -36,49 +34,27 @@ export function Gallery({ title, subtitle, items, columns = 3 }: GalleryProps) {
   }
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
-        >
+        <div className="text-center mb-12 md:mb-16">
           {subtitle && (
-            <motion.p
-              variants={fadeUpVariants}
-              custom={0}
-              className="text-secondary font-semibold mb-2"
-            >
+            <p className="text-secondary font-semibold mb-2">
               {subtitle}
-            </motion.p>
+            </p>
           )}
-          <motion.h2
-            variants={fadeUpVariants}
-            custom={1}
-            className="text-4xl md:text-5xl font-bold text-foreground"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
             {title}
-          </motion.h2>
-        </motion.div>
+          </h2>
+        </div>
 
         {/* Gallery Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className={`grid gap-8 ${colsClass}`}
-        >
-          {items.map((item, i) => {
+        <div className={`grid gap-8 ${colsClass}`}>
+          {items.map((item) => {
             const status = statusBadge[item.status]
             return (
-              <motion.div
+              <div
                 key={item.id}
-                variants={fadeUpVariants}
-                custom={i}
                 className="group"
               >
                 <div className="bg-card rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-border">
@@ -88,6 +64,8 @@ export function Gallery({ title, subtitle, items, columns = 3 }: GalleryProps) {
                       src={item.image}
                       alt={item.imageAlt}
                       fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      loading="eager"
                       className="object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     {/* Overlay */}
@@ -135,10 +113,7 @@ export function Gallery({ title, subtitle, items, columns = 3 }: GalleryProps) {
 
                     {/* Link */}
                     {item.link && (
-                      <motion.div
-                        whileHover={{ x: 4 }}
-                        className="flex items-center"
-                      >
+                      <div className="flex items-center">
                         <Link
                           href={item.link.href}
                           className="flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all"
@@ -146,14 +121,14 @@ export function Gallery({ title, subtitle, items, columns = 3 }: GalleryProps) {
                           {item.link.label}
                           <ArrowRight className="w-4 h-4" />
                         </Link>
-                      </motion.div>
+                      </div>
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

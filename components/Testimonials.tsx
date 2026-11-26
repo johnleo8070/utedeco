@@ -1,9 +1,7 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { Star } from 'lucide-react'
-import { fadeUpVariants, containerVariants } from '@/lib/animations'
 
 interface Testimonial {
   id: string
@@ -22,49 +20,26 @@ interface TestimonialsProps {
 
 export function Testimonials({ title, subtitle, testimonials }: TestimonialsProps) {
   return (
-    <section className="py-16 md:py-24 bg-muted">
+    <section className="py-16 md:py-24 bg-muted overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
-        >
+        <div className="text-center mb-12 md:mb-16">
           {subtitle && (
-            <motion.p
-              variants={fadeUpVariants}
-              custom={0}
-              className="text-secondary font-semibold mb-2"
-            >
+            <p className="text-secondary font-semibold mb-2">
               {subtitle}
-            </motion.p>
+            </p>
           )}
-          <motion.h2
-            variants={fadeUpVariants}
-            custom={1}
-            className="text-4xl md:text-5xl font-bold text-foreground"
-          >
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground">
             {title}
-          </motion.h2>
-        </motion.div>
+          </h2>
+        </div>
 
         {/* Testimonials Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-3 gap-8"
-        >
-          {testimonials.map((testimonial, i) => (
-            <motion.div
+        <div className="grid md:grid-cols-3 gap-8">
+          {testimonials.map((testimonial) => (
+            <div
               key={testimonial.id}
-              variants={fadeUpVariants}
-              custom={i}
-              whileHover={{ y: -8 }}
-              className="bg-card rounded-xl p-8 shadow-sm hover:shadow-lg transition-all border border-border"
+              className="bg-card rounded-xl p-8 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all border border-border"
             >
               {/* Rating */}
               <div className="flex gap-1 mb-4">
@@ -83,22 +58,24 @@ export function Testimonials({ title, subtitle, testimonials }: TestimonialsProp
 
               {/* Author */}
               <div className="flex items-center gap-4">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0">
                   <Image
                     src={testimonial.image}
                     alt={testimonial.name}
                     fill
+                    sizes="48px"
+                    loading="eager"
                     className="object-cover"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-semibold text-card-foreground">{testimonial.name}</p>
                   <p className="text-sm text-muted-foreground">{testimonial.role}</p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

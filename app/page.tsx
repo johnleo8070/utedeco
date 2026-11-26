@@ -135,7 +135,7 @@ export default function HomePage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero Section */}
         <Hero
           title="Building Value. Creating Opportunities."
@@ -205,8 +205,8 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-2xl opacity-10 blur-2xl" />
+              <div className="relative overflow-hidden rounded-2xl">
+                <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-2xl opacity-10 blur-2xl pointer-events-none" />
                 <div className="relative bg-card rounded-2xl p-8 shadow-xl border border-border">
                   <h3 className="text-2xl font-bold text-card-foreground mb-4">Our Commitment</h3>
                   <p className="text-muted-foreground mb-6">

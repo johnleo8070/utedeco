@@ -1,42 +1,29 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { Navigation } from '@/components/Navigation'
 import { Footer } from '@/components/Footer'
-import { fadeUpVariants } from '@/lib/animations'
 
 export default function TermsPage() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary to-primary/80 text-white pt-32 pb-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={fadeUpVariants}
-              initial="hidden"
-              animate="visible"
-              className="space-y-4"
-            >
+            <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl font-bold">Terms of Service</h1>
               <p className="text-xl text-primary-foreground/90">
                 Last Updated: July 17, 2026
               </p>
-            </motion.div>
+            </div>
           </div>
         </section>
 
         {/* Content Section */}
         <section className="py-16 md:py-24 bg-background">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={fadeUpVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="prose prose-invert max-w-none space-y-8"
-            >
+            <div className="prose prose-invert max-w-none space-y-8">
               {/* Introduction */}
               <div className="mb-8 p-6 bg-card rounded-xl border border-border">
                 <p className="text-lg text-foreground/90 leading-relaxed">
@@ -411,7 +398,7 @@ export default function TermsPage() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>

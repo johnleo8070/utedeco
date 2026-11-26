@@ -172,11 +172,7 @@ export function AffiliateForm() {
   }
 
   return (
-    <motion.form
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+    <form
       onSubmit={handleSubmit}
       className="bg-card rounded-2xl p-8 md:p-10 border border-border shadow-lg space-y-10"
     >
@@ -191,7 +187,7 @@ export function AffiliateForm() {
         </motion.div>
       )}
       {/* Personal Information */}
-      <motion.div variants={fadeUpVariants} className="space-y-6">
+      <div className="space-y-6">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
             <span className="text-primary font-bold">1</span>
@@ -384,10 +380,10 @@ export function AffiliateForm() {
             )}
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Professional Information */}
-      <motion.div variants={fadeUpVariants} className="space-y-6 pt-10 border-t border-border">
+      <div className="space-y-6 pt-10 border-t border-border">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
             <span className="text-primary font-bold">2</span>
@@ -483,10 +479,10 @@ export function AffiliateForm() {
             </p>
           )}
         </div>
-      </motion.div>
+      </div>
 
       {/* Banking Details */}
-      <motion.div variants={fadeUpVariants} className="space-y-6 pt-10 border-t border-border">
+      <div className="space-y-6 pt-10 border-t border-border">
         <div className="flex items-center gap-3 mb-2">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
             <span className="text-primary font-bold">3</span>
@@ -564,10 +560,10 @@ export function AffiliateForm() {
             )}
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Referral & Marketing */}
-      <motion.div variants={fadeUpVariants} className="space-y-6 pt-10 border-t border-border">
+      <div className="space-y-6 pt-10 border-t border-border">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
             <span className="text-primary font-bold">4</span>
@@ -627,10 +623,10 @@ export function AffiliateForm() {
             />
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Agreement */}
-      <motion.div variants={fadeUpVariants} className="space-y-4 pt-10 border-t border-border">
+      <div className="space-y-4 pt-10 border-t border-border">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
             <span className="text-primary font-bold">5</span>
@@ -696,18 +692,17 @@ export function AffiliateForm() {
             {errors.agreeContact}
           </p>
         )}
-      </motion.div>
+      </div>
 
       {/* Submit Button */}
-      <motion.button
-        variants={fadeUpVariants}
+      <button
         type="submit"
         disabled={loading}
         className="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
       >
         {loading && <Loader className="w-5 h-5 animate-spin" />}
         {loading ? 'Submitting...' : 'Apply Now'}
-      </motion.button>
-    </motion.form>
+      </button>
+    </form>
   )
 }

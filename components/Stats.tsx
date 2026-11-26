@@ -1,7 +1,5 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { fadeUpVariants, containerVariants } from '@/lib/animations'
 import { useInView } from 'react-intersection-observer'
 import { useEffect, useState } from 'react'
 
@@ -18,8 +16,8 @@ interface StatsProps {
 }
 
 export function Stats({ stats, title, subtitle }: StatsProps) {
-  const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: true })
-  const [animatedValues, setAnimatedValues] = useState<Record<string, number>>({})
+  const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true })
+  const [animatedValues, setAnimatedValues] = useState<Record<number, number>>({})
 
   useEffect(() => {
     if (!inView) return
@@ -30,7 +28,7 @@ export function Stats({ stats, title, subtitle }: StatsProps) {
       if (isNaN(numValue)) return
 
       let current = 0
-      const increment = numValue / 30
+      const increment = Math.max(1, numValue / 24)
       const timer = setInterval(() => {
         current += increment
         if (current >= numValue) {
@@ -41,7 +39,7 @@ export function Stats({ stats, title, subtitle }: StatsProps) {
           ...prev,
           [i]: Math.floor(current),
         }))
-      }, 50)
+      }, 30)
       timers.push(timer)
     })
 
@@ -49,59 +47,37 @@ export function Stats({ stats, title, subtitle }: StatsProps) {
   }, [inView, stats])
 
   return (
-    <section ref={ref} className="py-16 md:py-24 bg-muted">
+    <section ref={ref} className="py-16 md:py-24 bg-muted overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {(title || subtitle) && (
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             {subtitle && (
-              <motion.p
-                variants={fadeUpVariants}
-                custom={0}
-                className="text-secondary font-semibold mb-2"
-              >
+              <p className="text-secondary font-semibold mb-2">
                 {subtitle}
-              </motion.p>
+              </p>
             )}
             {title && (
-              <motion.h2
-                variants={fadeUpVariants}
-                custom={1}
-                className="text-4xl md:text-5xl font-bold text-foreground"
-              >
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
                 {title}
-              </motion.h2>
+              </h2>
             )}
-          </motion.div>
+          </div>
         )}
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid md:grid-cols-4 gap-8 md:gap-4"
-        >
+        <div className="grid md:grid-cols-4 gap-8 md:gap-4">
           {stats.map((stat, i) => (
-            <motion.div
+            <div
               key={i}
-              variants={fadeUpVariants}
-              custom={i}
               className="text-center"
             >
               <div className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
-                {animatedValues[i] || 0}
+                {animatedValues[i] ?? stat.value}
                 {stat.suffix}
               </div>
               <p className="text-lg text-muted-foreground font-medium">{stat.label}</p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -14,7 +14,7 @@ export default function Contact() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero Section */}
         <Hero
           title="Let&apos;s Build Together"

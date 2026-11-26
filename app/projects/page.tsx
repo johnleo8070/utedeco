@@ -75,7 +75,7 @@ export default function Projects() {
   return (
     <>
       <Navigation />
-      <main>
+      <main className="overflow-x-clip">
         {/* Hero Section */}
         <Hero
           title="Our Project Portfolio"

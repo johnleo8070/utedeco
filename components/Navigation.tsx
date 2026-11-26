@@ -19,34 +19,27 @@ export function Navigation() {
   ]
 
   return (
-    <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-border">
+    <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-border overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="relative h-16 w-auto"
-            >
+            <div className="relative h-16 w-auto">
               <Image
                 src="/images/utedeco-logo.png"
                 alt="UTEDECO Properties"
                 height={64}
                 width={120}
+                priority
                 className="h-16 w-auto object-contain"
               />
-            </motion.div>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item, i) => (
-              <motion.div
-                key={item.href}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-              >
+            {navItems.map((item) => (
+              <div key={item.href}>
                 <Link
                   href={item.href}
                   className="text-gray-900 hover:text-primary font-medium transition-colors relative group"
@@ -54,23 +47,19 @@ export function Navigation() {
                   {item.label}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-secondary group-hover:w-full transition-all duration-300" />
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* CTA Button */}
-          <motion.div
-            className="hidden md:block"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
+          <div className="hidden md:block">
             <Link
               href="/contact"
-              className="px-6 py-2.5 bg-primary text-white rounded-lg font-medium hover:shadow-lg transition-shadow"
+              className="inline-block px-6 py-2.5 bg-primary text-white rounded-lg font-medium hover:shadow-lg transition-shadow"
             >
               Contact Us
             </Link>
-          </motion.div>
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -90,7 +79,7 @@ export function Navigation() {
         <motion.div
           initial={false}
           animate={{ height: isOpen ? 'auto' : 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.25 }}
           className="md:hidden overflow-hidden"
         >
           <div className="pb-4 space-y-2">
