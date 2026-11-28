@@ -1,248 +1,248 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { fadeUpVariants, containerVariants } from '@/lib/animations'
-import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import Link from 'next/link'
+import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
+import { SITE_CONFIG } from '@/lib/site-config'
 
-export function ContactForm() {
+interface ContactFormProps {
+  defaultCategory?: string
+  propertyReference?: string
+  compact?: boolean
+}
+
+export function ContactForm({
+  defaultCategory = 'general',
+  propertyReference = '',
+  compact = false,
+}: ContactFormProps) {
   const [formData, setFormData] = useState({
     fullName: '',
-    phone: '',
     email: '',
-    service: '',
+    phone: '',
+    service: defaultCategory,
+    preferredContact: 'Phone or Email',
+    propertyReference,
     message: '',
+    privacyConsent: false,
+    website_url: '',
   })
-  const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [formStartedAt] = useState(() => Date.now())
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [feedback, setFeedback] = useState('')
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    setStatus('submitting')
+    setFeedback('')
 
     try {
-      const res = await fetch('/api/send-contact', {
+      const response = await fetch('/api/send-contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          formStartedAt,
+        }),
       })
+      const data = await response.json()
 
-      const data = await res.json()
-
-      if (!res.ok) {
-        setError(data.error || 'Something went wrong. Please try again.')
+      if (!response.ok) {
+        setStatus('error')
+        setFeedback(data.error || 'Unable to submit your enquiry. Please check your entries.')
         return
       }
 
-      setSubmitted(true)
-      setFormData({ fullName: '', phone: '', email: '', service: '', message: '' })
-      setTimeout(() => setSubmitted(false), 6000)
+      setStatus('success')
+      setFeedback(data.message || 'Your enquiry has been sent successfully.')
+      setFormData((prev) => ({
+        ...prev,
+        fullName: '',
+        email: '',
+        phone: '',
+        message: '',
+        privacyConsent: false,
+      }))
     } catch {
-      setError('Network error. Please check your connection and try again.')
-    } finally {
-      setLoading(false)
+      setStatus('error')
+      setFeedback('Network error while sending your enquiry. Please try again or call our office.')
     }
   }
 
-  const contactInfo = [
-    {
-      icon: MapPin,
-      title: 'Office Address',
-      content: 'No. 52, Along 42 Road, Neighbourhood B, FHA Estate, Lugbe, Abuja, Nigeria',
-    },
-    {
-      icon: Phone,
-      title: 'Phone',
-      content: '07031045001',
-      link: 'tel:+2347031045001',
-    },
-    {
-      icon: Mail,
-      title: 'Email',
-      content: 'utedecoproperties@gmail.com',
-      link: 'mailto:utedecoproperties@gmail.com',
-    },
-    {
-      icon: Clock,
-      title: 'Business Hours',
-      content: 'Mon - Fri: 9:00 AM - 6:00 PM',
-    },
-  ]
-
   return (
-    <section className="py-16 md:py-24 bg-background overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-3 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-8 min-w-0">
-            <div>
-              <h3 className="text-2xl font-bold text-foreground mb-6">Get in Touch</h3>
-              <p className="text-muted-foreground">
-                Have a question or ready to invest? Our team is here to help you achieve your real estate goals.
-              </p>
-            </div>
+    <form
+      onSubmit={handleSubmit}
+      className={`bg-card border border-border rounded-lg ${compact ? 'p-6' : 'p-6 md:p-8'} space-y-5`}
+      noValidate
+    >
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website-url">Website</label>
+        <input
+          id="contact-website-url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formData.website_url}
+          onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
+        />
+      </div>
 
-            {contactInfo.map((item, i) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={i}
-                  className="flex gap-4"
-                >
-                  <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-6 h-6 text-charcoal" />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-foreground mb-1">{item.title}</h4>
-                    {item.link ? (
-                      <a
-                        href={item.link}
-                        className="text-muted-foreground hover:text-primary transition-colors break-all"
-                      >
-                        {item.content}
-                      </a>
-                    ) : (
-                      <p className="text-muted-foreground">{item.content}</p>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="contact-fullName" className="block text-sm font-medium text-foreground mb-1.5">
+            Full Name <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="contact-fullName"
+            type="text"
+            required
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            placeholder="Your full name"
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+          />
+        </div>
 
-          {/* Contact Form */}
-          <div className="md:col-span-2 min-w-0">
-            {submitted && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-800 flex items-center gap-2"
-              >
-                <span className="text-green-600 text-lg">✓</span>
-                Thank you! We&apos;ve received your message. Our team will contact you shortly.
-              </motion.div>
-            )}
-
-            {error && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 flex items-center gap-2"
-              >
-                <span className="text-red-500 text-lg">⚠</span>
-                {error}
-              </motion.div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                    placeholder="Your full name"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                    placeholder="Your phone number"
-                  />
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                    placeholder="your@email.com"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">
-                    Service Interested In
-                  </label>
-                  <select
-                    name="service"
-                    value={formData.service}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary transition-all"
-                  >
-                    <option value="">Select a service</option>
-                    <option value="sales">Real Estate Sales</option>
-                    <option value="development">Property Development</option>
-                    <option value="construction">Construction Services</option>
-                    <option value="advisory">Investment Advisory</option>
-                    <option value="management">Property Management</option>
-                    <option value="consultancy">Business Consultancy</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Message *
-                </label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 rounded-lg border border-border bg-muted focus:outline-none focus:ring-2 focus:ring-primary transition-all resize-none"
-                  placeholder="Tell us about your inquiry..."
-                />
-              </div>
-
-              <div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full px-8 py-4 bg-primary text-white rounded-lg font-semibold hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {loading ? 'Sending...' : 'Send Message'}
-                </button>
-              </div>
-
-              <p className="text-sm text-muted-foreground text-center">
-                We respect your privacy. Your information is secure and confidential.
-              </p>
-            </form>
-          </div>
+        <div>
+          <label htmlFor="contact-email" className="block text-sm font-medium text-foreground mb-1.5">
+            Email Address <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="contact-email"
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            placeholder="you@example.com"
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+          />
         </div>
       </div>
-    </section>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground mb-1.5">
+            Phone Number <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="contact-phone"
+            type="tel"
+            required
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            placeholder="0703 000 0000"
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="contact-preferred" className="block text-sm font-medium text-foreground mb-1.5">
+            Preferred Contact Method
+          </label>
+          <select
+            id="contact-preferred"
+            value={formData.preferredContact}
+            onChange={(e) => setFormData({ ...formData, preferredContact: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+          >
+            <option value="Phone or Email">Phone or Email</option>
+            <option value="Phone Call">Phone Call</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Email">Email</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="contact-service" className="block text-sm font-medium text-foreground mb-1.5">
+          Enquiry Category <span className="text-destructive">*</span>
+        </label>
+        <select
+          id="contact-service"
+          value={formData.service}
+          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+          className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+        >
+          {SITE_CONFIG.enquiryCategories.map((category) => (
+            <option key={category.value} value={category.value}>
+              {category.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {propertyReference && (
+        <div>
+          <label htmlFor="contact-propertyRef" className="block text-sm font-medium text-foreground mb-1.5">
+            Property Reference
+          </label>
+          <input
+            id="contact-propertyRef"
+            type="text"
+            readOnly
+            value={formData.propertyReference}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-muted text-sm text-foreground"
+          />
+        </div>
+      )}
+
+      <div>
+        <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-1.5">
+          How Can We Assist You? <span className="text-destructive">*</span>
+        </label>
+        <textarea
+          id="contact-message"
+          rows={compact ? 4 : 5}
+          required
+          value={formData.message}
+          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+          placeholder="Share location preferences, project scope, timeline, or questions for our team..."
+          className="w-full p-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary resize-y"
+        />
+      </div>
+
+      <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer">
+        <input
+          type="checkbox"
+          checked={formData.privacyConsent}
+          onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
+          className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
+        />
+        <span>
+          I consent to UTEDECO Properties processing my enquiry details in accordance with the{' '}
+          <Link href="/privacy" className="text-primary underline hover:text-primary/80">
+            Privacy Policy
+          </Link>
+          .
+        </span>
+      </label>
+
+      {feedback && (
+        <div
+          role="alert"
+          className={`flex items-start gap-2.5 p-3.5 rounded-md border text-sm ${
+            status === 'error'
+              ? 'bg-red-50 border-red-200 text-red-900'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-950'
+          }`}
+        >
+          {status === 'error' ? (
+            <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
+          ) : (
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+          )}
+          <span>{feedback}</span>
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === 'submitting'}
+        className="w-full md:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"
+      >
+        <Send className="w-4 h-4" aria-hidden="true" />
+        {status === 'submitting' ? 'Sending Enquiry...' : 'Submit Enquiry'}
+      </button>
+    </form>
   )
 }

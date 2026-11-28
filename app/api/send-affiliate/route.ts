@@ -1,155 +1,116 @@
 import { NextRequest, NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
+import {
+  checkRateLimit,
+  escapeHtml,
+  isValidEmail,
+  isValidHttpUrl,
+  isValidPhone,
+  sanitizeText,
+  sendCorporateEmail,
+  validateSpamCheck,
+} from '@/lib/server/security'
 
 export async function POST(req: NextRequest) {
-  const {
-    fullName, dateOfBirth, gender, phone, whatsapp, email,
-    address, city, state, country, occupation, company,
-    experience, interests, bankName, accountName, accountNumber,
-    heardAbout, socialMedia, website,
-  } = await req.json()
-
-  if (!fullName || !email || !phone || !city || !state || !country || !occupation) {
-    return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+  const limit = checkRateLimit(req, 'affiliate')
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests submitted recently. Please try again later.' },
+      { status: 429 }
+    )
   }
 
-  const experienceLabels: Record<string, string> = {
-    '0-2': '0–2 years',
-    '2-5': '2–5 years',
-    '5-10': '5–10 years',
-    '10+': '10+ years',
+  let body: Record<string, unknown>
+  try {
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
   }
 
-  const heardAboutLabels: Record<string, string> = {
-    'social-media': 'Social Media',
-    website: 'Website',
-    referral: 'Referral',
-    news: 'News / Media',
-    other: 'Other',
+  const spamError = validateSpamCheck(body.website_url, body.formStartedAt)
+  if (spamError) {
+    return NextResponse.json({ error: spamError }, { status: 400 })
   }
 
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
+  const fullName = sanitizeText(body.fullName, 120)
+  const dateOfBirth = sanitizeText(body.dateOfBirth, 40)
+  const gender = sanitizeText(body.gender, 40)
+  const phone = sanitizeText(body.phone, 40)
+  const whatsapp = sanitizeText(body.whatsapp, 40)
+  const email = sanitizeText(body.email, 254).toLowerCase()
+  const address = sanitizeText(body.address, 250)
+  const city = sanitizeText(body.city, 80)
+  const state = sanitizeText(body.state, 80)
+  const country = sanitizeText(body.country, 80)
+  const occupation = sanitizeText(body.occupation, 120)
+  const company = sanitizeText(body.company, 120)
+  const experience = sanitizeText(body.experience, 60)
+  const interests = Array.isArray(body.interests)
+    ? body.interests.map((item) => sanitizeText(item, 80)).filter(Boolean).join(', ')
+    : sanitizeText(body.interests, 240)
+  const bankName = sanitizeText(body.bankName, 120)
+  const accountName = sanitizeText(body.accountName, 120)
+  const accountNumber = sanitizeText(body.accountNumber, 40)
+  const heardAbout = sanitizeText(body.heardAbout, 80)
+  const socialMedia = sanitizeText(body.socialMedia, 160)
+  const website = sanitizeText(body.website, 200)
+
+  if (!fullName || !isValidEmail(email) || !isValidPhone(phone) || !city || !state || !country || !occupation) {
+    return NextResponse.json(
+      { error: 'Please complete all required personal, location, and occupation fields.' },
+      { status: 400 }
+    )
+  }
+
+  if (website && !isValidHttpUrl(website)) {
+    return NextResponse.json(
+      { error: 'Website URL must start with http:// or https://.' },
+      { status: 400 }
+    )
+  }
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #141715;">
+      <div style="background: #0B5D42; padding: 24px 28px; color: #FFFFFF;">
+        <h1 style="margin: 0; font-size: 20px;">New Affiliate Application</h1>
+        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">UTEDECO Properties Affiliate Network</p>
+      </div>
+      <div style="background: #FFFFFF; padding: 24px 28px; border: 1px solid #E5E4DF;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 6px 0; font-weight: bold; width: 38%;">Full Name</td><td>${escapeHtml(fullName)}</td></tr>
+          ${dateOfBirth ? `<tr><td style="padding: 6px 0; font-weight: bold;">Date of Birth</td><td>${escapeHtml(dateOfBirth)}</td></tr>` : ''}
+          ${gender ? `<tr><td style="padding: 6px 0; font-weight: bold;">Gender</td><td>${escapeHtml(gender)}</td></tr>` : ''}
+          <tr><td style="padding: 6px 0; font-weight: bold;">Email</td><td>${escapeHtml(email)}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Phone</td><td>${escapeHtml(phone)}</td></tr>
+          ${whatsapp ? `<tr><td style="padding: 6px 0; font-weight: bold;">WhatsApp</td><td>${escapeHtml(whatsapp)}</td></tr>` : ''}
+          ${address ? `<tr><td style="padding: 6px 0; font-weight: bold;">Address</td><td>${escapeHtml(address)}</td></tr>` : ''}
+          <tr><td style="padding: 6px 0; font-weight: bold;">Location</td><td>${escapeHtml(city)}, ${escapeHtml(state)}, ${escapeHtml(country)}</td></tr>
+          <tr><td style="padding: 6px 0; font-weight: bold;">Occupation</td><td>${escapeHtml(occupation)}</td></tr>
+          ${company ? `<tr><td style="padding: 6px 0; font-weight: bold;">Company</td><td>${escapeHtml(company)}</td></tr>` : ''}
+          ${experience ? `<tr><td style="padding: 6px 0; font-weight: bold;">Experience</td><td>${escapeHtml(experience)}</td></tr>` : ''}
+          ${interests ? `<tr><td style="padding: 6px 0; font-weight: bold;">Interests</td><td>${escapeHtml(interests)}</td></tr>` : ''}
+          ${bankName ? `<tr><td style="padding: 6px 0; font-weight: bold;">Bank Name</td><td>${escapeHtml(bankName)}</td></tr>` : ''}
+          ${accountName ? `<tr><td style="padding: 6px 0; font-weight: bold;">Account Name</td><td>${escapeHtml(accountName)}</td></tr>` : ''}
+          ${accountNumber ? `<tr><td style="padding: 6px 0; font-weight: bold;">Account Number</td><td>${escapeHtml(accountNumber)}</td></tr>` : ''}
+          ${heardAbout ? `<tr><td style="padding: 6px 0; font-weight: bold;">Source</td><td>${escapeHtml(heardAbout)}</td></tr>` : ''}
+          ${socialMedia ? `<tr><td style="padding: 6px 0; font-weight: bold;">Social Media</td><td>${escapeHtml(socialMedia)}</td></tr>` : ''}
+          ${website ? `<tr><td style="padding: 6px 0; font-weight: bold;">Website</td><td>${escapeHtml(website)}</td></tr>` : ''}
+        </table>
+      </div>
+    </div>
+  `
+
+  const result = await sendCorporateEmail({
+    subject: `UTEDECO Affiliate Application — ${fullName}`,
+    replyTo: email,
+    html,
   })
 
-  const mailOptions = {
-    from: `"Utedeco Properties Website" <${process.env.EMAIL_USER}>`,
-    to: process.env.EMAIL_TO || process.env.EMAIL_USER,
-    replyTo: email,
-    subject: `🤝 New Affiliate Application — ${fullName}`,
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 650px; margin: 0 auto; color: #333;">
-        <div style="background: linear-gradient(135deg, #0B6E4F, #D4AF37); padding: 32px; border-radius: 12px 12px 0 0; text-align: center;">
-          <h1 style="color: white; margin: 0; font-size: 24px;">New Affiliate Application</h1>
-          <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0;">Utedeco Properties Affiliate Program</p>
-        </div>
-        <div style="background: #f9fafb; padding: 32px; border-radius: 0 0 12px 12px; border: 1px solid #e5e7eb; border-top: none;">
-
-          <h3 style="color: #0B6E4F; border-bottom: 2px solid #D4AF37; padding-bottom: 6px;">Personal Information</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F; width: 35%;">Full Name</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${fullName}</td>
-            </tr>
-            ${dateOfBirth ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Date of Birth</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${dateOfBirth}</td>
-            </tr>` : ''}
-            ${gender ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Gender</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${gender}</td>
-            </tr>` : ''}
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Email</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><a href="mailto:${email}" style="color: #0B6E4F;">${email}</a></td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Phone</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${phone}</td>
-            </tr>
-            ${whatsapp ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">WhatsApp</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${whatsapp}</td>
-            </tr>` : ''}
-            ${address ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Address</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${address}</td>
-            </tr>` : ''}
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">City / State / Country</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${city}, ${state}, ${country}</td>
-            </tr>
-          </table>
-
-          <h3 style="color: #0B6E4F; border-bottom: 2px solid #D4AF37; padding-bottom: 6px;">Professional Information</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F; width: 35%;">Occupation</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${occupation}</td>
-            </tr>
-            ${company ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Company</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${company}</td>
-            </tr>` : ''}
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Experience</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${experienceLabels[experience] || experience}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Areas of Interest</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${Array.isArray(interests) ? interests.join(', ') : interests}</td>
-            </tr>
-          </table>
-
-          <h3 style="color: #0B6E4F; border-bottom: 2px solid #D4AF37; padding-bottom: 6px;">Banking Details</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F; width: 35%;">Bank Name</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${bankName}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Account Name</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${accountName}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Account Number</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${accountNumber}</td>
-            </tr>
-          </table>
-
-          <h3 style="color: #0B6E4F; border-bottom: 2px solid #D4AF37; padding-bottom: 6px;">Referral & Marketing</h3>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            <tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F; width: 35%;">Heard About Us</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${heardAboutLabels[heardAbout] || heardAbout}</td>
-            </tr>
-            ${socialMedia ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Social Media</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;">${socialMedia}</td>
-            </tr>` : ''}
-            ${website ? `<tr>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-weight: bold; color: #0B6E4F;">Website</td>
-              <td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><a href="${website}" style="color: #0B6E4F;">${website}</a></td>
-            </tr>` : ''}
-          </table>
-
-          <p style="margin-top: 24px; font-size: 12px; color: #9ca3af; text-align: center;">
-            Submitted via Utedeco Properties website · ${new Date().toLocaleString('en-NG', { timeZone: 'Africa/Lagos' })} WAT
-          </p>
-        </div>
-      </div>
-    `,
+  if (!result.ok) {
+    return NextResponse.json({ error: result.message }, { status: result.status })
   }
 
-  try {
-    await transporter.sendMail(mailOptions)
-    return NextResponse.json({ success: true })
-  } catch (err) {
-    console.error('Email send error (affiliate):', err)
-    return NextResponse.json({ error: 'Failed to send email. Please try again.' }, { status: 500 })
-  }
+  return NextResponse.json({
+    success: true,
+    message: 'Your affiliate application has been received for review.',
+  })
 }

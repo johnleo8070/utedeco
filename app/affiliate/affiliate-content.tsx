@@ -1,294 +1,110 @@
-'use client'
-
-import { Hero } from '@/components/Hero'
-import { Navigation } from '@/components/Navigation'
-import { Footer } from '@/components/Footer'
+import Link from 'next/link'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { SiteHeader } from '@/components/SiteHeader'
+import { SiteFooter } from '@/components/SiteFooter'
+import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { AffiliateForm } from '@/components/AffiliateForm'
-import {
-  DollarSign,
-  Users,
-  Zap,
-  HelpCircle,
-  CheckCircle,
-  Briefcase,
-  TrendingUp,
-  MessageSquare,
-} from 'lucide-react'
 
 export default function AffiliateContent() {
-  const benefits = [
-    {
-      icon: <DollarSign className="w-8 h-8 text-secondary" />,
-      title: 'Attractive Commission Structure',
-      description: 'Earn competitive commissions on every successful referral and transaction.',
-    },
-    {
-      icon: <CheckCircle className="w-8 h-8 text-secondary" />,
-      title: 'No Registration Fee',
-      description: 'Join for free with no hidden charges or upfront costs.',
-    },
-    {
-      icon: <Zap className="w-8 h-8 text-secondary" />,
-      title: 'Flexible Working Opportunities',
-      description: 'Work at your own pace and refer clients whenever it suits you.',
-    },
-    {
-      icon: <MessageSquare className="w-8 h-8 text-secondary" />,
-      title: 'Marketing Support',
-      description: 'Access marketing materials and promotional content to help you succeed.',
-    },
-    {
-      icon: <Users className="w-8 h-8 text-secondary" />,
-      title: 'Dedicated Affiliate Assistance',
-      description: 'Our team provides ongoing support and guidance throughout your journey.',
-    },
-    {
-      icon: <TrendingUp className="w-8 h-8 text-secondary" />,
-      title: 'Fast Commission Payments',
-      description: 'Receive payments quickly after transaction completion and approval.',
-    },
-    {
-      icon: <Briefcase className="w-8 h-8 text-secondary" />,
-      title: 'Access to Premium Property Listings',
-      description: 'Exclusive access to our best properties and investment opportunities.',
-    },
-    {
-      icon: <MessageSquare className="w-8 h-8 text-secondary" />,
-      title: 'Long-Term Business Partnership',
-      description: 'Build a sustainable business relationship with a trusted brand.',
-    },
-  ]
-
   const steps = [
     {
-      number: '1',
-      title: 'Register as an Affiliate',
-      description: 'Complete our simple registration form with your basic information and professional details.',
+      number: '01',
+      title: 'Submit Registration',
+      description: 'Complete the affiliate application form with accurate contact and background details.',
     },
     {
-      number: '2',
-      title: 'Receive Your Referral ID',
-      description: 'Get your unique referral ID and marketing materials to start promoting.',
+      number: '02',
+      title: 'Verification & Briefing',
+      description: 'Our partnership desk reviews your profile and confirms engagement guidelines.',
     },
     {
-      number: '3',
-      title: 'Refer Interested Clients',
-      description: 'Share your referral link with friends, family, colleagues, and prospects.',
+      number: '03',
+      title: 'Refer Qualified Clients',
+      description: 'Introduce prospective property buyers, corporate tenants, or development clients.',
     },
     {
-      number: '4',
-      title: 'Earn Commissions',
-      description: 'Receive commissions after successful client transactions with UTEDECO.',
-    },
-  ]
-
-  const categories = [
-    'Real Estate Agents',
-    'Digital Marketers',
-    'Entrepreneurs',
-    'Property Consultants',
-    'Corporate Partners',
-    'Business Development Professionals',
-    'Students',
-    'Anyone interested in real estate referrals',
-  ]
-
-  const faqs = [
-    {
-      question: 'Who can become an affiliate?',
-      answer: 'Anyone interested in earning commissions can join our Affiliate Program. Whether you are a real estate professional, digital marketer, entrepreneur, or simply passionate about real estate, we welcome you to join our growing network.',
-    },
-    {
-      question: 'Is registration free?',
-      answer: 'Yes, registration is completely free. There are no hidden charges or upfront fees. Simply fill out our registration form and start earning.',
-    },
-    {
-      question: 'How are commissions calculated?',
-      answer: 'Commissions are calculated based on the transaction value and the type of service provided. Our team will provide detailed information about commission structures after your registration is approved.',
-    },
-    {
-      question: 'When are commissions paid?',
-      answer: 'Commissions are paid after the transaction is completed and approved by our finance team. Payment is transferred to your bank account within 5-7 business days of approval.',
-    },
-    {
-      question: 'Can I refer multiple clients?',
-      answer: 'Yes, you can refer as many clients as you want. There is no limit to the number of referrals you can make or commissions you can earn.',
-    },
-    {
-      question: 'Do I receive marketing materials?',
-      answer: 'Yes, we provide comprehensive marketing materials including promotional content, images, videos, and social media templates to help you promote our services effectively.',
+      number: '04',
+      title: 'Agreed Commission Settlement',
+      description: 'Earn agreed referral compensation once introduced transactions formally close.',
     },
   ]
 
   return (
     <>
-      <Navigation />
+      <SiteHeader />
       <main className="overflow-x-clip">
-        {/* Hero Section */}
-        <Hero
-          title="Partner With UTEDECO PROPERTIES"
-          subtitle="Affiliate Program"
-          description="Earn attractive commissions by referring clients for property purchases, land investments, construction projects, and other real estate services. Join our growing network of trusted partners today."
-          image="/images/affiliate-hero.png"
-          imageAlt="African real estate professionals discussing property investments in modern office"
-          buttons={[
-            { label: 'Become an Affiliate', href: '#register', variant: 'primary' },
-            { label: 'Learn How It Works', href: '#how-it-works', variant: 'secondary' },
-          ]}
-        />
-
-        {/* Why Join Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Why Join Our Affiliate Program?
-              </h2>
-              <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Discover the benefits of partnering with Nigeria&apos;s trusted real estate company.
+        <section className="bg-card border-b border-border py-14 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <p className="text-xs font-medium text-primary">Affiliate Network</p>
+              <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+                Refer Clients to UTEDECO Properties
+              </h1>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                Real estate consultants, digital marketers, and independent connectors can apply to collaborate on verified property purchases and development mandates. Looking for corporate or joint-venture partnerships? Visit our{' '}
+                <Link href="/partnerships" className="text-primary underline">
+                  Partnerships page
+                </Link>
+                .
               </p>
-            </div>
-
-            <div className="grid md:grid-cols-4 gap-6">
-              {benefits.map((benefit, i) => (
-                <div
-                  key={i}
-                  className="bg-card rounded-xl p-6 border border-border shadow-sm hover:shadow-md transition-all"
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="#affiliate-register"
+                  className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
                 >
-                  <div className="mb-4">{benefit.icon}</div>
-                  <h3 className="text-lg font-bold text-card-foreground mb-2">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground">{benefit.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* How It Works */}
-        <section id="how-it-works" className="py-16 md:py-24 bg-muted">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                How It Works
-              </h2>
-              <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Four simple steps to start earning commissions with UTEDECO.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-4 gap-8">
-              {steps.map((step, i) => (
-                <div key={i} className="text-center">
-                  <div className="inline-flex w-16 h-16 bg-primary text-white rounded-full items-center justify-center text-2xl font-bold mb-4">
-                    {step.number}
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-2">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Who Can Join */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Who Can Join?
-              </h2>
-              <p className="text-lg text-muted-foreground mt-4 max-w-2xl mx-auto">
-                Our Affiliate Program is open to professionals and individuals from all backgrounds.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-4 gap-6">
-              {categories.map((category, i) => (
-                <div
-                  key={i}
-                  className="bg-card rounded-xl p-6 border border-primary border-opacity-20 shadow-sm hover:border-primary hover:border-opacity-100 transition-all"
+                  Apply as an Affiliate
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href="/partnerships"
+                  className="min-h-[46px] inline-flex items-center px-5 py-3 rounded-md border border-border bg-background text-sm font-medium text-foreground hover:border-primary transition-colors"
                 >
-                  <h3 className="text-lg font-bold text-card-foreground flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5 text-secondary shrink-0" />
-                    {category}
-                  </h3>
-                </div>
-              ))}
+                  Explore Strategic Partnerships
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-6">
+              <ArchitecturalImage
+                src="/images/affiliate-hero.png"
+                alt="Illustrative real estate professionals reviewing partnership opportunities"
+                priority
+                isIllustrative
+                illustrativeLabel="Illustrative collaboration visual"
+                containerClassName="aspect-[16/10] rounded-lg"
+              />
             </div>
           </div>
         </section>
 
-        {/* Registration Form Section */}
-        <section id="register" className="py-16 md:py-24 bg-muted">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Affiliate Registration Form
-              </h2>
-              <p className="text-lg text-muted-foreground mt-4">
-                Join our Affiliate Program today. Complete the form below to get started.
-              </p>
+        <section className="py-16 bg-background border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <h2 className="font-display text-3xl font-bold text-foreground">How Referral Collaboration Works</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {steps.map((step) => (
+                <div key={step.number} className="bg-card border border-border rounded-lg p-6 space-y-2.5">
+                  <p className="font-mono text-xs text-primary tabular-nums">{step.number}</p>
+                  <h3 className="font-display text-lg font-semibold text-foreground">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                </div>
+              ))}
             </div>
+            <div className="bg-card border border-border rounded-lg p-5 flex items-start gap-3 text-sm text-muted-foreground">
+              <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                No registration fee is required. Submission of this application initiates review and does not automatically establish an agency agreement.
+              </span>
+            </div>
+          </div>
+        </section>
 
+        <section id="affiliate-register" className="py-16 md:py-22 bg-card">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <h2 className="font-display text-3xl font-bold text-foreground">Affiliate Registration Form</h2>
             <AffiliateForm />
           </div>
         </section>
-
-        {/* FAQ Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Frequently Asked Questions
-              </h2>
-            </div>
-
-            <div className="space-y-6">
-              {faqs.map((faq, i) => (
-                <div
-                  key={i}
-                  className="bg-card rounded-xl p-6 border border-border shadow-sm"
-                >
-                  <h3 className="text-lg font-bold text-card-foreground mb-3 flex items-center gap-2">
-                    <HelpCircle className="w-5 h-5 text-secondary shrink-0" />
-                    {faq.question}
-                  </h3>
-                  <p className="text-muted-foreground">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-16 md:py-24 bg-gradient-to-r from-primary to-primary/80">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                Start Earning With UTEDECO PROPERTIES
-              </h2>
-              <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
-                Join our Affiliate Program today and become part of a trusted network helping individuals and businesses invest in quality real estate solutions.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="#register"
-                  className="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition-colors"
-                >
-                  Register Now
-                </a>
-                <a
-                  href="/contact"
-                  className="px-8 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition-colors"
-                >
-                  Contact Us
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   )
 }

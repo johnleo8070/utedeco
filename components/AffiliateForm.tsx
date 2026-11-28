@@ -1,11 +1,21 @@
 'use client'
 
-import { motion } from 'framer-motion'
 import { useState } from 'react'
-import { fadeUpVariants, containerVariants } from '@/lib/animations'
-import { CheckCircle, AlertCircle, Loader } from 'lucide-react'
+import Link from 'next/link'
+import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
+
+const INTEREST_OPTIONS = [
+  'Real Estate Sales',
+  'Property Development',
+  'Land Acquisition',
+  'Construction Projects',
+  'Investment Advisory',
+  'Property Management',
+]
 
 export function AffiliateForm() {
+  const [formStartedAt] = useState(() => Date.now())
+  const [websiteUrl, setWebsiteUrl] = useState('')
   const [formData, setFormData] = useState({
     fullName: '',
     dateOfBirth: '',
@@ -16,692 +26,233 @@ export function AffiliateForm() {
     address: '',
     city: '',
     state: '',
-    country: '',
+    country: 'Nigeria',
     occupation: '',
     company: '',
-    experience: '',
+    experience: '0-2',
     interests: [] as string[],
     bankName: '',
     accountName: '',
     accountNumber: '',
-    heardAbout: '',
+    heardAbout: 'website',
     socialMedia: '',
     website: '',
-    agreeTerms: false,
-    agreePrivacy: false,
-    agreeContact: false,
   })
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [feedback, setFeedback] = useState('')
 
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [submitted, setSubmitted] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [apiError, setApiError] = useState('')
-
-  const interestOptions = [
-    'Real Estate Sales',
-    'Property Development',
-    'Land Sales',
-    'Construction',
-    'Investment Advisory',
-    'Business Consultancy',
-    'General Contracts',
-  ]
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value, type } = e.target as any
-    if (type === 'checkbox') {
-      const checked = (e.target as HTMLInputElement).checked
-      if (name === 'interests') {
-        setFormData((prev) => ({
-          ...prev,
-          interests: checked
-            ? [...prev.interests, value]
-            : prev.interests.filter((i) => i !== value),
-        }))
-      } else {
-        setFormData((prev) => ({ ...prev, [name]: checked }))
-      }
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }))
-    }
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }))
-    }
+  const toggleInterest = (item: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      interests: prev.interests.includes(item)
+        ? prev.interests.filter((entry) => entry !== item)
+        : [...prev.interests, item],
+    }))
   }
 
-  const validateForm = () => {
-    const newErrors: Record<string, string> = {}
-
-    if (!formData.fullName.trim()) newErrors.fullName = 'Full name is required'
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required'
-    if (!formData.email.trim()) newErrors.email = 'Email address is required'
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Invalid email address'
-    if (!formData.city.trim()) newErrors.city = 'City is required'
-    if (!formData.state.trim()) newErrors.state = 'State is required'
-    if (!formData.country.trim()) newErrors.country = 'Country is required'
-    if (!formData.occupation.trim()) newErrors.occupation = 'Occupation is required'
-    if (!formData.experience) newErrors.experience = 'Years of experience is required'
-    if (formData.interests.length === 0) newErrors.interests = 'Select at least one area of interest'
-    if (!formData.bankName.trim()) newErrors.bankName = 'Bank name is required'
-    if (!formData.accountName.trim()) newErrors.accountName = 'Account name is required'
-    if (!formData.accountNumber.trim()) newErrors.accountNumber = 'Account number is required'
-    if (!formData.heardAbout.trim()) newErrors.heardAbout = 'Please tell us how you heard about us'
-    if (!formData.agreeTerms) newErrors.agreeTerms = 'You must agree to the Terms and Conditions'
-    if (!formData.agreePrivacy) newErrors.agreePrivacy = 'You must agree to the Privacy Policy'
-    if (!formData.agreeContact) newErrors.agreeContact = 'You must consent to being contacted'
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-
-    if (!validateForm()) return
-
-    setLoading(true)
-    setApiError('')
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault()
+    setStatus('submitting')
+    setFeedback('')
 
     try {
       const res = await fetch('/api/send-affiliate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          website_url: websiteUrl,
+          formStartedAt,
+        }),
       })
-
       const data = await res.json()
-
       if (!res.ok) {
-        setApiError(data.error || 'Something went wrong. Please try again.')
+        setStatus('error')
+        setFeedback(data.error || 'Please complete all required fields and try again.')
         return
       }
-
-      setSubmitted(true)
-      setFormData({
-        fullName: '',
-        dateOfBirth: '',
-        gender: '',
-        phone: '',
-        whatsapp: '',
-        email: '',
-        address: '',
-        city: '',
-        state: '',
-        country: '',
-        occupation: '',
-        company: '',
-        experience: '',
-        interests: [],
-        bankName: '',
-        accountName: '',
-        accountNumber: '',
-        heardAbout: '',
-        socialMedia: '',
-        website: '',
-        agreeTerms: false,
-        agreePrivacy: false,
-        agreeContact: false,
-      })
-
-      setTimeout(() => setSubmitted(false), 8000)
+      setStatus('success')
+      setFeedback(data.message || 'Your affiliate application has been received.')
     } catch {
-      setApiError('Network error. Please check your connection and try again.')
-    } finally {
-      setLoading(false)
+      setStatus('error')
+      setFeedback('Network error submitting application. Please try again.')
     }
-  }
-
-  if (submitted) {
-    return (
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="bg-green-50 border-2 border-green-200 rounded-xl p-8 text-center"
-      >
-        <CheckCircle className="w-16 h-16 text-green-600 mx-auto mb-4" />
-        <h3 className="text-2xl font-bold text-green-900 mb-2">Application Submitted Successfully!</h3>
-        <p className="text-green-700 mb-4">
-          Thank you for applying to join our Affiliate Program. Our team will review your application and contact you within 2-3 business days.
-        </p>
-        <p className="text-sm text-green-600">We&apos;re excited to have you on board!</p>
-      </motion.div>
-    )
   }
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-card rounded-2xl p-8 md:p-10 border border-border shadow-lg space-y-10"
+      className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-6"
+      noValidate
     >
-      {apiError && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 flex items-center gap-2"
-        >
-          <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
-          {apiError}
-        </motion.div>
-      )}
-      {/* Personal Information */}
-      <div className="space-y-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-primary font-bold">1</span>
-          </div>
-          <h3 className="text-2xl font-bold text-card-foreground">Personal Information</h3>
-        </div>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="aff-website-url">Website</label>
+        <input
+          id="aff-website-url"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={websiteUrl}
+          onChange={(e) => setWebsiteUrl(e.target.value)}
+        />
+      </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Full Name <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="fullName"
-              value={formData.fullName}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.fullName ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your full name"
-            />
-            {errors.fullName && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.fullName}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Date of Birth</label>
-            <input
-              type="date"
-              name="dateOfBirth"
-              value={formData.dateOfBirth}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Gender</label>
-            <select
-              name="gender"
-              value={formData.gender}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-            >
-              <option value="">Select gender</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Phone Number <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.phone ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your phone number"
-            />
-            {errors.phone && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.phone}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">WhatsApp Number</label>
-            <input
-              type="tel"
-              name="whatsapp"
-              value={formData.whatsapp}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-              placeholder="Enter your WhatsApp number"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Email Address <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.email ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your email address"
-            />
-            {errors.email && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.email}
-              </p>
-            )}
-          </div>
-        </div>
-
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">Residential Address</label>
+          <label htmlFor="aff-fullName" className="block text-sm font-medium mb-1.5">
+            Full Name <span className="text-destructive">*</span>
+          </label>
           <input
+            id="aff-fullName"
             type="text"
-            name="address"
-            value={formData.address}
-            onChange={handleChange}
-            className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-            placeholder="Enter your residential address"
+            required
+            value={formData.fullName}
+            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
           />
         </div>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              City <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="city"
-              value={formData.city}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.city ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your city"
-            />
-            {errors.city && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.city}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              State <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="state"
-              value={formData.state}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.state ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your state"
-            />
-            {errors.state && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.state}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Country <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="country"
-              value={formData.country}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.country ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your country"
-            />
-            {errors.country && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.country}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Professional Information */}
-      <div className="space-y-6 pt-10 border-t border-border">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-primary font-bold">2</span>
-          </div>
-          <h3 className="text-2xl font-bold text-card-foreground">Professional Information</h3>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Occupation <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="occupation"
-              value={formData.occupation}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.occupation ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your occupation"
-            />
-            {errors.occupation && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.occupation}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Company Name</label>
-            <input
-              type="text"
-              name="company"
-              value={formData.company}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-              placeholder="Enter your company name (optional)"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Years of Experience <span className="text-red-500">*</span>
-            </label>
-            <select
-              name="experience"
-              value={formData.experience}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.experience ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-            >
-              <option value="">Select experience level</option>
-              <option value="0-2">0-2 years</option>
-              <option value="2-5">2-5 years</option>
-              <option value="5-10">5-10 years</option>
-              <option value="10+">10+ years</option>
-            </select>
-            {errors.experience && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.experience}
-              </p>
-            )}
-          </div>
-        </div>
-
         <div>
-          <label className="block text-sm font-medium text-foreground mb-3">
-            Areas of Interest <span className="text-red-500">*</span>
+          <label htmlFor="aff-email" className="block text-sm font-medium mb-1.5">
+            Email Address <span className="text-destructive">*</span>
           </label>
-          <div className="space-y-3">
-            {interestOptions.map((option) => (
-              <label key={option} className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  name="interests"
-                  value={option}
-                  checked={formData.interests.includes(option)}
-                  onChange={handleChange}
-                  className="w-4 h-4 text-primary rounded border-border"
-                />
-                <span className="text-foreground">{option}</span>
-              </label>
-            ))}
-          </div>
-          {errors.interests && (
-            <p className="text-red-600 text-sm mt-2 flex items-center gap-1">
-              <AlertCircle className="w-4 h-4" />
-              {errors.interests}
-            </p>
-          )}
+          <input
+            id="aff-email"
+            type="email"
+            required
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
         </div>
-      </div>
-
-      {/* Banking Details */}
-      <div className="space-y-6 pt-10 border-t border-border">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-primary font-bold">3</span>
-          </div>
-          <h3 className="text-2xl font-bold text-card-foreground">Banking Details</h3>
-        </div>
-        <p className="text-sm text-muted-foreground mb-6 ml-13">
-          Your banking details are used only for approved commission payments and are kept secure.
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Bank Name <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="bankName"
-              value={formData.bankName}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.bankName ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your bank name"
-            />
-            {errors.bankName && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.bankName}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Account Name <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="accountName"
-              value={formData.accountName}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.accountName ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter account holder name"
-            />
-            {errors.accountName && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.accountName}
-              </p>
-            )}
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-foreground mb-2">
-              Account Number <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              name="accountNumber"
-              value={formData.accountNumber}
-              onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-                errors.accountNumber ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-              }`}
-              placeholder="Enter your account number"
-            />
-            {errors.accountNumber && (
-              <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-                <AlertCircle className="w-4 h-4" />
-                {errors.accountNumber}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Referral & Marketing */}
-      <div className="space-y-6 pt-10 border-t border-border">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-primary font-bold">4</span>
-          </div>
-          <h3 className="text-2xl font-bold text-card-foreground">Referral & Marketing</h3>
-        </div>
-
         <div>
-          <label className="block text-sm font-medium text-foreground mb-2">
-            How did you hear about us? <span className="text-red-500">*</span>
+          <label htmlFor="aff-phone" className="block text-sm font-medium mb-1.5">
+            Phone Number <span className="text-destructive">*</span>
           </label>
-          <select
-            name="heardAbout"
-            value={formData.heardAbout}
-            onChange={handleChange}
-            className={`w-full px-4 py-3 rounded-lg border transition-colors ${
-              errors.heardAbout ? 'border-red-500 bg-red-50' : 'border-border bg-background'
-            }`}
-          >
-            <option value="">Select an option</option>
-            <option value="social-media">Social Media</option>
-            <option value="website">Website</option>
-            <option value="referral">Referral</option>
-            <option value="news">News/Media</option>
-            <option value="other">Other</option>
-          </select>
-          {errors.heardAbout && (
-            <p className="text-red-600 text-sm mt-1 flex items-center gap-1">
-              <AlertCircle className="w-4 h-4" />
-              {errors.heardAbout}
-            </p>
+          <input
+            id="aff-phone"
+            type="tel"
+            required
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="aff-whatsapp" className="block text-sm font-medium mb-1.5">
+            WhatsApp Number
+          </label>
+          <input
+            id="aff-whatsapp"
+            type="tel"
+            value={formData.whatsapp}
+            onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="aff-city" className="block text-sm font-medium mb-1.5">
+            City <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="aff-city"
+            type="text"
+            required
+            value={formData.city}
+            onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="aff-state" className="block text-sm font-medium mb-1.5">
+            State <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="aff-state"
+            type="text"
+            required
+            value={formData.state}
+            onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="aff-country" className="block text-sm font-medium mb-1.5">
+            Country <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="aff-country"
+            type="text"
+            required
+            value={formData.country}
+            onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+        <div>
+          <label htmlFor="aff-occupation" className="block text-sm font-medium mb-1.5">
+            Occupation <span className="text-destructive">*</span>
+          </label>
+          <input
+            id="aff-occupation"
+            type="text"
+            required
+            value={formData.occupation}
+            onChange={(e) => setFormData({ ...formData, occupation: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+      </div>
+
+      <div>
+        <p className="text-sm font-medium mb-2">Areas of Interest</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+          {INTEREST_OPTIONS.map((item) => (
+            <label key={item} className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formData.interests.includes(item)}
+                onChange={() => toggleInterest(item)}
+                className="h-4 w-4 accent-primary"
+              />
+              <span>{item}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <p className="text-xs text-muted-foreground leading-relaxed">
+        By submitting this application, you agree to our{' '}
+        <Link href="/privacy" className="text-primary underline">
+          Privacy Policy
+        </Link>{' '}
+        and understand that affiliate enrollment is subject to direct verification.
+      </p>
+
+      {feedback && (
+        <div
+          role="alert"
+          className={`flex items-start gap-2.5 p-4 rounded-md border text-sm ${
+            status === 'error'
+              ? 'bg-red-50 border-red-200 text-red-900'
+              : 'bg-emerald-50 border-emerald-200 text-emerald-950'
+          }`}
+        >
+          {status === 'error' ? (
+            <AlertCircle className="w-4 h-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
+          ) : (
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
           )}
+          <span>{feedback}</span>
         </div>
+      )}
 
-        <div className="grid md:grid-cols-2 gap-6">
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Social Media Handles</label>
-            <input
-              type="text"
-              name="socialMedia"
-              value={formData.socialMedia}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-              placeholder="e.g., @yourhandle (optional)"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Website</label>
-            <input
-              type="url"
-              name="website"
-              value={formData.website}
-              onChange={handleChange}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background"
-              placeholder="https://yourwebsite.com (optional)"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Agreement */}
-      <div className="space-y-4 pt-10 border-t border-border">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-primary font-bold">5</span>
-          </div>
-          <h3 className="text-2xl font-bold text-card-foreground">Agreement</h3>
-        </div>
-
-        <label className="flex items-start gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            name="agreeTerms"
-            checked={formData.agreeTerms}
-            onChange={handleChange}
-            className="w-4 h-4 text-primary rounded border-border mt-1 flex-shrink-0"
-          />
-          <span className="text-foreground">
-            I agree to the <a href="/terms" className="text-primary hover:underline">Terms and Conditions</a>
-            <span className="text-red-500">*</span>
-          </span>
-        </label>
-        {errors.agreeTerms && (
-          <p className="text-red-600 text-sm flex items-center gap-1 ml-7">
-            <AlertCircle className="w-4 h-4" />
-            {errors.agreeTerms}
-          </p>
-        )}
-
-        <label className="flex items-start gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            name="agreePrivacy"
-            checked={formData.agreePrivacy}
-            onChange={handleChange}
-            className="w-4 h-4 text-primary rounded border-border mt-1 flex-shrink-0"
-          />
-          <span className="text-foreground">
-            I agree to the <a href="/privacy" className="text-primary hover:underline">Privacy Policy</a>
-            <span className="text-red-500">*</span>
-          </span>
-        </label>
-        {errors.agreePrivacy && (
-          <p className="text-red-600 text-sm flex items-center gap-1 ml-7">
-            <AlertCircle className="w-4 h-4" />
-            {errors.agreePrivacy}
-          </p>
-        )}
-
-        <label className="flex items-start gap-3 cursor-pointer">
-          <input
-            type="checkbox"
-            name="agreeContact"
-            checked={formData.agreeContact}
-            onChange={handleChange}
-            className="w-4 h-4 text-primary rounded border-border mt-1 flex-shrink-0"
-          />
-          <span className="text-foreground">
-            I consent to being contacted regarding the Affiliate Program <span className="text-red-500">*</span>
-          </span>
-        </label>
-        {errors.agreeContact && (
-          <p className="text-red-600 text-sm flex items-center gap-1 ml-7">
-            <AlertCircle className="w-4 h-4" />
-            {errors.agreeContact}
-          </p>
-        )}
-      </div>
-
-      {/* Submit Button */}
       <button
         type="submit"
-        disabled={loading}
-        className="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+        disabled={status === 'submitting'}
+        className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"
       >
-        {loading && <Loader className="w-5 h-5 animate-spin" />}
-        {loading ? 'Submitting...' : 'Apply Now'}
+        <Send className="w-4 h-4" aria-hidden="true" />
+        {status === 'submitting' ? 'Submitting Application...' : 'Submit Affiliate Application'}
       </button>
     </form>
   )

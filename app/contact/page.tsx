@@ -1,88 +1,162 @@
-import { Hero } from '@/components/Hero'
+import Link from 'next/link'
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { SITE_CONFIG } from '@/lib/site-config'
+import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo'
+import { SiteHeader } from '@/components/SiteHeader'
+import { SiteFooter } from '@/components/SiteFooter'
 import { ContactForm } from '@/components/ContactForm'
-import { CTA } from '@/components/CTA'
-import { Navigation } from '@/components/Navigation'
-import { Footer } from '@/components/Footer'
+import { JsonLd } from '@/components/JsonLd'
 
-export const metadata = {
-  title: 'Contact Us | Utedeco Properties',
+export const metadata = buildMetadata({
+  title: 'Contact UTEDECO Properties | Abuja Real Estate Office',
   description:
-    'Get in touch with Utedeco Properties. Contact our team for inquiries, consultations, or to schedule a property viewing.',
-}
+    'Contact UTEDECO Properties at FHA Estate, Lugbe, Abuja. Call 07031045001, chat via WhatsApp, email utedecoproperties@gmail.com, or submit a structured corporate enquiry.',
+  path: '/contact',
+})
 
-export default function Contact() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>
+}) {
+  const resolvedParams = await searchParams
+  const validValues = new Set<string>(SITE_CONFIG.enquiryCategories.map((c) => c.value))
+  const defaultCategory =
+    resolvedParams?.service && validValues.has(resolvedParams.service)
+      ? resolvedParams.service
+      : 'general'
+
   return (
     <>
-      <Navigation />
+      <JsonLd
+        data={getWebPageSchema({
+          title: 'Contact UTEDECO Properties',
+          description: 'Verified Abuja office address, phone, WhatsApp, and enquiry form.',
+          path: '/contact',
+        })}
+      />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ])}
+      />
+      <SiteHeader />
+
       <main className="overflow-x-clip">
-        {/* Hero Section */}
-        <Hero
-          title="Let&apos;s Build Together"
-          subtitle="Contact Us"
-          description="Have questions about our services or properties? Our team of experts is ready to help you navigate your real estate journey and achieve your goals."
-          image="/images/family-receiving-keys.png"
-          imageAlt="Happy African family receiving house keys from real estate consultant"
-        />
-
-        {/* Contact Form Section */}
-        <ContactForm />
-
-        {/* FAQ Section */}
-        <section className="py-16 md:py-24 bg-background">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-                Frequently Asked Questions
-              </h2>
-            </div>
-
-            <div className="space-y-6">
-              {[
-                {
-                  q: 'How can I invest in Utedeco projects?',
-                  a: 'We offer flexible investment options including direct property purchases, investment partnerships, and joint ventures. Contact our investment advisory team to discuss the best option for your financial goals.',
-                },
-                {
-                  q: 'What is your payment plan policy?',
-                  a: 'We offer flexible payment plans tailored to individual needs, typically ranging from 20% deposit to 12-36 months installment plans. Payment terms vary by project type.',
-                },
-                {
-                  q: 'Do you provide property management services?',
-                  a: 'Yes, we offer comprehensive property management services including maintenance, tenant management, financial reporting, and legal compliance for residential and commercial properties.',
-                },
-                {
-                  q: 'Are your projects certified and approved?',
-                  a: 'All our projects comply with Nigerian real estate regulations and have necessary approvals from relevant authorities. We maintain highest quality and safety standards.',
-                },
-                {
-                  q: 'What is the timeline for project completion?',
-                  a: 'Project timelines vary based on project type and scope. Typically, residential projects take 18-36 months. We ensure timely delivery while maintaining quality standards.',
-                },
-                {
-                  q: 'Can I schedule a site visit or property tour?',
-                  a: 'Absolutely! We encourage site visits and property tours. Please contact us to schedule your visit. Our team will provide detailed project information and answer all your questions.',
-                },
-              ].map((faq, i) => (
-                <div key={i} className="bg-card rounded-xl p-8 border border-border">
-                  <h3 className="text-lg font-semibold text-card-foreground mb-3">{faq.q}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{faq.a}</p>
-                </div>
-              ))}
-            </div>
+        <section className="bg-card border-b border-border py-14 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
+            <p className="text-xs font-medium text-primary">Contact Us</p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+              Speak With UTEDECO Properties
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              Reach our Abuja head office regarding property acquisitions, development projects, construction scopes, property management, or partnerships.
+            </p>
           </div>
         </section>
 
-        {/* CTA */}
-        <CTA
-          title="Ready to Get Started?"
-          description="Connect with our team today and let&apos;s explore how we can help you achieve your real estate goals."
-          buttons={[
-            { label: 'Schedule Consultation', href: '#contact', variant: 'primary' },
-            { label: 'View Projects', href: '/projects', variant: 'secondary' },
-          ]}
-        />
+        <section className="py-14 md:py-20 bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="bg-card border border-border rounded-lg p-6 md:p-7 space-y-5">
+                <h2 className="font-display text-xl font-semibold text-foreground">
+                  Verified Office Channels
+                </h2>
+
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-medium text-foreground">Head Office Address</p>
+                      <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                        {SITE_CONFIG.contact.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-medium text-foreground">Telephone</p>
+                      <a
+                        href={`tel:${SITE_CONFIG.contact.phoneE164}`}
+                        className="text-primary hover:underline mt-0.5 inline-block"
+                      >
+                        {SITE_CONFIG.contact.phoneDisplay}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <MessageCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-medium text-foreground">WhatsApp Direct</p>
+                      <a
+                        href={SITE_CONFIG.contact.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline mt-0.5 inline-flex items-center gap-1"
+                      >
+                        Message on WhatsApp ({SITE_CONFIG.contact.phoneDisplay})
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-medium text-foreground">Official Email</p>
+                      <a
+                        href={`mailto:${SITE_CONFIG.contact.email}`}
+                        className="text-primary hover:underline mt-0.5 inline-block break-all"
+                      >
+                        {SITE_CONFIG.contact.email}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+                <h2 className="font-display text-lg font-semibold text-foreground">
+                  Lugbe, Abuja Location Directions
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Neighbourhood B, FHA Estate, Along 42 Road, Lugbe, Abuja, Federal Capital Territory, Nigeria.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <a
+                    href={SITE_CONFIG.contact.mapSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[42px] inline-flex items-center gap-2 px-4 py-2 rounded-md border border-border bg-background text-sm font-medium text-foreground hover:border-primary transition-colors"
+                  >
+                    Open in Google Maps
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  <Link
+                    href="/list-your-property"
+                    className="min-h-[42px] inline-flex items-center px-4 py-2 rounded-md text-sm font-medium text-primary hover:underline"
+                  >
+                    Want to list a property?
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <h2 className="font-display text-2xl font-bold text-foreground">
+                Send an Enquiry
+              </h2>
+              <ContactForm defaultCategory={defaultCategory} />
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer />
+
+      <SiteFooter />
     </>
   )
 }

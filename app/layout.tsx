@@ -1,44 +1,81 @@
 import type { Metadata, Viewport } from 'next'
+import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
+import { SITE_CONFIG } from '@/lib/site-config'
+import { getOrganizationSchema, getWebSiteSchema } from '@/lib/seo'
+import { JsonLd } from '@/components/JsonLd'
 import './globals.css'
 
-const Analytics = () => null
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-plus-jakarta',
+  display: 'swap',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  title: 'Utedeco Properties | Premium Real Estate Solutions in Nigeria',
-  description: 'Building Value. Creating Opportunities. Developing Communities. Utedeco Properties delivers trusted real estate solutions, property development, and construction services.',
-  generator: 'v0.app',
-  metadataBase: new URL('https://utedeco-properties.com'),
+  title: {
+    default: 'UTEDECO Properties | Real Estate, Property Development & Construction in Nigeria',
+    template: '%s | UTEDECO Properties',
+  },
+  description: SITE_CONFIG.description,
+  metadataBase: new URL(SITE_CONFIG.url),
   openGraph: {
-    title: 'Utedeco Properties | Premium Real Estate Solutions',
-    description: 'Building Value. Creating Opportunities. Developing Communities.',
-    url: 'https://utedeco-properties.com',
-    siteName: 'Utedeco Properties',
+    title: 'UTEDECO Properties | Real Estate, Property Development & Construction',
+    description: SITE_CONFIG.description,
+    url: SITE_CONFIG.url,
+    siteName: SITE_CONFIG.name,
+    locale: 'en_NG',
     images: [
       {
-        url: '/og-image.png',
+        url: `${SITE_CONFIG.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Utedeco Properties',
+        alt: 'UTEDECO Properties — Real Estate, Property Development & Construction',
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Utedeco Properties | Premium Real Estate Solutions',
-    description: 'Building Value. Creating Opportunities. Developing Communities.',
-    images: ['/og-image.png'],
+    title: 'UTEDECO Properties | Real Estate, Property Development & Construction',
+    description: SITE_CONFIG.description,
+    images: [`${SITE_CONFIG.url}/og-image.png`],
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32' },
+    ],
     apple: '/apple-icon.png',
   },
-  keywords: ['real estate Nigeria', 'property development', 'luxury homes', 'investment', 'construction'],
+  keywords: [
+    'UTEDECO Properties',
+    'real estate Nigeria',
+    'Abuja real estate',
+    'property development Nigeria',
+    'construction services Abuja',
+    'property management Nigeria',
+    'real estate investment advisory',
+  ],
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#0B6E4F',
+  themeColor: '#0B5D42',
   width: 'device-width',
   initialScale: 1,
   userScalable: true,
@@ -50,34 +87,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'RealEstateAgent',
-              name: 'Utedeco Properties',
-              image: '/og-image.png',
-              description: 'Premium real estate solutions in Nigeria',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: 'No. 52, Along 42 Road, Neighbourhood B, FHA Estate, Lugbe, Abuja, Nigeria',
-                addressCountry: 'NG',
-              },
-              telephone: '+2347031045001',
-              email: 'utedecoproperties@gmail.com',
-              sameAs: [
-                'https://utedeco.com',
-              ],
-            }),
-          }}
-        />
-      </head>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
       <body className="antialiased bg-background text-foreground">
+        <JsonLd data={getOrganizationSchema()} />
+        <JsonLd data={getWebSiteSchema()} />
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

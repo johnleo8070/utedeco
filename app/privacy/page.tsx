@@ -1,238 +1,185 @@
-'use client'
+import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo'
+import { SITE_CONFIG } from '@/lib/site-config'
+import { SiteHeader } from '@/components/SiteHeader'
+import { SiteFooter } from '@/components/SiteFooter'
+import { JsonLd } from '@/components/JsonLd'
 
-import { Navigation } from '@/components/Navigation'
-import { Footer } from '@/components/Footer'
+export const metadata = buildMetadata({
+  title: 'Privacy Policy | UTEDECO Properties',
+  description:
+    'Read how UTEDECO Properties collects, processes, protects, and retains personal information submitted through our digital platforms.',
+  path: '/privacy',
+})
 
-export default function PrivacyPolicy() {
-  const sections = [
-    {
-      number: '1',
-      title: 'Information We Collect',
-      subsections: [
-        {
-          heading: 'Personal Information',
-          content: 'When you contact us, request information, or use our services, we may collect:',
-          items: [
-            'Full Name',
-            'Email Address',
-            'Phone Number',
-            'Residential or Business Address (where applicable)',
-            'Property preferences',
-            'Investment interests',
-            'Company name (for corporate clients)',
-            'Any information you voluntarily provide through forms or email',
-          ],
-        },
-        {
-          heading: 'Non-Personal Information',
-          content: 'We may automatically collect:',
-          items: [
-            'IP Address',
-            'Browser type',
-            'Device information',
-            'Operating system',
-            'Pages visited',
-            'Time spent on our website',
-            'Referral source',
-            'Cookies and analytics data',
-          ],
-        },
-      ],
-    },
-    {
-      number: '2',
-      title: 'How We Use Your Information',
-      content:
-        'We use your information to respond to enquiries, provide real estate and consultancy services, process property requests, schedule property inspections, send quotations and proposals, improve our website and customer experience, provide customer support, communicate updates regarding our services, send newsletters and marketing communications (where permitted), and comply with legal and regulatory obligations.',
-    },
-    {
-      number: '3',
-      title: 'Cookies',
-      content:
-        'Our website may use cookies and similar technologies to improve website functionality, remember your preferences, analyze website traffic, measure website performance, and improve user experience. You can disable cookies through your browser settings, although some features of the website may not function properly.',
-    },
-    {
-      number: '4',
-      title: 'Information Sharing',
-      content:
-        'UTEDECO PROPERTIES does not sell, rent, or trade your personal information. We may share your information only when necessary with professional consultants, construction partners, licensed surveyors, licensed valuers, legal advisers, financial institutions, technology service providers, and government or regulatory agencies where required by law. All partners are expected to maintain appropriate confidentiality and data protection standards.',
-    },
-    {
-      number: '5',
-      title: 'Data Security',
-      content:
-        'We implement appropriate technical, administrative, and organizational security measures to protect your information against unauthorized access, data loss, misuse, alteration, disclosure, and destruction. While we strive to protect your information, no internet transmission or electronic storage method is completely secure.',
-    },
-    {
-      number: '6',
-      title: 'Third-Party Services',
-      content:
-        'Our website may contain links to third-party websites or integrate third-party services such as Google Maps, social media platforms, payment providers, and analytics services. We are not responsible for the privacy practices of these third-party services. We encourage you to review their privacy policies before providing personal information.',
-    },
-    {
-      number: '7',
-      title: 'Your Rights',
-      content: 'Depending on applicable law, you may have the right to:',
-      items: [
-        'Request access to your personal information',
-        'Correct inaccurate information',
-        'Request deletion of your personal information',
-        'Withdraw consent where processing is based on consent',
-        'Object to certain processing activities',
-        'Request a copy of the personal information we hold about you',
-      ],
-      footer: 'To exercise these rights, please contact us using the details below.',
-    },
-    {
-      number: '8',
-      title: 'Marketing Communications',
-      content:
-        'If you subscribe to our newsletters or promotional communications, you may opt out at any time by clicking the unsubscribe link in our emails, or contacting us directly.',
-    },
-    {
-      number: '9',
-      title: 'Data Retention',
-      content:
-        'We retain personal information only for as long as necessary to provide our services, meet legal and regulatory obligations, resolve disputes, enforce agreements, and maintain business records. When no longer required, your information will be securely deleted or anonymized.',
-    },
-    {
-      number: '10',
-      title: "Children's Privacy",
-      content:
-        'Our services are intended for adults and businesses. We do not knowingly collect personal information from children under the age required by applicable law without appropriate consent.',
-    },
-    {
-      number: '11',
-      title: 'Changes to This Privacy Policy',
-      content:
-        'We may update this Privacy Policy from time to time to reflect changes in our services, legal requirements, or business practices. Any updates will be posted on this page with a revised effective date.',
-    },
-    {
-      number: '12',
-      title: 'Contact Us',
-      content:
-        'If you have any questions regarding this Privacy Policy or how we handle your personal information, please contact us:',
-      contact: true,
-    },
-  ]
+const SECTIONS = [
+  {
+    number: '01',
+    title: 'Information We Collect',
+    subsections: [
+      {
+        heading: 'Personal Information',
+        content: 'When you contact us, request information, or submit property/partnership records, we may collect:',
+        items: [
+          'Full Name',
+          'Email Address',
+          'Phone and WhatsApp Numbers',
+          'Residential, Property, or Business Address (where applicable)',
+          'Property details, pricing preferences, and uploaded media or supporting documents',
+          'Company name and occupation (for corporate or partnership enquiries)',
+          'Any information you voluntarily provide through forms or email',
+        ],
+      },
+      {
+        heading: 'Non-Personal Information',
+        content: 'Standard technical logs and analytics may record:',
+        items: [
+          'IP Address (used for security and rate limiting)',
+          'Browser type, device category, and operating system',
+          'Pages visited and referral source',
+        ],
+      },
+    ],
+  },
+  {
+    number: '02',
+    title: 'How We Use Your Information',
+    content:
+      'We use your information to respond to enquiries, verify property or partnership submissions, coordinate property inspections, prepare quotations and proposals, improve website reliability, communicate updates where requested, and comply with legal and regulatory obligations.',
+  },
+  {
+    number: '03',
+    title: 'Cookies',
+    content:
+      'Our website may use essential cookies and analytics technologies to maintain core functionality and measure traffic. You may adjust cookie controls in your browser settings.',
+  },
+  {
+    number: '04',
+    title: 'Information Sharing',
+    content:
+      'UTEDECO PROPERTIES does not sell, rent, or trade your personal information. We share data only when strictly required with professional consultants, licensed surveyors, legal advisers, financial institutions, technology infrastructure providers, or statutory authorities where required by law.',
+  },
+  {
+    number: '05',
+    title: 'Data Security & Retention',
+    content:
+      'We apply technical and organizational safeguards to protect submitted records against unauthorized access, misuse, or disclosure, and retain records only for as long as necessary to deliver services or fulfill statutory requirements.',
+  },
+  {
+    number: '06',
+    title: 'Your Rights',
+    content:
+      'Subject to applicable Nigerian data protection laws, you may request access to, correction of, or deletion of personal information we hold about you, or withdraw consent for marketing updates.',
+  },
+  {
+    number: '07',
+    title: 'Changes to This Policy',
+    content:
+      'We may update this Privacy Policy periodically to reflect operational or statutory changes. Updates take effect when published on this page.',
+  },
+]
 
+export default function PrivacyPolicyPage() {
   return (
     <>
-      <Navigation />
-      <main className="min-h-screen bg-background overflow-x-clip">
-        {/* Header */}
-        <section className="bg-gradient-to-b from-primary/10 to-background py-16 md:py-24 pt-28">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Privacy Policy</h1>
-              <p className="text-lg text-muted-foreground">
-                Effective Date: July 17, 2026
-              </p>
-              <p className="text-muted-foreground mt-4">
-                Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and
-                protect your personal information.
-              </p>
-            </div>
+      <JsonLd
+        data={getWebPageSchema({
+          title: 'Privacy Policy | UTEDECO Properties',
+          description: 'Privacy Policy for UTEDECO Properties.',
+          path: '/privacy',
+        })}
+      />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Privacy Policy', path: '/privacy' },
+        ])}
+      />
+      <SiteHeader />
+
+      <main className="overflow-x-clip bg-background">
+        <section className="bg-card border-b border-border py-14 md:py-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+            <p className="text-xs font-medium text-primary">Legal &amp; Governance</p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground">
+              Privacy Policy
+            </h1>
+            <p className="text-sm text-muted-foreground">Effective Date: July 17, 2026</p>
+            <p className="text-base text-muted-foreground leading-relaxed pt-2">
+              This Privacy Policy explains how UTEDECO PROPERTIES collects, uses, safeguards, and processes personal information provided through our website.
+            </p>
           </div>
         </section>
 
-        {/* Content */}
-        <section className="py-16 md:py-24">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="prose prose-invert max-w-none space-y-12">
-              <p className="text-foreground text-lg">
-                By accessing or using our website, you agree to the terms of this Privacy Policy.
-              </p>
-
-              {sections.map((section) => (
-                <div
-                  key={section.number}
-                  className="space-y-4"
-                >
-                  <div className="flex gap-4">
-                    <div className="text-3xl font-bold text-secondary flex-shrink-0">{section.number}</div>
-                    <div className="flex-1 min-w-0">
-                      <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">{section.title}</h2>
-
-                      {section.subsections ? (
-                        <div className="space-y-6">
-                          {section.subsections.map((subsection, sidx) => (
-                            <div key={sidx} className="space-y-3">
-                              <h3 className="text-lg font-semibold text-foreground">{subsection.heading}</h3>
-                              <p className="text-muted-foreground">{subsection.content}</p>
-                              {subsection.items && (
-                                <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                                  {subsection.items.map((item, itemidx) => (
-                                    <li key={itemidx}>{item}</li>
-                                  ))}
-                                </ul>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      ) : section.items ? (
-                        <div className="space-y-3">
-                          {section.content && <p className="text-muted-foreground mb-4">{section.content}</p>}
-                          <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                            {section.items.map((item, itemidx) => (
-                              <li key={itemidx}>{item}</li>
-                            ))}
-                          </ul>
-                          {section.footer && <p className="text-muted-foreground mt-4">{section.footer}</p>}
-                        </div>
-                      ) : section.contact ? (
-                        <div className="space-y-4 bg-primary/5 rounded-lg p-6 border border-primary/20">
-                          <p className="text-muted-foreground">{section.content}</p>
-                          <div className="space-y-3">
-                            <div>
-                              <p className="font-semibold text-foreground mb-2">UTEDECO PROPERTIES</p>
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Address:</p>
-                              <p className="text-muted-foreground">
-                                No. 52, Along 42 Road, Neighbourhood B, FHA Estate, Lugbe, Abuja, Nigeria
-                              </p>
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Phone:</p>
-                              <a
-                                href="tel:+2347031045001"
-                                className="text-secondary hover:text-yellow-300 transition-colors"
-                              >
-                                07031045001
-                              </a>
-                            </div>
-                            <div>
-                              <p className="font-semibold text-foreground">Email:</p>
-                              <a
-                                href="mailto:utedecoproperties@gmail.com"
-                                className="text-secondary hover:text-yellow-300 transition-colors break-all"
-                              >
-                                utedecoproperties@gmail.com
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      ) : (
-                        <p className="text-muted-foreground leading-relaxed">{section.content}</p>
-                      )}
-                    </div>
-                  </div>
+        <section className="py-14 md:py-20">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            {SECTIONS.map((section) => (
+              <article
+                key={section.number}
+                className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-4"
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className="font-mono text-xs text-primary tabular-nums">{section.number}</span>
+                  <h2 className="font-display text-xl md:text-2xl font-semibold text-foreground">
+                    {section.title}
+                  </h2>
                 </div>
-              ))}
 
-              <div className="bg-primary/5 rounded-lg p-6 border border-primary/20 mt-12">
-                <p className="text-foreground font-semibold mb-2">Commitment to Privacy</p>
-                <p className="text-muted-foreground">
-                  We are committed to protecting your privacy and handling your information responsibly, transparently,
-                  and in accordance with applicable laws.
+                {section.subsections ? (
+                  <div className="space-y-5">
+                    {section.subsections.map((sub) => (
+                      <div key={sub.heading} className="space-y-2">
+                        <h3 className="font-display text-base font-semibold text-foreground">
+                          {sub.heading}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">{sub.content}</p>
+                        <ul className="list-disc list-inside space-y-1.5 text-sm text-muted-foreground">
+                          {sub.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                    {section.content}
+                  </p>
+                )}
+              </article>
+            ))}
+
+            <article className="bg-card border border-border rounded-lg p-6 md:p-8 space-y-3">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-primary tabular-nums">08</span>
+                <h2 className="font-display text-xl md:text-2xl font-semibold text-foreground">
+                  Contact Information
+                </h2>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Questions regarding this Privacy Policy or data requests may be addressed to:
+              </p>
+              <div className="text-sm space-y-1.5 text-foreground pt-1">
+                <p className="font-semibold">{SITE_CONFIG.legalName}</p>
+                <p className="text-muted-foreground">{SITE_CONFIG.contact.address}</p>
+                <p>
+                  Phone:{' '}
+                  <a href={`tel:${SITE_CONFIG.contact.phoneE164}`} className="text-primary hover:underline">
+                    {SITE_CONFIG.contact.phoneDisplay}
+                  </a>
+                </p>
+                <p>
+                  Email:{' '}
+                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-primary hover:underline">
+                    {SITE_CONFIG.contact.email}
+                  </a>
                 </p>
               </div>
-            </div>
+            </article>
           </div>
         </section>
       </main>
-      <Footer />
+
+      <SiteFooter />
     </>
   )
 }

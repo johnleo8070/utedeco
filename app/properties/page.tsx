@@ -1,0 +1,58 @@
+import { getApprovedProperties } from '@/lib/data/properties'
+import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo'
+import { SiteHeader } from '@/components/SiteHeader'
+import { SiteFooter } from '@/components/SiteFooter'
+import { PropertyCatalog } from '@/components/PropertyCatalog'
+import { JsonLd } from '@/components/JsonLd'
+
+export const metadata = buildMetadata({
+  title: 'Properties for Sale & Lease in Nigeria | UTEDECO Properties',
+  description:
+    'Browse verified residential, commercial, and land listings from UTEDECO Properties, or submit an acquisition brief directly to our Abuja advisory team.',
+  path: '/properties',
+})
+
+export default function PropertiesPage() {
+  const properties = getApprovedProperties()
+
+  return (
+    <>
+      <JsonLd
+        data={getWebPageSchema({
+          title: 'Properties | UTEDECO Properties',
+          description: 'Verified residential, commercial, and land properties from UTEDECO Properties.',
+          path: '/properties',
+        })}
+      />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Properties', path: '/properties' },
+        ])}
+      />
+      <SiteHeader />
+
+      <main className="overflow-x-clip">
+        <section className="bg-card border-b border-border py-14 md:py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
+            <p className="text-xs font-medium text-primary">Property Discovery</p>
+            <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
+              Verified Properties &amp; Acquisition Mandates
+            </h1>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              Explore available residential, commercial, mixed-use, and land opportunities approved for publication by UTEDECO Properties.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 md:py-20 bg-background">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <PropertyCatalog properties={properties} />
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </>
+  )
+}
