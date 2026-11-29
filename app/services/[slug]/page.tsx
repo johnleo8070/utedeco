@@ -127,9 +127,8 @@ export default async function ServiceDetailPage({
                 <ArchitecturalImage
                   src={service.image}
                   alt={service.imageAlt}
+                  className={service.imageClassName}
                   priority
-                  isIllustrative
-                  illustrativeLabel="Illustrative architectural visual"
                   containerClassName="aspect-[16/10] rounded-lg"
                 />
               </div>

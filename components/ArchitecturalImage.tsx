@@ -31,11 +31,9 @@ export function ArchitecturalImage({
   priority = false,
   className = 'object-cover',
   containerClassName = 'aspect-[4/3]',
-  isIllustrative = false,
-  illustrativeLabel = 'Illustrative architectural visual',
   showPlaceholder = false,
-  placeholderTitle = 'UTEDECO Portfolio Archive',
-  placeholderSubtitle = 'Verified documentation pending publication',
+  placeholderTitle = 'UTEDECO Portfolio',
+  placeholderSubtitle = 'Property documentation available on request',
 }: ArchitecturalImageProps) {
   const [hasError, setHasError] = useState(false)
   const shouldRenderFallback = showPlaceholder || !src || hasError
@@ -81,14 +79,6 @@ export function ArchitecturalImage({
           onError={() => setHasError(true)}
           className={className}
         />
-      )}
-
-      {isIllustrative && !shouldRenderFallback && (
-        <div className="absolute bottom-2.5 left-2.5 right-2.5 pointer-events-none">
-          <span className="inline-block bg-charcoal/80 text-white text-[11px] tracking-tight px-2.5 py-1 rounded-sm backdrop-blur-[2px]">
-            {illustrativeLabel}
-          </span>
-        </div>
       )}
     </div>
   )

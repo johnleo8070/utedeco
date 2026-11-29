@@ -36,6 +36,25 @@ const CORE_VALUES = [
   },
 ]
 
+const FIELD_OPERATIONS_PHOTOS = [
+  {
+    src: '/assets/aistudio/IMG-20261129-WA0004_94343717.jpg',
+    alt: 'Site engineering inspection during access road grading and earthworks',
+  },
+  {
+    src: '/assets/aistudio/IMG-20261129-WA0006_0b39c4f9.jpg',
+    alt: 'Land surveying measurement with technical personnel on site',
+  },
+  {
+    src: '/assets/aistudio/IMG-20261129-WA0037_c629dcb4.jpg',
+    alt: 'Active estate construction review with project stakeholders',
+  },
+  {
+    src: '/assets/aistudio/IMG-20261129-WA0053_749d6ee1.jpg',
+    alt: 'Plot documentation handover on developed residential estate site',
+  },
+]
+
 export default function AboutPage() {
   return (
     <>
@@ -68,12 +87,11 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-6">
               <ArchitecturalImage
-                src="/images/about-hero.png"
-                alt="Illustrative architectural corporate backdrop representing property development"
+                src="/assets/aistudio/IMG-20261129-WA0050_ec6d34e2.jpg"
+                alt="Property consultation over estate master plan scale model"
                 priority
-                isIllustrative
-                illustrativeLabel="Illustrative architectural visual"
                 containerClassName="aspect-[16/10] rounded-lg"
+                className="object-cover object-top"
               />
             </div>
           </div>
@@ -103,7 +121,30 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-card border-b border-border">
+        <section className="py-16 md:py-22 bg-card border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="max-w-2xl space-y-2">
+              <p className="text-xs font-medium text-primary">Field Operations</p>
+              <h2 className="font-display text-3xl font-bold text-foreground">
+                On-Site Inspections, Surveying &amp; Execution
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {FIELD_OPERATIONS_PHOTOS.map((photo) => (
+                <ArchitecturalImage
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  containerClassName="aspect-[4/3] rounded-lg"
+                  className="object-cover object-top"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-24 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-medium text-primary">Core Values</p>
@@ -114,7 +155,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
               {CORE_VALUES.map((value) => (
-                <div key={value.title} className="bg-background border border-border rounded-lg p-5 space-y-2.5">
+                <div key={value.title} className="bg-card border border-border rounded-lg p-5 space-y-2.5">
                   <CheckCircle2 className="w-5 h-5 text-primary" aria-hidden="true" />
                   <h3 className="font-display text-base font-semibold text-foreground">{value.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
@@ -124,7 +165,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="py-16 md:py-22 bg-background border-b border-border">
+        <section className="py-16 md:py-22 bg-card border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-4">
               <p className="text-xs font-medium text-primary">Business Philosophy &amp; Approach</p>
@@ -136,7 +177,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+              <div className="bg-background border border-border rounded-lg p-6 space-y-3">
                 <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-primary">
                   <Users className="w-5 h-5" aria-hidden="true" />
                 </div>
@@ -147,7 +188,7 @@ export default function AboutPage() {
                   Verified leadership biographies and key personnel profiles are currently being compiled for publication by UTEDECO management.
                 </p>
               </div>
-              <div className="bg-card border border-border rounded-lg p-6 space-y-3">
+              <div className="bg-background border border-border rounded-lg p-6 space-y-3">
                 <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-primary">
                   <Clock className="w-5 h-5" aria-hidden="true" />
                 </div>
@@ -162,7 +203,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="py-16 bg-card">
+        <section className="py-16 bg-background">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
             <h2 className="font-display text-3xl font-bold text-foreground">
               Discuss Your Real Estate or Development Goals
@@ -180,7 +221,7 @@ export default function AboutPage() {
               </Link>
               <Link
                 href="/services"
-                className="min-h-[46px] inline-flex items-center px-6 py-3 rounded-md border border-border bg-background text-sm font-medium text-foreground hover:border-primary transition-colors"
+                className="min-h-[46px] inline-flex items-center px-6 py-3 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-primary transition-colors"
               >
                 View All Services
               </Link>

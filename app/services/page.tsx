@@ -56,8 +56,7 @@ export default function ServicesPage() {
                   <ArchitecturalImage
                     src={service.image}
                     alt={service.imageAlt}
-                    isIllustrative
-                    illustrativeLabel="Illustrative architectural visual"
+                    className={service.imageClassName}
                     containerClassName="aspect-[16/9]"
                   />
                 </Link>

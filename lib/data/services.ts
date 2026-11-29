@@ -7,6 +7,7 @@ export interface ServiceItem {
   description: string
   image: string
   imageAlt: string
+  imageClassName?: string
   enquiryCategory: string
   pendingConfirmation?: boolean
   confirmationNote?: string
@@ -26,8 +27,9 @@ export const SERVICES: ServiceItem[] = [
       'Structured property acquisition and disposition support connecting verified buyers, sellers, and landowners.',
     description:
       'UTEDECO Properties facilitates transparent residential, commercial, and land transactions across Nigeria. We assist buyers and property owners with property presentation, site inspections, documentation coordination, and transaction execution.',
-    image: '/images/service-sales.png',
-    imageAlt: 'Illustrative residential property exterior for real estate sales',
+    image: '/assets/aistudio/IMG-20261129-WA0053_749d6ee1.jpg',
+    imageAlt: 'On-site plot allocation documentation handover at residential development',
+    imageClassName: 'object-cover object-top',
     enquiryCategory: 'property-purchase',
     deliverables: [
       'Guided property search aligned with location and budget criteria',
@@ -70,8 +72,9 @@ export const SERVICES: ServiceItem[] = [
       'End-to-end residential, commercial, and estate development structured around architectural quality and viability.',
     description:
       'From land feasibility and concept planning through design coordination and delivery, UTEDECO Properties structures residential estates, mixed-use assets, and joint-venture developments tailored to practical market demand.',
-    image: '/images/service-development.png',
-    imageAlt: 'Illustrative residential estate development streetscape',
+    image: '/assets/aistudio/IMG-20261129-WA0019_d843b886.jpg',
+    imageAlt: 'Multi-unit contemporary residential estate development under site completion',
+    imageClassName: 'object-cover',
     enquiryCategory: 'property-development',
     deliverables: [
       'Site evaluation and preliminary development feasibility assessments',
@@ -114,8 +117,9 @@ export const SERVICES: ServiceItem[] = [
       'Disciplined residential, commercial, renovation, and civil infrastructure execution led by project oversight.',
     description:
       'Our construction practice delivers structured building works, structural renovations, and supporting civil infrastructure with clear scheduling, transparent material specifications, and active site supervision.',
-    image: '/images/service-construction.png',
-    imageAlt: 'Illustrative active building construction site',
+    image: '/assets/aistudio/IMG-20261129-WA0026_28f9e346.jpg',
+    imageAlt: 'Reinforced concrete and structural steel building framing during active construction',
+    imageClassName: 'object-cover',
     enquiryCategory: 'construction',
     deliverables: [
       'New residential and commercial building construction',
@@ -158,8 +162,9 @@ export const SERVICES: ServiceItem[] = [
       'Objective real estate market analysis and acquisition guidance to support informed capital allocation.',
     description:
       'UTEDECO Properties assists individuals, diaspora buyers, and corporate investors in evaluating real estate opportunities based on location fundamentals, asset durability, and risk considerations without speculative promises.',
-    image: '/images/service-advisory.png',
-    imageAlt: 'Illustrative real estate advisory consultation',
+    image: '/assets/aistudio/IMG-20261129-WA0050_ec6d34e2.jpg',
+    imageAlt: 'Real estate advisory consultation over an estate architectural scale model',
+    imageClassName: 'object-cover object-top',
     enquiryCategory: 'investment-advisory',
     deliverables: [
       'Market corridor evaluation and demand assessment',
@@ -202,8 +207,9 @@ export const SERVICES: ServiceItem[] = [
       'Ongoing operational stewardship, tenant coordination, and preventive maintenance that protect asset condition.',
     description:
       'Consistent management preserves both physical building quality and tenant relationships. UTEDECO Properties oversees routine maintenance coordination, occupancy administration, and periodic inspection reporting for property owners.',
-    image: '/images/service-management.png',
-    imageAlt: 'Illustrative residential property management estate view',
+    image: '/assets/aistudio/IMG-20261129-WA0015_239f3f65.jpg',
+    imageAlt: 'Completed twin contemporary residences with maintained paved courtyard and rooftop terraces',
+    imageClassName: 'object-cover',
     enquiryCategory: 'property-management',
     deliverables: [
       'Tenant sourcing coordination and occupancy administration',
@@ -246,8 +252,9 @@ export const SERVICES: ServiceItem[] = [
       'Strategic advisory for real estate ventures, operational planning, procurement, and project structuring.',
     description:
       'We support developers, institutional landowners, and property-focused enterprises with practical feasibility planning, vendor coordination, project governance, and commercial structuring.',
-    image: '/images/service-consultancy.png',
-    imageAlt: 'Illustrative corporate consultancy and architectural planning workspace',
+    image: '/assets/aistudio/IMG-20261129-WA0037_c629dcb4.jpg',
+    imageAlt: 'Project stakeholders and engineers reviewing estate construction progress on site',
+    imageClassName: 'object-cover object-top',
     enquiryCategory: 'business-consultancy',
     deliverables: [
       'Real estate venture structuring and market entry planning',
@@ -291,7 +298,8 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Thoughtful interior environments balance spatial flow, natural light, durable finishes, and everyday usability. This service focus complements our development and construction work and is currently being formalized pending final confirmation by UTEDECO management.',
     image: '/images/luxury-apartment-interior.png',
-    imageAlt: 'Illustrative modern apartment interior design',
+    imageAlt: 'Modern residential interior living space and finishing study',
+    imageClassName: 'object-cover',
     enquiryCategory: 'interior-exterior-design',
     pendingConfirmation: true,
     confirmationNote:
@@ -332,8 +340,9 @@ export const SERVICES: ServiceItem[] = [
       'Architectural facade composition, compound planning, and outdoor environment coordination.',
     description:
       'A building’s exterior defines first impressions, climate responsiveness, and long-term maintenance durability. Exterior Design offerings are currently being structured pending final confirmation by UTEDECO management.',
-    image: '/images/detached-duplex.png',
-    imageAlt: 'Illustrative modern residential exterior facade',
+    image: '/assets/aistudio/IMG-20261129-WA0009_36ec30dd.jpg',
+    imageAlt: 'Contemporary white and charcoal exterior building facade with paved driveway and landscaping',
+    imageClassName: 'object-cover',
     enquiryCategory: 'interior-exterior-design',
     pendingConfirmation: true,
     confirmationNote:

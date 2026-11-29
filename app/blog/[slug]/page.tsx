@@ -110,8 +110,6 @@ export default async function BlogArticlePage({
           <ArchitecturalImage
             src={article.coverImage}
             alt={article.coverImageAlt}
-            isIllustrative={article.coverIsIllustrative}
-            illustrativeLabel="Illustrative editorial visual"
             containerClassName="aspect-[21/9] max-h-[440px] rounded-lg"
             priority
           />

@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { ArrowRight, Building2, CheckCircle2, Compass, Handshake, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowRight, Building2, CheckCircle2, Handshake, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { buildMetadata, getWebPageSchema } from '@/lib/seo'
 import { SERVICES } from '@/lib/data/services'
 import { getApprovedProperties } from '@/lib/data/properties'
-import { getPublishedProjects } from '@/lib/data/projects'
+import { COMPANY_GALLERY, getPublishedProjects } from '@/lib/data/projects'
 import { getPublishedArticles } from '@/lib/data/blog'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -28,6 +28,7 @@ export const metadata = buildMetadata({
 export default function HomePage() {
   const properties = getApprovedProperties().slice(0, 3)
   const projects = getPublishedProjects().slice(0, 3)
+  const galleryHighlights = COMPANY_GALLERY.slice(0, 3)
   const articles = getPublishedArticles().slice(0, 3)
 
   return (
@@ -81,12 +82,10 @@ export default function HomePage() {
 
               <div className="lg:col-span-6">
                 <ArchitecturalImage
-                  src="/images/hero-home.png"
-                  alt="Illustrative contemporary residential residence representing modern property development"
+                  src="/assets/aistudio/IMG-20261129-WA0022_747d60ca.jpg"
+                  alt="Completed contemporary white detached residence with glass balcony and landscaped frontage"
                   priority
-                  isIllustrative
-                  illustrativeLabel="Illustrative architectural visual · Verified project archive in progress"
-                  containerClassName="h-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] rounded-lg"
+                  containerClassName="h-full min-h-[320px] sm:min-h-[400px] lg:min-h-[480px] rounded-lg"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
@@ -212,11 +211,9 @@ export default function HomePage() {
               <div className="bg-card border border-border rounded-lg p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-5">
                   <ArchitecturalImage
-                    alt="UTEDECO Properties verified property listings queue placeholder"
-                    showPlaceholder
-                    placeholderTitle="Verified Listings Queue"
-                    placeholderSubtitle="Properties are published only after title, site, and owner verification."
-                    containerClassName="aspect-[16/10] rounded-md"
+                    src="/assets/aistudio/IMG-20261129-WA0014_ac599d08.jpg"
+                    alt="Completed residential residence with paved courtyard and black perimeter gate"
+                    containerClassName="aspect-[4/3] rounded-md"
                   />
                 </div>
                 <div className="lg:col-span-7 space-y-4">
@@ -252,8 +249,7 @@ export default function HomePage() {
                   >
                     <ArchitecturalImage
                       src={item.images[0]?.src}
-                      alt={item.images[0]?.alt || item.title}
-                      isIllustrative={item.images[0]?.isIllustrative}
+                      alt={item.images[0]?.alt || propertyFallbackTitle(item.title)}
                       showPlaceholder={!item.images[0]}
                     />
                     <div className="p-6 space-y-3">
@@ -283,17 +279,14 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <ArchitecturalImage
-                  src="/images/drone-aerial-estate.png"
-                  alt="Illustrative master-planned residential estate layout"
-                  isIllustrative
-                  illustrativeLabel="Illustrative estate planning visual"
+                  src="/assets/aistudio/IMG-20261129-WA0004_94343717.jpg"
+                  alt="Site grading and road clearance works with heavy earthmoving machinery"
                   containerClassName="aspect-[4/3] rounded-lg"
+                  className="object-cover object-top"
                 />
                 <ArchitecturalImage
-                  src="/images/construction-cranes.png"
-                  alt="Illustrative structural construction works"
-                  isIllustrative
-                  illustrativeLabel="Illustrative construction visual"
+                  src="/assets/aistudio/IMG-20261129-WA0026_28f9e346.jpg"
+                  alt="Structural concrete and steel canopy construction on site"
                   containerClassName="aspect-[4/3] rounded-lg"
                 />
               </div>
@@ -339,7 +332,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. Interior & Exterior Design Preview (Pending Confirmation Note) */}
+        {/* 6. Interior & Exterior Design Preview */}
         <section className="py-16 md:py-24 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="max-w-3xl space-y-3">
@@ -356,9 +349,7 @@ export default function HomePage() {
               <div className="bg-card border border-border rounded-lg overflow-hidden">
                 <ArchitecturalImage
                   src="/images/luxury-apartment-interior.png"
-                  alt="Illustrative contemporary apartment living room interior"
-                  isIllustrative
-                  illustrativeLabel="Illustrative interior concept"
+                  alt="Modern residential living room interior layout and material finish"
                   containerClassName="aspect-[16/10]"
                 />
                 <div className="p-6 space-y-3">
@@ -384,10 +375,8 @@ export default function HomePage() {
 
               <div className="bg-card border border-border rounded-lg overflow-hidden">
                 <ArchitecturalImage
-                  src="/images/detached-duplex.png"
-                  alt="Illustrative modern residential building exterior elevation"
-                  isIllustrative
-                  illustrativeLabel="Illustrative exterior concept"
+                  src="/assets/aistudio/IMG-20261129-WA0009_36ec30dd.jpg"
+                  alt="Completed contemporary detached duplex exterior facade and paved driveway"
                   containerClassName="aspect-[16/10]"
                 />
                 <div className="p-6 space-y-3">
@@ -414,7 +403,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. Why Work With UTEDECO (Authentic Principles, Zero Fabricated Metrics) */}
+        {/* 7. Why Work With UTEDECO */}
         <section className="py-16 md:py-24 bg-card border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="max-w-2xl space-y-3">
@@ -488,48 +477,26 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 9. Selected Projects Archive Notice */}
+        {/* 9. Field & Development Portfolio Showcase */}
         <section className="py-16 md:py-24 bg-card border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
-                <p className="text-xs font-medium text-primary">Project Portfolio</p>
+                <p className="text-xs font-medium text-primary">Field &amp; Project Portfolio</p>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                  Development &amp; Construction Records
+                  Residential Builds, Site Works &amp; Construction Progress
                 </h2>
               </div>
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline shrink-0"
               >
-                Open Projects Portfolio
+                Open Full Portfolio Gallery
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
 
-            {projects.length === 0 ? (
-              <div className="bg-background border border-border rounded-lg p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div className="flex items-start gap-4 max-w-2xl">
-                  <div className="w-11 h-11 rounded-md bg-card border border-border flex items-center justify-center text-primary shrink-0 mt-0.5">
-                    <Compass className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-lg font-semibold text-foreground">
-                      Verified Project Documentation Pending Publication
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      UTEDECO Properties publishes project records only with confirmed site photography and verified project parameters. Browse our project categories or request a private capability overview from our team.
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  href="/projects"
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-primary transition-colors whitespace-nowrap shrink-0"
-                >
-                  View Portfolio Categories
-                </Link>
-              </div>
-            ) : (
+            {projects.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {projects.map((proj) => (
                   <article key={proj.id} className="bg-background border border-border rounded-lg p-6 space-y-2">
@@ -538,6 +505,32 @@ export default function HomePage() {
                     </p>
                     <h3 className="font-display text-lg font-semibold text-foreground">{proj.title}</h3>
                     <p className="text-sm text-muted-foreground">{proj.summary}</p>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {galleryHighlights.map((item) => (
+                  <article
+                    key={item.id}
+                    className="bg-background border border-border rounded-lg overflow-hidden flex flex-col"
+                  >
+                    <Link href="/projects">
+                      <ArchitecturalImage
+                        src={item.src}
+                        alt={item.alt}
+                        containerClassName="aspect-[4/3]"
+                        className={item.objectTop ? 'object-cover object-top' : 'object-cover'}
+                      />
+                    </Link>
+                    <div className="p-5 space-y-1.5">
+                      <p className="text-xs text-muted-foreground">{item.category}</p>
+                      <h3 className="font-display text-base font-semibold text-foreground">
+                        <Link href="/projects" className="hover:text-primary transition-colors">
+                          {item.title}
+                        </Link>
+                      </h3>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -574,7 +567,6 @@ export default function HomePage() {
                     <ArchitecturalImage
                       src={article.coverImage}
                       alt={article.coverImageAlt}
-                      isIllustrative={article.coverIsIllustrative}
                       containerClassName="aspect-[16/10]"
                     />
                   </Link>
@@ -671,4 +663,8 @@ export default function HomePage() {
       <SiteFooter />
     </>
   )
+}
+
+function propertyFallbackTitle(title: string) {
+  return title
 }

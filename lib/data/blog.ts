@@ -44,9 +44,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Key physical, documentation, and professional verification steps every buyer should organize before committing capital to land or residential property.',
     author: 'UTEDECO Editorial Team',
-    coverImage: '/images/surveyors-land.png',
-    coverImageAlt: 'Illustrative land surveying and site evaluation scene',
-    coverIsIllustrative: true,
+    coverImage: '/assets/aistudio/IMG-20261129-WA0006_0b39c4f9.jpg',
+    coverImageAlt: 'On-site land measurement and terrain verification with grading equipment',
+    coverIsIllustrative: false,
     published: true,
     relatedServiceSlugs: ['real-estate-sales', 'investment-advisory'],
     sections: [
@@ -95,9 +95,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'How early geotechnical review, realistic bill-of-quantities planning, and milestone supervision prevent costly rework during residential building projects.',
     author: 'UTEDECO Editorial Team',
-    coverImage: '/images/construction-cranes.png',
-    coverImageAlt: 'Illustrative residential and commercial construction framing',
-    coverIsIllustrative: true,
+    coverImage: '/assets/aistudio/IMG-20261129-WA0023_ca8fc13f.jpg',
+    coverImageAlt: 'Multi-storey residential building structural shell and scaffolding during active construction',
+    coverIsIllustrative: false,
     published: true,
     relatedServiceSlugs: ['construction', 'property-development'],
     sections: [
@@ -139,9 +139,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     excerpt:
       'Structured inspections, responsive maintenance, and clear tenant protocols safeguard building lifespan and preserve occupancy appeal.',
     author: 'UTEDECO Editorial Team',
-    coverImage: '/images/property-management-team.png',
-    coverImageAlt: 'Illustrative property inspection and asset management review',
-    coverIsIllustrative: true,
+    coverImage: '/assets/aistudio/IMG-20261129-WA0014_ac599d08.jpg',
+    coverImageAlt: 'Completed contemporary residential building with paved driveway and perimeter gate',
+    coverIsIllustrative: false,
     published: true,
     relatedServiceSlugs: ['property-management', 'interior-design'],
     sections: [

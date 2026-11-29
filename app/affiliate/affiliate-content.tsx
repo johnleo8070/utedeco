@@ -65,12 +65,11 @@ export default function AffiliateContent() {
             </div>
             <div className="lg:col-span-6">
               <ArchitecturalImage
-                src="/images/affiliate-hero.png"
-                alt="Illustrative real estate professionals reviewing partnership opportunities"
+                src="/assets/aistudio/IMG-20261129-WA0003_fb3205b8.jpg"
+                alt="Real estate team consulting during an Abuja site inspection"
                 priority
-                isIllustrative
-                illustrativeLabel="Illustrative collaboration visual"
                 containerClassName="aspect-[16/10] rounded-lg"
+                className="object-cover object-top"
               />
             </div>
           </div>

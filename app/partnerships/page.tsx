@@ -88,12 +88,11 @@ export default function PartnershipsPage() {
             </div>
             <div className="lg:col-span-6">
               <ArchitecturalImage
-                src="/images/contract-signing.png"
-                alt="Illustrative corporate partnership agreement discussion"
+                src="/assets/aistudio/IMG-20261129-WA0053_749d6ee1.jpg"
+                alt="Property allocation agreement handover on residential development plot"
                 priority
-                isIllustrative
-                illustrativeLabel="Illustrative partnership consultation visual"
                 containerClassName="aspect-[16/10] rounded-lg"
+                className="object-cover object-top"
               />
             </div>
           </div>
