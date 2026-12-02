@@ -7,9 +7,9 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'About UTEDECO Global | Corporate Governance, Credentials & Leadership',
+  title: 'About UTEDECO Global | Governance, Credentials & Leadership',
   description:
-    'Learn about UTEDECO Global Limited (UTEDECO Properties): our philosophy, international corporate positioning, governance standards, corporate credentials, and operations in Abuja, Nigeria.',
+    'Learn about UTEDECO Global Limited (UTEDECO Properties) in Abuja—our mission, governance principles, corporate credentials, and field execution team.',
   path: '/about',
 })
 

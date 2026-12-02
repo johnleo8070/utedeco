@@ -19,7 +19,7 @@ import { JsonLd } from '@/components/JsonLd'
 export const metadata = buildMetadata({
   title: 'Strategic Partnerships & Joint Ventures | UTEDECO Global',
   description:
-    'Partner with UTEDECO Global Limited as a landowner, private or institutional investor, cooperative society, construction firm, real estate broker, or international business partner.',
+    'Partner with UTEDECO Global in Nigeria—open to landowners, institutional investors, cooperative societies, contractors, brokers, and global firms.',
   path: '/partnerships',
 })
 

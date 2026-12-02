@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
   legalName: 'UTEDECO GLOBAL LIMITED',
   tagline: 'Building Value. Creating Opportunities. Developing Communities.',
   description:
-    'UTEDECO Global Limited (operating commercially as UTEDECO Properties) is a Nigerian real estate, property development, construction, investment advisory, property management, and business consultancy company headquartered in Abuja.',
+    'UTEDECO Global delivers verified Abuja real estate, property development, construction, and investment advisory. Explore assets or schedule a consultation.',
   url: resolvedSiteUrl,
   logo: {
     src: '/images/utedeco-logo.png',

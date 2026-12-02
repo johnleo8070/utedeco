@@ -12,9 +12,9 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'UTEDECO Global | Real Estate, Development & Investment Solutions in Nigeria',
+  title: 'UTEDECO Global | Abuja Real Estate, Development & Investment',
   description:
-    'Building Value. Creating Opportunities. Developing Communities. UTEDECO Global Limited (UTEDECO Properties) delivers real estate sales, property development, construction, investment advisory, and business solutions from Abuja, Nigeria.',
+    'Building value and communities in Nigeria. Explore verified Abuja real estate, property development, construction, and investment solutions with UTEDECO.',
   path: '/',
   keywords: [
     'UTEDECO Global Limited',

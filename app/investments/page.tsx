@@ -10,7 +10,7 @@ import { JsonLd } from '@/components/JsonLd'
 export const metadata = buildMetadata({
   title: 'Investor Relations & Opportunities | UTEDECO Global',
   description:
-    'Explore structured Nigerian real estate investment opportunities, joint-venture frameworks, international due diligence procedures, and investor briefings with UTEDECO Global Limited.',
+    'Explore verified Nigerian real estate investments, joint ventures, due diligence workflows, and investor consultations with UTEDECO Global in Abuja.',
   path: '/investments',
   keywords: [
     'Nigeria real estate investment opportunities',

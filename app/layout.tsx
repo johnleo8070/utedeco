@@ -31,7 +31,7 @@ const googleVerificationToken = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
 export const metadata: Metadata = {
   title: {
-    default: 'UTEDECO Global | Real Estate, Property Development & Investment Solutions in Nigeria',
+    default: 'UTEDECO Global | Real Estate, Development & Investment',
     template: '%s | UTEDECO Global',
   },
   description: SITE_CONFIG.description,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     ? { verification: { google: googleVerificationToken } }
     : {}),
   openGraph: {
-    title: 'UTEDECO Global | Real Estate, Development & Investment Solutions',
+    title: 'UTEDECO Global | Real Estate, Development & Investment',
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.commercialBrand,
@@ -57,16 +57,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UTEDECO Global | Real Estate, Development & Investment Solutions',
+    title: 'UTEDECO Global | Real Estate, Development & Investment',
     description: SITE_CONFIG.description,
     images: [`${SITE_CONFIG.url}/og-image.png`],
   },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', type: 'image/png', sizes: '32x32', media: '(prefers-color-scheme: dark)' },
     ],
-    apple: '/apple-icon.png',
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   keywords: [
     'UTEDECO Global Limited',

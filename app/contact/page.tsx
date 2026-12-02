@@ -8,9 +8,9 @@ import { ContactForm } from '@/components/ContactForm'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Contact UTEDECO Properties | Abuja Real Estate Office',
+  title: 'Contact UTEDECO Global | Abuja Real Estate Advisory Desk',
   description:
-    'Contact UTEDECO Properties at FHA Estate, Lugbe, Abuja. Call 07031045001, chat via WhatsApp, email utedecoproperties@gmail.com, or submit a structured corporate enquiry.',
+    'Contact UTEDECO Global in Lugbe, Abuja. Call 07031045001, message on WhatsApp, or book a property acquisition, development, or investment briefing.',
   path: '/contact',
 })
 
