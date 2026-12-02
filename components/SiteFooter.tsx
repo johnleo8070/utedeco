@@ -59,7 +59,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              Real estate, property development, construction, investment advisory, and property management services built on transparency and long-term value.
+              UTEDECO Global Limited (operating commercially as UTEDECO Properties) delivers real estate, property development, construction, investment advisory, and business solutions built on transparency and long-term value.
             </p>
             <div className="space-y-2.5 text-sm text-white/80">
               <p className="flex items-start gap-2.5">
@@ -105,7 +105,12 @@ export function SiteFooter() {
             <ul className="space-y-2.5 text-sm text-white/75">
               <li>
                 <Link href="/about" className="hover:text-secondary transition-colors">
-                  About Us
+                  About Us &amp; Governance
+                </Link>
+              </li>
+              <li>
+                <Link href="/investments" className="hover:text-secondary transition-colors">
+                  Investor Relations
                 </Link>
               </li>
               <li>
@@ -115,12 +120,12 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/projects" className="hover:text-secondary transition-colors">
-                  Projects
+                  Projects Portfolio
                 </Link>
               </li>
               <li>
                 <Link href="/partnerships" className="hover:text-secondary transition-colors">
-                  Partnerships
+                  Strategic Partnerships
                 </Link>
               </li>
               <li>

@@ -15,9 +15,9 @@ export async function GET() {
     .map((a) => `- [${a.title}](${SITE_CONFIG.url}/blog/${a.slug}): ${a.excerpt}`)
     .join('\n')
 
-  const content = `# UTEDECO Properties
+  const content = `# UTEDECO Global Limited (UTEDECO Properties)
 
-> UTEDECO Properties is a Nigerian real estate, property development, construction, investment advisory, property management, and business consultancy company operating from Lugbe, Abuja.
+> UTEDECO Global Limited (operating commercially as UTEDECO Properties) is a Nigerian real estate, property development, construction, investment advisory, property management, and business consultancy company operating from Lugbe, Abuja.
 
 ## Verified Contact Information
 - Office Address: ${SITE_CONFIG.contact.address}
@@ -26,12 +26,13 @@ export async function GET() {
 
 ## Primary Pages
 - Home: ${SITE_CONFIG.url}
-- About Us: ${SITE_CONFIG.url}/about
-- Services: ${SITE_CONFIG.url}/services
+- About Us & Corporate Governance: ${SITE_CONFIG.url}/about
+- Business Divisions / Services: ${SITE_CONFIG.url}/services
+- Investor Relations & Opportunities: ${SITE_CONFIG.url}/investments
 - Properties: ${SITE_CONFIG.url}/properties
-- Projects: ${SITE_CONFIG.url}/projects
+- Projects Portfolio: ${SITE_CONFIG.url}/projects
 - List Your Property: ${SITE_CONFIG.url}/list-your-property
-- Partnerships: ${SITE_CONFIG.url}/partnerships
+- Strategic Partnerships: ${SITE_CONFIG.url}/partnerships
 - Insights / Blog: ${SITE_CONFIG.url}/blog
 - Contact: ${SITE_CONFIG.url}/contact
 

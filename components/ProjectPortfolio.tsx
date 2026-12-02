@@ -54,10 +54,10 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
             <Compass className="w-6 h-6" aria-hidden="true" />
           </div>
           <h2 className="font-display text-2xl font-semibold text-foreground">
-            {selectedCategory} Documentation Upcoming
+            {selectedCategory} Briefings Available Upon Enquiry
           </h2>
           <p className="text-sm md:text-base text-muted-foreground mt-3 leading-relaxed max-w-xl mx-auto">
-            Media and case details for <span className="font-medium text-foreground">{selectedCategory}</span> will be published here once supplied. Browse all site and residential photos or speak with our team directly.
+            Verified project dossiers for <span className="font-medium text-foreground">{selectedCategory}</span> are being prepared for public release by UTEDECO management. Investors and partners may request early briefing notes directly.
           </p>
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
@@ -65,14 +65,14 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
               onClick={() => setSelectedCategory('All Projects')}
               className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
             >
-              View All Company Photos
+              View All Active Photography
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
             <Link
-              href="/contact?service=property-development"
+              href="/investments"
               className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-md border border-border bg-card text-foreground text-sm font-medium hover:border-primary transition-colors"
             >
-              Discuss a Project
+              Investor Relations Desk
             </Link>
           </div>
         </div>
@@ -101,6 +101,9 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
                     <h2 className="font-display text-lg font-semibold text-foreground">{project.title}</h2>
                     <p className="text-xs text-muted-foreground">{project.location}</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">{project.summary}</p>
+                    <p className="text-xs text-foreground pt-2 border-t border-border">
+                      UTEDECO Role: {project.involvement}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -120,11 +123,18 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
                     containerClassName="aspect-[4/3]"
                     className={photo.objectTop ? 'object-cover object-top' : 'object-cover'}
                   />
-                  <div className="p-5 space-y-1.5">
-                    <p className="text-xs text-muted-foreground">{photo.category}</p>
-                    <h2 className="font-display text-base font-semibold text-foreground">
-                      {photo.title}
-                    </h2>
+                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-1.5">
+                      <p className="text-xs text-muted-foreground">
+                        {photo.category} · {photo.location}
+                      </p>
+                      <h2 className="font-display text-base font-semibold text-foreground">
+                        {photo.title}
+                      </h2>
+                    </div>
+                    <p className="text-xs text-muted-foreground pt-2.5 border-t border-border leading-relaxed">
+                      <span className="font-medium text-foreground">UTEDECO Role:</span> {photo.involvement}
+                    </p>
                   </div>
                 </article>
               ))}
@@ -138,18 +148,18 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
               </div>
               <div className="space-y-1">
                 <h2 className="font-display text-lg font-semibold text-foreground">
-                  Site Walkthrough Videos &amp; Project Dossiers
+                  Site Walkthrough Videos &amp; Institutional Project Dossiers
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Share project walkthrough videos and full specifications anytime—they can be embedded directly into this portfolio alongside these field photographs.
+                  Share project walkthrough videos and formal project specifications anytime—they can be embedded directly into this portfolio alongside these field photographs.
                 </p>
               </div>
             </div>
             <Link
-              href="/contact?service=property-development"
+              href="/investments"
               className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0"
             >
-              Request Project Consultation
+              Explore Investment Briefs
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Clock, Users } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Clock, FileCheck2, FileText, Globe2, ShieldCheck, Users } from 'lucide-react'
 import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -7,9 +7,9 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'About UTEDECO Properties | Real Estate & Development Company in Abuja',
+  title: 'About UTEDECO Global | Corporate Governance, Credentials & Leadership',
   description:
-    'Learn about UTEDECO Properties, our mission, vision, core values, and structured approach to real estate, property development, construction, and consultancy in Nigeria.',
+    'Learn about UTEDECO Global Limited (UTEDECO Properties): our philosophy, international corporate positioning, governance standards, corporate credentials, and operations in Abuja, Nigeria.',
   path: '/about',
 })
 
@@ -55,13 +55,41 @@ const FIELD_OPERATIONS_PHOTOS = [
   },
 ]
 
+const CORPORATE_DOCUMENTS = [
+  {
+    icon: FileText,
+    title: 'Company Profile',
+    status: 'Available on institutional request',
+    detail: 'Corporate overview, operational scope across six core divisions, and Abuja headquarters directory.',
+  },
+  {
+    icon: Users,
+    title: 'Leadership & Management Profiles',
+    status: 'Pending final executive compilation',
+    detail: 'Verified executive biographies and technical lead profiles are being finalized by management for publication.',
+  },
+  {
+    icon: FileCheck2,
+    title: 'Corporate Registrations & Compliance',
+    status: 'Available during formal due diligence',
+    detail: 'Relevant corporate registrations and statutory compliance filings are shared with qualified partners during onboarding.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Investment & Partnership Briefs',
+    status: 'Issued per mandate enquiry',
+    detail: 'Structured briefs covering joint-venture frameworks, cooperative development terms, and verification workflows.',
+  },
+]
+
 export default function AboutPage() {
   return (
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'About UTEDECO Properties',
-          description: 'Mission, vision, core values, and corporate approach of UTEDECO Properties.',
+          title: 'About UTEDECO Global Limited',
+          description:
+            'Corporate philosophy, governance standards, credentials, and operational approach of UTEDECO Global Limited (UTEDECO Properties).',
           path: '/about',
         })}
       />
@@ -77,12 +105,14 @@ export default function AboutPage() {
         <section className="bg-card border-b border-border py-14 md:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-medium text-primary">About UTEDECO Properties</p>
+              <p className="text-xs font-medium text-primary">
+                About UTEDECO Global Limited · Operating as UTEDECO Properties
+              </p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Real Estate &amp; Development Guided by Integrity and Practical Execution
+                Building Value. Creating Opportunities. Developing Communities.
               </h1>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                Headquartered in Lugbe, Abuja, UTEDECO Properties is a Nigerian real estate, property development, construction, and consultancy company dedicated to creating durable spaces and dependable property transactions.
+                Headquartered in Lugbe, Abuja, UTEDECO Global Limited is a Nigerian real estate, property development, construction, investment advisory, and business solutions company serving local, diaspora, and international stakeholders.
               </p>
             </div>
             <div className="lg:col-span-6">
@@ -102,20 +132,20 @@ export default function AboutPage() {
             <div className="bg-card border border-border rounded-lg p-8 space-y-3">
               <p className="text-xs font-medium text-primary">Our Mission</p>
               <h2 className="font-display text-2xl font-semibold text-foreground">
-                Deliver Trustworthy Property &amp; Development Solutions
+                Deliver Trustworthy Property, Development &amp; Investment Solutions
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                To serve homebuyers, investors, landowners, and corporate organizations with verified property transactions, well-executed construction works, and transparent advisory that stand up to independent scrutiny.
+                To serve homeowners, institutional investors, landowners, cooperative societies, and international partners with verified property transactions, well-executed construction works, and transparent advisory that stand up to independent scrutiny.
               </p>
             </div>
 
             <div className="bg-card border border-border rounded-lg p-8 space-y-3">
               <p className="text-xs font-medium text-primary">Our Vision</p>
               <h2 className="font-display text-2xl font-semibold text-foreground">
-                Enduring Communities Built on Sound Standards
+                An Internationally Credible African Real Estate &amp; Business Solutions Brand
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                To be recognized as a dependable Nigerian property development and advisory company known for architectural restraint, disciplined project governance, and long-term value creation.
+                To build UTEDECO Global into a trusted African property development and investment company recognized internationally for architectural restraint, disciplined project governance, and enduring community value.
               </p>
             </div>
           </div>
@@ -166,38 +196,81 @@ export default function AboutPage() {
         </section>
 
         <section className="py-16 md:py-22 bg-card border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-medium text-primary">Business Philosophy &amp; Approach</p>
-              <h2 className="font-display text-3xl font-bold text-foreground tracking-tight">
-                How We Structure Property &amp; Construction Work
-              </h2>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Real estate decisions carry significant financial weight. Rather than rushing clients into unverified commitments, our approach emphasizes upfront requirement scoping, clear documentation review, realistic project timelines, and post-handover accountability.
-              </p>
-            </div>
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="bg-background border border-border rounded-lg p-6 space-y-3">
-                <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-primary">
-                  <Users className="w-5 h-5" aria-hidden="true" />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  Leadership &amp; Team Profiles
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Verified leadership biographies and key personnel profiles are currently being compiled for publication by UTEDECO management.
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 space-y-4">
+                <p className="text-xs font-medium text-primary">Corporate Credibility &amp; Credentials</p>
+                <h2 className="font-display text-3xl font-bold text-foreground tracking-tight">
+                  Governance, Corporate Documents &amp; Leadership Transparency
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  International partners, institutional funds, and landowners require clear corporate visibility prior to engagement. Verified executive profiles, registrations, and project dossiers are maintained directly by UTEDECO management without speculative claims.
                 </p>
+                <div className="pt-1 flex flex-wrap gap-3">
+                  <Link
+                    href="/investments"
+                    className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
+                  >
+                    Request Corporate Briefs
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-              <div className="bg-background border border-border rounded-lg p-6 space-y-3">
-                <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-primary">
-                  <Clock className="w-5 h-5" aria-hidden="true" />
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {CORPORATE_DOCUMENTS.map((doc) => {
+                  const Icon = doc.icon
+                  return (
+                    <div key={doc.title} className="bg-background border border-border rounded-lg p-6 space-y-3">
+                      <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-primary">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-xs text-muted-foreground">{doc.status}</p>
+                        <h3 className="font-display text-lg font-semibold text-foreground">
+                          {doc.title}
+                        </h3>
+                      </div>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{doc.detail}</p>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div className="bg-background border border-border rounded-lg p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex items-start gap-3">
+                <Globe2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="space-y-1">
+                  <h3 className="font-display text-base font-semibold text-foreground">
+                    International &amp; Diaspora Desk
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Remote video consultations, independent legal referral coordination, and transparent site updates.
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  Verified Company Milestones
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Official corporate milestones and verified project delivery figures will be added once finalized by company leadership.
-                </p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="space-y-1">
+                  <h3 className="font-display text-base font-semibold text-foreground">
+                    Verified Delivery Records Only
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Every published project record or milestone reflects direct verification by company leadership.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="space-y-1">
+                  <h3 className="font-display text-base font-semibold text-foreground">
+                    No Unverified Promises
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Property and investment guidance is structured around research, due diligence, and clear risk disclosure.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -206,24 +279,24 @@ export default function AboutPage() {
         <section className="py-16 bg-background">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
             <h2 className="font-display text-3xl font-bold text-foreground">
-              Discuss Your Real Estate or Development Goals
+              Discuss Your Real Estate, Investment, or Development Mandate
             </h2>
             <p className="text-base text-muted-foreground">
-              Connect with our Abuja office to review property requirements, development collaborations, or consultancy support.
+              Connect with our Abuja office to review property requirements, investor briefings, joint-venture proposals, or consultancy support.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
                 href="/contact"
                 className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
               >
-                Contact Our Team
+                Schedule a Consultation
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/services"
                 className="min-h-[46px] inline-flex items-center px-6 py-3 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-primary transition-colors"
               >
-                View All Services
+                Explore All Services
               </Link>
             </div>
           </div>

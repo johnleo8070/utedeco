@@ -12,16 +12,17 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'UTEDECO Properties | Real Estate, Property Development & Construction in Nigeria',
+  title: 'UTEDECO Global | Real Estate, Development & Investment Solutions in Nigeria',
   description:
-    'Building Value. Creating Opportunities. Developing Communities. Trusted real estate sales, property development, construction, investment advisory, and property management in Abuja, Nigeria.',
+    'Building Value. Creating Opportunities. Developing Communities. UTEDECO Global Limited (UTEDECO Properties) delivers real estate sales, property development, construction, investment advisory, and business solutions from Abuja, Nigeria.',
   path: '/',
   keywords: [
+    'UTEDECO Global Limited',
     'UTEDECO Properties',
-    'real estate Abuja Nigeria',
-    'property development Nigeria',
+    'real estate investment Nigeria',
+    'Abuja property development',
     'construction company Abuja',
-    'property management Abuja',
+    'joint venture real estate Nigeria',
   ],
 })
 
@@ -35,7 +36,7 @@ export default function HomePage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'UTEDECO Properties | Real Estate, Property Development & Construction in Nigeria',
+          title: 'UTEDECO Global | Real Estate, Property Development & Investment Solutions in Nigeria',
           description: SITE_CONFIG.description,
           path: '/',
         })}
@@ -49,33 +50,33 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
                 <p className="text-xs md:text-sm font-medium text-primary tracking-wide">
-                  Abuja, Nigeria · Real Estate, Property Development &amp; Construction
+                  UTEDECO Global Limited · Abuja, Nigeria · Real Estate, Development &amp; Investment Solutions
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-foreground leading-[1.1]">
                   Building Value. Creating Opportunities. Developing Communities.
                 </h1>
                 <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-                  UTEDECO Properties delivers structured real estate transactions, residential and commercial property development, disciplined construction execution, and ongoing asset stewardship across Nigeria.
+                  Serving discerning homebuyers, domestic and international investors, landowners, cooperative societies, and corporate institutions through verified real estate, development, construction, and strategic advisory across Nigeria.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
-                    href="/properties"
+                    href="/investments"
                     className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap"
                   >
-                    Explore Properties
+                    Investor Relations
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/list-your-property"
+                    href="/properties"
                     className="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-md border border-border bg-background text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap"
                   >
-                    List Your Property
+                    Explore Properties
                   </Link>
                   <Link
-                    href="/contact"
+                    href="/contact?service=consultation-booking"
                     className="min-h-[46px] inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-primary hover:underline whitespace-nowrap"
                   >
-                    Speak With Our Team
+                    Schedule Consultation
                   </Link>
                 </div>
               </div>
@@ -93,29 +94,38 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. Company Positioning & Operational Foundations */}
+        {/* 2. Company Positioning & International Investor Readiness */}
         <section className="py-16 md:py-22 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-3">
-                <p className="text-xs font-medium text-primary">About UTEDECO Properties</p>
+                <p className="text-xs font-medium text-primary">
+                  Corporate Philosophy · UTEDECO Global
+                </p>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                  Structured Real Estate Delivery Rooted in Due Diligence
+                  An African Property &amp; Investment Partner Built on Transparency
                 </h2>
               </div>
               <div className="lg:col-span-7 space-y-5">
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Operating from Lugbe, Abuja, UTEDECO Properties supports homeowners, institutional clients, landowners, and investors across every stage of the property lifecycle—from land evaluation and development planning to construction supervision and long-term property management.
+                  Operating from Lugbe, Abuja as UTEDECO Properties, UTEDECO Global Limited bridges local market execution with international corporate expectations—supporting homeowners, institutional funds, landowners, and diaspora stakeholders from land verification through supervised construction and asset management.
                 </p>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Every client mandate is built on verifiable documentation, practical engineering standards, and direct communication rather than speculative claims.
+                  We pursue investment opportunities supported by research, transparency and professional risk assessment rather than speculative promises.
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap gap-6">
                   <Link
                     href="/about"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                   >
-                    Read Our Story &amp; Corporate Principles
+                    Governance &amp; Corporate Credentials
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/investments"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Investment Structures &amp; Due Diligence
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>

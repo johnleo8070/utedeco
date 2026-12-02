@@ -33,10 +33,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-card/95 backdrop-blur-sm border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
         <Link
           href="/"
-          aria-label="UTEDECO Properties Home"
+          aria-label="UTEDECO Home"
           className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
         >
           <Image
@@ -51,7 +51,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-6"
+          className="hidden xl:flex items-center gap-5"
         >
           {SITE_CONFIG.navItems.map((item) => {
             const active = isActive(item.href)
@@ -71,18 +71,12 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden xl:flex items-center shrink-0">
           <Link
-            href="/list-your-property"
-            className="px-4 py-2 text-xs lg:text-sm font-medium text-foreground border border-border bg-card rounded-md hover:border-primary hover:text-primary transition-colors whitespace-nowrap shrink-0"
+            href="/contact"
+            className="min-h-[40px] inline-flex items-center px-4 py-2 text-sm font-semibold text-primary-foreground bg-primary rounded-md hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0"
           >
-            List Your Property
-          </Link>
-          <Link
-            href="/properties"
-            className="px-4 py-2 text-xs lg:text-sm font-medium text-primary-foreground bg-primary rounded-md hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0"
-          >
-            Explore Properties
+            Contact Us
           </Link>
         </div>
 
@@ -92,7 +86,7 @@ export function SiteHeader() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-border text-foreground hover:bg-muted transition-colors"
+          className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-border text-foreground hover:bg-muted transition-colors shrink-0"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>

@@ -5,10 +5,12 @@ import Link from 'next/link'
 import { AlertCircle, CheckCircle2, FileText, Send, Trash2 } from 'lucide-react'
 
 const PARTNERSHIP_CATEGORIES = [
+  'Landowners Seeking Joint Ventures',
+  'Private & Institutional Investors',
+  'Cooperative Societies & Staff Associations',
+  'International Business & Technical Partners',
+  'Construction & Development Companies',
   'Real Estate Agents & Brokers',
-  'Developers & Building Contractors',
-  'Landowners (Joint Venture)',
-  'Corporate & Institutional Partners',
   'Materials Suppliers & Design Consultants',
   'Affiliate Referral Partner',
 ]

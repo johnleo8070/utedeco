@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import { DM_Sans, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { getOrganizationSchema, getWebSiteSchema } from '@/lib/seo'
@@ -26,32 +27,37 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 })
 
+const googleVerificationToken = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim()
+
 export const metadata: Metadata = {
   title: {
-    default: 'UTEDECO Properties | Real Estate, Property Development & Construction in Nigeria',
-    template: '%s | UTEDECO Properties',
+    default: 'UTEDECO Global | Real Estate, Property Development & Investment Solutions in Nigeria',
+    template: '%s | UTEDECO Global',
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
+  ...(googleVerificationToken
+    ? { verification: { google: googleVerificationToken } }
+    : {}),
   openGraph: {
-    title: 'UTEDECO Properties | Real Estate, Property Development & Construction',
+    title: 'UTEDECO Global | Real Estate, Development & Investment Solutions',
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.name,
+    siteName: SITE_CONFIG.commercialBrand,
     locale: 'en_NG',
     images: [
       {
         url: `${SITE_CONFIG.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'UTEDECO Properties — Real Estate, Property Development & Construction',
+        alt: 'UTEDECO Global Limited — Real Estate, Property Development & Investment Solutions',
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UTEDECO Properties | Real Estate, Property Development & Construction',
+    title: 'UTEDECO Global | Real Estate, Development & Investment Solutions',
     description: SITE_CONFIG.description,
     images: [`${SITE_CONFIG.url}/og-image.png`],
   },
@@ -63,13 +69,15 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   keywords: [
+    'UTEDECO Global Limited',
     'UTEDECO Properties',
-    'real estate Nigeria',
+    'real estate investment Nigeria',
     'Abuja real estate',
     'property development Nigeria',
+    'joint venture property development Abuja',
     'construction services Abuja',
     'property management Nigeria',
-    'real estate investment advisory',
+    'diaspora real estate investment Nigeria',
   ],
 }
 
@@ -80,6 +88,9 @@ export const viewport: Viewport = {
   initialScale: 1,
   userScalable: true,
 }
+
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()
+const isValidGaId = gaMeasurementId ? /^G-[A-Z0-9]{6,16}$/i.test(gaMeasurementId) : false
 
 export default function RootLayout({
   children,
@@ -95,6 +106,17 @@ export default function RootLayout({
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebSiteSchema()} />
         {children}
+        {isValidGaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaMeasurementId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   )

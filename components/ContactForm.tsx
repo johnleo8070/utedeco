@@ -22,6 +22,7 @@ export function ContactForm({
     phone: '',
     service: defaultCategory,
     preferredContact: 'Phone or Email',
+    consultationSchedule: '',
     propertyReference,
     message: '',
     privacyConsent: false,
@@ -60,6 +61,7 @@ export function ContactForm({
         fullName: '',
         email: '',
         phone: '',
+        consultationSchedule: '',
         message: '',
         privacyConsent: false,
       }))
@@ -146,6 +148,8 @@ export function ContactForm({
             className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
           >
             <option value="Phone or Email">Phone or Email</option>
+            <option value="Video Call (Zoom / Meet)">Video Call (Zoom / Google Meet)</option>
+            <option value="Abuja Office Meeting">Abuja Office Meeting</option>
             <option value="Phone Call">Phone Call</option>
             <option value="WhatsApp">WhatsApp</option>
             <option value="Email">Email</option>
@@ -153,22 +157,38 @@ export function ContactForm({
         </div>
       </div>
 
-      <div>
-        <label htmlFor="contact-service" className="block text-sm font-medium text-foreground mb-1.5">
-          Enquiry Category <span className="text-destructive">*</span>
-        </label>
-        <select
-          id="contact-service"
-          value={formData.service}
-          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-          className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
-        >
-          {SITE_CONFIG.enquiryCategories.map((category) => (
-            <option key={category.value} value={category.value}>
-              {category.label}
-            </option>
-          ))}
-        </select>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="contact-service" className="block text-sm font-medium text-foreground mb-1.5">
+            Enquiry Category <span className="text-destructive">*</span>
+          </label>
+          <select
+            id="contact-service"
+            value={formData.service}
+            onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+          >
+            {SITE_CONFIG.enquiryCategories.map((category) => (
+              <option key={category.value} value={category.value}>
+                {category.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="contact-schedule" className="block text-sm font-medium text-foreground mb-1.5">
+            Preferred Consultation Time &amp; Timezone (Optional)
+          </label>
+          <input
+            id="contact-schedule"
+            type="text"
+            value={formData.consultationSchedule}
+            onChange={(e) => setFormData({ ...formData, consultationSchedule: e.target.value })}
+            placeholder="e.g. Tuesdays 3:00 PM WAT / GMT"
+            className="w-full h-11 px-3.5 rounded-md border border-border bg-input text-sm text-foreground focus:outline-none focus:border-primary"
+          />
+        </div>
       </div>
 
       {propertyReference && (

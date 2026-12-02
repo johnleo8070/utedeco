@@ -1,5 +1,14 @@
 import Link from 'next/link'
-import { ArrowRight, Building, CheckCircle2, Handshake, Layers, ShieldCheck } from 'lucide-react'
+import {
+  ArrowRight,
+  Building,
+  CheckCircle2,
+  Globe2,
+  Handshake,
+  Landmark,
+  Layers,
+  Users,
+} from 'lucide-react'
 import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -8,36 +17,48 @@ import { PartnershipForm } from '@/components/PartnershipForm'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Business & Real Estate Partnerships | UTEDECO Properties',
+  title: 'Strategic Partnerships & Joint Ventures | UTEDECO Global',
   description:
-    'Apply to partner with UTEDECO Properties as a landowner, real estate agent, developer, contractor, supplier, or institutional organization in Nigeria.',
+    'Partner with UTEDECO Global Limited as a landowner, private or institutional investor, cooperative society, construction firm, real estate broker, or international business partner.',
   path: '/partnerships',
 })
 
 const PARTNER_TRACKS = [
   {
     icon: Building,
-    title: 'Landowners & Joint Ventures',
+    title: 'Landowners Seeking Joint Ventures',
     description:
-      'Collaborate on structured residential or mixed-use developments on verified urban and suburban plots.',
+      'Collaborate on structured residential or mixed-use developments on verified urban and suburban plots with clear title documentation.',
+  },
+  {
+    icon: Landmark,
+    title: 'Private & Institutional Investors',
+    description:
+      'Participate in structured project development and asset-backed real estate mandates supported by due diligence and stage reporting.',
+  },
+  {
+    icon: Users,
+    title: 'Cooperative Societies',
+    description:
+      'Structure member housing programmes, bulk serviced-plot allocations, and coordinated estate infrastructure delivery.',
+  },
+  {
+    icon: Globe2,
+    title: 'International Business Partners',
+    description:
+      'Co-deliver technical systems, cross-border capital mandates, diaspora housing initiatives, and specialized supply partnerships.',
+  },
+  {
+    icon: Layers,
+    title: 'Construction & Engineering Firms',
+    description:
+      'Engage on civil works, structural execution, architectural finishing, and verified procurement packages.',
   },
   {
     icon: Handshake,
     title: 'Real Estate Agents & Brokers',
     description:
-      'Co-broker qualified buyers, institutional mandates, and verified listings with transparent documentation.',
-  },
-  {
-    icon: Layers,
-    title: 'Contractors, Engineers & Designers',
-    description:
-      'Engage on civil works, structural execution, interior fit-outs, and facade construction packages.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Corporate & Institutional Partners',
-    description:
-      'Develop housing programs, commercial workspaces, or facility management agreements.',
+      'Co-broker qualified buyers, corporate acquisitions, and institutional property mandates with transparent commercial terms.',
   },
 ]
 
@@ -107,7 +128,7 @@ export default function PartnershipsPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {PARTNER_TRACKS.map((track) => {
                 const Icon = track.icon
                 return (
