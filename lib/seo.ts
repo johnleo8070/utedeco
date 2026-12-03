@@ -28,8 +28,12 @@ export function buildMetadata({
   const canonical = buildCanonicalUrl(path)
   const imageUrl = image.startsWith('http') ? image : `${SITE_CONFIG.url}${image}`
 
+  const resolvedTitle = title.toLowerCase().includes('utedeco')
+    ? title
+    : `${title} | ${SITE_CONFIG.name}`
+
   return {
-    title,
+    title: { absolute: resolvedTitle },
     description,
     keywords,
     alternates: {
@@ -40,7 +44,7 @@ export function buildMetadata({
       : { index: true, follow: true },
     openGraph: {
       type,
-      title,
+      title: resolvedTitle,
       description,
       url: canonical,
       siteName: SITE_CONFIG.name,
@@ -50,13 +54,13 @@ export function buildMetadata({
           url: imageUrl,
           width: 1200,
           height: 630,
-          alt: `${title} — ${SITE_CONFIG.name}`,
+          alt: `${resolvedTitle} — ${SITE_CONFIG.name}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: resolvedTitle,
       description,
       images: [imageUrl],
     },
@@ -68,15 +72,21 @@ export function getOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'RealEstateAgent', 'LocalBusiness'],
     '@id': `${SITE_CONFIG.url}/#organization`,
-    name: SITE_CONFIG.commercialBrand,
-    alternateName: SITE_CONFIG.corporateEntity,
+    name: SITE_CONFIG.name,
+    alternateName: ['UTEDECO GLOBAL LIMITED', 'UTEDECO Properties'],
     legalName: SITE_CONFIG.legalName,
+    slogan: SITE_CONFIG.tagline,
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}${SITE_CONFIG.logo.src}`,
     image: `${SITE_CONFIG.url}/og-image.png`,
     description: SITE_CONFIG.description,
     telephone: SITE_CONFIG.contact.phoneE164,
     email: SITE_CONFIG.contact.email,
+    founder: {
+      '@type': 'Person',
+      name: SITE_CONFIG.leadership.ceoName,
+      jobTitle: SITE_CONFIG.leadership.ceoTitle,
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'No. 52, Along 42 Road, Neighbourhood B, FHA Estate, Lugbe',

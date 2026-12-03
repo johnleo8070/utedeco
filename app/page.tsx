@@ -12,16 +12,17 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'UTEDECO Global | Abuja Real Estate, Development & Investment',
+  title: 'Utedeco Global | Real Estate, Development & Investment',
   description:
-    'Building value and communities in Nigeria. Explore verified Abuja real estate, property development, construction, and investment solutions with UTEDECO.',
+    'Building Assets. Creating Opportunities. Transforming Communities. Explore Abuja real estate development, investment, and strategic partnerships.',
   path: '/',
   keywords: [
-    'UTEDECO Global Limited',
-    'UTEDECO Properties',
-    'real estate investment Nigeria',
-    'Abuja property development',
-    'construction company Abuja',
+    'Utedeco Global',
+    'UTEDECO GLOBAL LIMITED',
+    'Signature Gardens Kuje Abuja',
+    'real estate development Nigeria',
+    'property investment Abuja',
+    'Jiba Construction Limited partnership',
     'joint venture real estate Nigeria',
   ],
 })
@@ -31,12 +32,13 @@ export default function HomePage() {
   const projects = getPublishedProjects().slice(0, 3)
   const galleryHighlights = COMPANY_GALLERY.slice(0, 3)
   const articles = getPublishedArticles().slice(0, 3)
+  const coreServices = SERVICES.slice(0, 6)
 
   return (
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'UTEDECO Global | Real Estate, Property Development & Investment Solutions in Nigeria',
+          title: 'Utedeco Global | Building Assets. Creating Opportunities. Transforming Communities.',
           description: SITE_CONFIG.description,
           path: '/',
         })}
@@ -50,13 +52,13 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
                 <p className="text-xs md:text-sm font-medium text-primary tracking-wide">
-                  UTEDECO Global Limited · Abuja, Nigeria · Real Estate, Development &amp; Investment Solutions
+                  Utedeco Global · Abuja, Federal Capital Territory, Nigeria
                 </p>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-foreground leading-[1.1]">
-                  Building Value. Creating Opportunities. Developing Communities.
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-foreground leading-[1.1]">
+                  Building Assets. Creating Opportunities. Transforming Communities.
                 </h1>
                 <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-                  Serving discerning homebuyers, domestic and international investors, landowners, cooperative societies, and corporate institutions through verified real estate, development, construction, and strategic advisory across Nigeria.
+                  A Nigerian real estate development, investment and business solutions company committed to sustainable value creation through strategic property development, investment structuring, and collaborative partnerships.
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
@@ -67,10 +69,10 @@ export default function HomePage() {
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/properties"
+                    href="/projects"
                     className="min-h-[46px] inline-flex items-center justify-center px-6 py-3 rounded-md border border-border bg-background text-foreground text-sm font-semibold hover:border-primary hover:text-primary transition-colors whitespace-nowrap"
                   >
-                    Explore Properties
+                    Explore Projects
                   </Link>
                   <Link
                     href="/contact?service=consultation-booking"
@@ -94,38 +96,36 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 2. Company Positioning & International Investor Readiness */}
+        {/* 2. Company Philosophy & Vision / Mission */}
         <section className="py-16 md:py-22 bg-background border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-5 space-y-3">
-                <p className="text-xs font-medium text-primary">
-                  Corporate Philosophy · UTEDECO Global
-                </p>
+                <p className="text-xs font-medium text-primary">About Utedeco Global</p>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                  An African Property &amp; Investment Partner Built on Transparency
+                  Wealth Creation, Infrastructure Growth &amp; Community Transformation
                 </h2>
               </div>
               <div className="lg:col-span-7 space-y-5">
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Operating from Lugbe, Abuja as UTEDECO Properties, UTEDECO Global Limited bridges local market execution with international corporate expectations—supporting homeowners, institutional funds, landowners, and diaspora stakeholders from land verification through supervised construction and asset management.
+                  Through a combination of market intelligence, strategic planning, investment structuring and development partnerships, Utedeco Global identifies opportunities, mobilises resources and delivers projects that create lasting economic and social value.
                 </p>
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  We pursue investment opportunities supported by research, transparency and professional risk assessment rather than speculative promises.
+                  Led by Chief Executive Officer <span className="font-medium text-foreground">{SITE_CONFIG.leadership.ceoName}</span>, our ambition is to establish Utedeco Global as a respected Nigerian company participating in significant development opportunities across local and international markets.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-6">
                   <Link
                     href="/about"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                   >
-                    Governance &amp; Corporate Credentials
+                    Corporate Profile, Leadership &amp; Governance
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href="/investments"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                   >
-                    Investment Structures &amp; Due Diligence
+                    Investment &amp; Partnership Opportunities
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -134,27 +134,27 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 3. Core Services Grid (01 - 08) */}
+        {/* 3. Six Core Business Areas */}
         <section className="py-16 md:py-24 bg-card border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-2xl space-y-3">
-                <p className="text-xs font-medium text-primary">Core Capabilities</p>
+                <p className="text-xs font-medium text-primary">Our Business Areas</p>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                  Eight Integrated Property, Construction &amp; Advisory Disciplines
+                  Six Core Divisions Built Around Value Creation
                 </h2>
               </div>
               <Link
                 href="/services"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline shrink-0"
               >
-                Explore All Services
+                Explore All Six Business Areas
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {SERVICES.map((service) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {coreServices.map((service) => (
                 <article
                   key={service.slug}
                   className="bg-background border border-border rounded-lg p-6 flex flex-col justify-between space-y-5 hover:border-primary/50 transition-colors"
@@ -164,11 +164,8 @@ export default function HomePage() {
                       <span className="font-mono tabular-nums font-medium text-primary">
                         {service.number}
                       </span>
-                      {service.pendingConfirmation && (
-                        <span>Scope pending confirmation</span>
-                      )}
                     </div>
-                    <h3 className="font-display text-lg font-semibold text-foreground">
+                    <h3 className="font-display text-xl font-semibold text-foreground">
                       <Link href={`/services/${service.slug}`} className="hover:text-primary transition-colors">
                         {service.title}
                       </Link>
@@ -182,7 +179,7 @@ export default function HomePage() {
                     href={`/services/${service.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
                   >
-                    Service Details
+                    Division Details
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                 </article>
@@ -231,7 +228,7 @@ export default function HomePage() {
                     Direct Property Sourcing &amp; Owner Onboarding
                   </h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                    UTEDECO Properties avoids publishing unverified listings or placeholder prices. While confirmed listings are prepared for online catalog publication, prospective buyers can submit acquisition criteria and property owners can list assets for direct verification.
+                    Utedeco Global avoids publishing unverified listings or placeholder prices. While confirmed listings are prepared for online catalog publication, prospective buyers can submit acquisition criteria and property owners can list assets for direct verification.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <Link
@@ -342,78 +339,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 6. Interior & Exterior Design Preview */}
-        <section className="py-16 md:py-24 bg-background border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="max-w-3xl space-y-3">
-              <p className="text-xs font-medium text-primary">Spatial Architecture &amp; Finishing</p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                Interior &amp; Exterior Design Direction
-              </h2>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                Alongside structural builds, we align interior spatial planning and building facade composition for functional everyday living. Note: Final commercial packages for standalone Interior Design and Exterior Design services are currently pending management confirmation.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-card border border-border rounded-lg overflow-hidden">
-                <ArchitecturalImage
-                  src="/images/luxury-apartment-interior.png"
-                  alt="Modern residential living room interior layout and material finish"
-                  containerClassName="aspect-[16/10]"
-                />
-                <div className="p-6 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>07 · Interior Design</span>
-                    <span>Pending management confirmation</span>
-                  </div>
-                  <h3 className="font-display text-xl font-semibold text-foreground">
-                    Residential &amp; Corporate Interiors
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Spatial planning, lighting, cabinetry, and durable finish curation coordinated seamlessly with building execution.
-                  </p>
-                  <Link
-                    href="/services/interior-design"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    Explore Interior Design Scope
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="bg-card border border-border rounded-lg overflow-hidden">
-                <ArchitecturalImage
-                  src="/assets/aistudio/IMG-20261129-WA0009_36ec30dd.jpg"
-                  alt="Completed contemporary detached duplex exterior facade and paved driveway"
-                  containerClassName="aspect-[16/10]"
-                />
-                <div className="p-6 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
-                    <span>08 · Exterior Design</span>
-                    <span>Pending management confirmation</span>
-                  </div>
-                  <h3 className="font-display text-xl font-semibold text-foreground">
-                    Facade &amp; Compound Architecture
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    Elevation styling, climate-durable exterior claddings, driveway circulation, and outdoor courtyard planning.
-                  </p>
-                  <Link
-                    href="/services/exterior-design"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                  >
-                    Explore Exterior Design Scope
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Why Work With UTEDECO */}
+        {/* 6. Why Work With UTEDECO */}
         <section className="py-16 md:py-24 bg-card border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="max-w-2xl space-y-3">
@@ -462,10 +388,10 @@ export default function HomePage() {
                   <span>Collaborations &amp; Joint Ventures</span>
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">
-                  Partner With UTEDECO Properties
+                  Partner With Utedeco Global
                 </h2>
                 <p className="text-sm md:text-base text-primary-foreground/85 leading-relaxed max-w-2xl">
-                  We work alongside verified landowners, real estate brokers, contractors, design specialists, and corporate partners on sales representation and development opportunities across Nigeria.
+                  We collaborate with private and institutional investors, real estate investment groups, landowners, property developers, financial institutions, construction and infrastructure companies, and international development partners across Nigeria and global markets.
                 </p>
               </div>
               <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -506,45 +432,90 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {projects.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {projects.length > 0 && (
+              <div className="space-y-6">
                 {projects.map((proj) => (
-                  <article key={proj.id} className="bg-background border border-border rounded-lg p-6 space-y-2">
-                    <p className="text-xs text-muted-foreground">
-                      {proj.category} · {proj.status}
-                    </p>
-                    <h3 className="font-display text-lg font-semibold text-foreground">{proj.title}</h3>
-                    <p className="text-sm text-muted-foreground">{proj.summary}</p>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {galleryHighlights.map((item) => (
                   <article
-                    key={item.id}
-                    className="bg-background border border-border rounded-lg overflow-hidden flex flex-col"
+                    key={proj.id}
+                    className="bg-background border border-border rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12"
                   >
-                    <Link href="/projects">
+                    <div className="lg:col-span-5">
                       <ArchitecturalImage
-                        src={item.src}
-                        alt={item.alt}
-                        containerClassName="aspect-[4/3]"
-                        className={item.objectTop ? 'object-cover object-top' : 'object-cover'}
+                        src={proj.image?.src}
+                        alt={proj.image?.alt || proj.title}
+                        containerClassName="h-full min-h-[260px]"
                       />
-                    </Link>
-                    <div className="p-5 space-y-1.5">
-                      <p className="text-xs text-muted-foreground">{item.category}</p>
-                      <h3 className="font-display text-base font-semibold text-foreground">
-                        <Link href="/projects" className="hover:text-primary transition-colors">
-                          {item.title}
+                    </div>
+                    <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between space-y-5">
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                          <span className="font-medium text-primary">{proj.category}</span>
+                          <span>{proj.status}</span>
+                          <span>{proj.location}</span>
+                        </div>
+                        <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                          {proj.title}
+                        </h3>
+                        {proj.partner && (
+                          <p className="text-sm font-medium text-foreground">
+                            Development Partner:{' '}
+                            <span className="text-primary">{proj.partner}</span>
+                          </p>
+                        )}
+                        {proj.timeline && (
+                          <p className="text-xs text-muted-foreground">{proj.timeline}</p>
+                        )}
+                        <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                          {proj.summary}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-border">
+                        <Link
+                          href="/investments#investor-enquiry"
+                          className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
+                        >
+                          Request Project Dossier
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
-                      </h3>
+                        <Link
+                          href="/projects"
+                          className="min-h-[42px] inline-flex items-center px-4 py-2.5 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-primary transition-colors"
+                        >
+                          View All Projects &amp; Site Works
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 ))}
               </div>
             )}
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {galleryHighlights.map((item) => (
+                <article
+                  key={item.id}
+                  className="bg-background border border-border rounded-lg overflow-hidden flex flex-col"
+                >
+                  <Link href="/projects">
+                    <ArchitecturalImage
+                      src={item.src}
+                      alt={item.alt}
+                      containerClassName="aspect-[4/3]"
+                      className={item.objectTop ? 'object-cover object-top' : 'object-cover'}
+                    />
+                  </Link>
+                  <div className="p-5 space-y-1.5">
+                    <p className="text-xs text-muted-foreground">{item.category}</p>
+                    <h3 className="font-display text-base font-semibold text-foreground">
+                      <Link href="/projects" className="hover:text-primary transition-colors">
+                        {item.title}
+                      </Link>
+                    </h3>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -642,8 +613,10 @@ export default function HomePage() {
                 <div className="flex items-start gap-3">
                   <Building2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="font-display text-sm font-semibold text-foreground">UTEDECO Properties</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Head Office</p>
+                    <p className="font-display text-sm font-semibold text-foreground">Utedeco Global</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      UTEDECO GLOBAL LIMITED · Head Office, Abuja
+                    </p>
                   </div>
                 </div>
                 <div className="space-y-3 pt-2 border-t border-border text-sm text-foreground">

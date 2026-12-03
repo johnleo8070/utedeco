@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Clock, FileCheck2, FileText, Globe2, ShieldCheck, Users } from 'lucide-react'
+import { ArrowRight, CheckCircle2, FileCheck2, FileText, Globe2, ShieldCheck, UserCheck } from 'lucide-react'
+import { SITE_CONFIG } from '@/lib/site-config'
 import { buildMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -7,32 +8,64 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'About UTEDECO Global | Governance, Credentials & Leadership',
+  title: 'About Utedeco Global | Leadership, Governance & Corporate Profile',
   description:
-    'Learn about UTEDECO Global Limited (UTEDECO Properties) in Abuja—our mission, governance principles, corporate credentials, and field execution team.',
+    'Utedeco Global (UTEDECO GLOBAL LIMITED): Nigerian real estate development, investment, and business solutions led by CEO Anthony A. Uwukhor in Abuja, Nigeria.',
   path: '/about',
 })
 
 const CORE_VALUES = [
   {
     title: 'Integrity',
-    description: 'Transparent client communication, accurate representations, and accountable business dealings.',
+    description: 'Conducting business with transparency, honesty and accountability.',
   },
   {
-    title: 'Professionalism',
-    description: 'Disciplined project oversight, responsive advisory, and respect for technical and legal standards.',
+    title: 'Excellence',
+    description: 'Pursuing high standards in planning, execution and service delivery.',
   },
   {
-    title: 'Quality & Durability',
-    description: 'Attention to structural longevity, material specifications, and practical everyday usability.',
+    title: 'Innovation',
+    description: 'Embracing creative approaches to development and investment.',
   },
   {
-    title: 'Client Stewardship',
-    description: 'Aligning real estate acquisitions, construction scopes, and asset management with clear client objectives.',
+    title: 'Partnership',
+    description:
+      'Building mutually beneficial relationships with investors, institutions, landowners and other stakeholders.',
   },
   {
-    title: 'Thoughtful Innovation',
-    description: 'Adopting reliable modern planning, verification, and building management practices.',
+    title: 'Sustainability',
+    description: 'Promoting developments that contribute to long-term economic and community growth.',
+  },
+  {
+    title: 'Accountability',
+    description: 'Taking responsibility for our commitments, decisions and business outcomes.',
+  },
+]
+
+const DEVELOPMENT_APPROACH = [
+  {
+    step: '01',
+    title: 'Opportunity identification and feasibility assessment',
+  },
+  {
+    step: '02',
+    title: 'Land and property due diligence',
+  },
+  {
+    step: '03',
+    title: 'Investment and development structuring',
+  },
+  {
+    step: '04',
+    title: 'Strategic partnership and capital mobilisation',
+  },
+  {
+    step: '05',
+    title: 'Project planning and execution',
+  },
+  {
+    step: '06',
+    title: 'Asset management and value optimisation',
   },
 ]
 
@@ -58,27 +91,31 @@ const FIELD_OPERATIONS_PHOTOS = [
 const CORPORATE_DOCUMENTS = [
   {
     icon: FileText,
-    title: 'Company Profile',
-    status: 'Available on institutional request',
-    detail: 'Corporate overview, operational scope across six core divisions, and Abuja headquarters directory.',
-  },
-  {
-    icon: Users,
-    title: 'Leadership & Management Profiles',
-    status: 'Pending final executive compilation',
-    detail: 'Verified executive biographies and technical lead profiles are being finalized by management for publication.',
+    title: 'Corporate Profile (2026)',
+    status: 'Available for corporate & investor presentation',
+    detail:
+      'Overview of Utedeco Global (UTEDECO GLOBAL LIMITED), business areas, development approach, governance standards, and strategic outlook.',
   },
   {
     icon: FileCheck2,
-    title: 'Corporate Registrations & Compliance',
-    status: 'Available during formal due diligence',
-    detail: 'Relevant corporate registrations and statutory compliance filings are shared with qualified partners during onboarding.',
+    title: 'Signature Gardens Dossier',
+    status: 'Issued upon formal enquiry',
+    detail:
+      'Project briefing, development milestones, and verified project documentation for Signature Gardens, Kuje, Abuja.',
   },
   {
     icon: ShieldCheck,
-    title: 'Investment & Partnership Briefs',
-    status: 'Issued per mandate enquiry',
-    detail: 'Structured briefs covering joint-venture frameworks, cooperative development terms, and verification workflows.',
+    title: 'Corporate Governance & Registrations',
+    status: 'Shared during institutional due diligence',
+    detail:
+      'Statutory registrations, compliance documentation, and partner onboarding disclosures aligned with regulatory requirements.',
+  },
+  {
+    icon: Globe2,
+    title: 'Investment & Joint-Venture Briefs',
+    status: 'Tailored by partnership structure',
+    detail:
+      'Structured engagement notes for landowners, investors, cooperatives, financial institutions, and international partners.',
   },
 ]
 
@@ -87,9 +124,9 @@ export default function AboutPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'About UTEDECO Global Limited',
+          title: 'About Utedeco Global',
           description:
-            'Corporate philosophy, governance standards, credentials, and operational approach of UTEDECO Global Limited (UTEDECO Properties).',
+            'Corporate Profile, Vision, Mission, Core Values, Leadership, and Governance of Utedeco Global (UTEDECO GLOBAL LIMITED) in Abuja, Nigeria.',
           path: '/about',
         })}
       />
@@ -106,19 +143,22 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs font-medium text-primary">
-                About UTEDECO Global Limited · Operating as UTEDECO Properties
+                Corporate Profile · Utedeco Global
               </p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Building Value. Creating Opportunities. Developing Communities.
+                {SITE_CONFIG.tagline}
               </h1>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                Headquartered in Lugbe, Abuja, UTEDECO Global Limited is a Nigerian real estate, property development, construction, investment advisory, and business solutions company serving local, diaspora, and international stakeholders.
+                Utedeco Global (registered as UTEDECO GLOBAL LIMITED) is a Nigerian real estate development, investment and business solutions company committed to creating sustainable value through strategic property development, investment opportunities and collaborative partnerships.
+              </p>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                The company is driven by the belief that real estate is more than the acquisition and sale of land and buildings. It is a powerful instrument for wealth creation, economic development, infrastructure growth and community transformation.
               </p>
             </div>
             <div className="lg:col-span-6">
               <ArchitecturalImage
                 src="/assets/aistudio/IMG-20261129-WA0050_ec6d34e2.jpg"
-                alt="Property consultation over estate master plan scale model"
+                alt="Corporate consultation over residential estate architectural master plan"
                 priority
                 containerClassName="aspect-[16/10] rounded-lg"
                 className="object-cover object-top"
@@ -128,25 +168,95 @@ export default function AboutPage() {
         </section>
 
         <section className="py-16 md:py-22 bg-background border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-card border border-border rounded-lg p-8 space-y-3">
-              <p className="text-xs font-medium text-primary">Our Mission</p>
-              <h2 className="font-display text-2xl font-semibold text-foreground">
-                Deliver Trustworthy Property, Development &amp; Investment Solutions
-              </h2>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                To serve homeowners, institutional investors, landowners, cooperative societies, and international partners with verified property transactions, well-executed construction works, and transparent advisory that stand up to independent scrutiny.
-              </p>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="bg-card border border-border rounded-lg p-7 md:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 space-y-2">
+                <p className="text-xs font-medium text-primary">Strategic Positioning</p>
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                  Market Intelligence, Structuring &amp; Collaborative Delivery
+                </h2>
+              </div>
+              <div className="lg:col-span-7 space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed">
+                <p>
+                  Through a combination of market intelligence, strategic planning, investment structuring and development partnerships, Utedeco seeks to identify opportunities, mobilise resources and deliver projects that create lasting economic and social value.
+                </p>
+                <p>
+                  Our ambition is to establish Utedeco as a respected Nigerian company with the capacity to participate in significant development opportunities while building strategic relationships across local and international markets.
+                </p>
+              </div>
             </div>
 
-            <div className="bg-card border border-border rounded-lg p-8 space-y-3">
-              <p className="text-xs font-medium text-primary">Our Vision</p>
-              <h2 className="font-display text-2xl font-semibold text-foreground">
-                An Internationally Credible African Real Estate &amp; Business Solutions Brand
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="bg-card border border-border rounded-lg p-8 space-y-3">
+                <p className="text-xs font-medium text-primary">Our Vision</p>
+                <h2 className="font-display text-2xl font-semibold text-foreground">
+                  Global Respect Through Responsible Value Creation
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  To become a respected global investment and development company recognised for responsible leadership, sustainable developments, strategic partnerships and enduring value creation.
+                </p>
+              </div>
+
+              <div className="bg-card border border-border rounded-lg p-8 space-y-3">
+                <p className="text-xs font-medium text-primary">Our Mission</p>
+                <h2 className="font-display text-2xl font-semibold text-foreground">
+                  Viable Investment &amp; Development Delivery
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  To identify, develop and deliver viable investment and development opportunities through innovation, professional excellence, strategic collaboration and responsible business practices.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-24 bg-card border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-medium text-primary">Our Core Values</p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                Six Principles Guiding Every Mandate
               </h2>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                To build UTEDECO Global into a trusted African property development and investment company recognized internationally for architectural restraint, disciplined project governance, and enduring community value.
-              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {CORE_VALUES.map((value) => (
+                <div key={value.title} className="bg-background border border-border rounded-lg p-6 space-y-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-primary" aria-hidden="true" />
+                  <h3 className="font-display text-lg font-semibold text-foreground">{value.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-22 bg-background border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5 space-y-3">
+                <p className="text-xs font-medium text-primary">Our Development Approach</p>
+                <h2 className="font-display text-3xl font-bold text-foreground tracking-tight">
+                  Disciplined Execution From Feasibility to Asset Optimisation
+                </h2>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  We recognise that sustainable development requires careful planning, responsible capital deployment, professional execution and effective stakeholder engagement.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {DEVELOPMENT_APPROACH.map((item) => (
+                  <div
+                    key={item.step}
+                    className="bg-card border border-border rounded-lg p-5 flex items-start gap-3.5"
+                  >
+                    <span className="font-mono text-sm font-semibold text-primary tabular-nums shrink-0 mt-0.5">
+                      {item.step}
+                    </span>
+                    <p className="font-display text-base font-medium text-foreground">{item.title}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -174,129 +284,112 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-background border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-medium text-primary">Core Values</p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                Principles Behind Every Mandate
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
-              {CORE_VALUES.map((value) => (
-                <div key={value.title} className="bg-card border border-border rounded-lg p-5 space-y-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-primary" aria-hidden="true" />
-                  <h3 className="font-display text-base font-semibold text-foreground">{value.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 md:py-22 bg-card border-b border-border">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <section className="py-16 md:py-22 bg-background border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-5 space-y-4">
-                <p className="text-xs font-medium text-primary">Corporate Credibility &amp; Credentials</p>
-                <h2 className="font-display text-3xl font-bold text-foreground tracking-tight">
-                  Governance, Corporate Documents &amp; Leadership Transparency
-                </h2>
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  International partners, institutional funds, and landowners require clear corporate visibility prior to engagement. Verified executive profiles, registrations, and project dossiers are maintained directly by UTEDECO management without speculative claims.
-                </p>
-                <div className="pt-1 flex flex-wrap gap-3">
-                  <Link
-                    href="/investments"
-                    className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
-                  >
-                    Request Corporate Briefs
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
+              <div className="lg:col-span-5 bg-card border border-border rounded-lg p-7 md:p-8 space-y-5">
+                <div className="w-11 h-11 rounded-md bg-muted flex items-center justify-center text-primary">
+                  <UserCheck className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-primary">Leadership</p>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                    {SITE_CONFIG.leadership.ceoName}
+                  </h2>
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {SITE_CONFIG.leadership.ceoTitle} · {SITE_CONFIG.leadership.organization}
+                  </p>
+                </div>
+                <div className="space-y-3 pt-3 border-t border-border text-sm text-muted-foreground leading-relaxed">
+                  <p>
+                    The company&apos;s leadership philosophy is founded on responsibility, accountability, entrepreneurship and service.
+                  </p>
+                  <p>
+                    We believe that effective leadership is measured not merely by business achievements but by the value created for people, partners and communities.
+                  </p>
+                  <p>
+                    Our leadership ambition is to build an institution capable of delivering sustainable business growth while contributing meaningfully to national development.
+                  </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {CORPORATE_DOCUMENTS.map((doc) => {
-                  const Icon = doc.icon
-                  return (
-                    <div key={doc.title} className="bg-background border border-border rounded-lg p-6 space-y-3">
-                      <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-primary">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
-                      </div>
-                      <div className="space-y-1">
-                        <p className="text-xs text-muted-foreground">{doc.status}</p>
-                        <h3 className="font-display text-lg font-semibold text-foreground">
-                          {doc.title}
-                        </h3>
-                      </div>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{doc.detail}</p>
+              <div className="lg:col-span-7 space-y-6">
+                <div className="bg-card border border-border rounded-lg p-7 md:p-8 space-y-4">
+                  <p className="text-xs font-medium text-primary">Corporate Credentials &amp; Governance</p>
+                  <h2 className="font-display text-2xl font-bold text-foreground">
+                    Sound Governance, Due Diligence &amp; Regulatory Alignment
+                  </h2>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                    We recognise that credibility and long-term business success depend on sound governance, responsible management and accountability. UTEDECO is committed to strengthening its corporate processes, maintaining transparent stakeholder relationships, conducting appropriate due diligence and ensuring that its business activities align with applicable regulatory requirements.
+                  </p>
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-border text-sm">
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Registered Corporate Entity</dt>
+                      <dd className="font-medium text-foreground mt-0.5">UTEDECO GLOBAL LIMITED</dd>
                     </div>
-                  )
-                })}
-              </div>
-            </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Operating Business Name</dt>
+                      <dd className="font-medium text-foreground mt-0.5">UTEDECO Properties</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Head Office</dt>
+                      <dd className="font-medium text-foreground mt-0.5">
+                        Lugbe, Abuja, FCT, Nigeria
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Corporate Registration (CAC)</dt>
+                      <dd className="font-medium text-foreground mt-0.5">
+                        Available during institutional due diligence
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
 
-            <div className="bg-background border border-border rounded-lg p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="flex items-start gap-3">
-                <Globe2 className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="space-y-1">
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    International &amp; Diaspora Desk
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Remote video consultations, independent legal referral coordination, and transparent site updates.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="space-y-1">
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    Verified Delivery Records Only
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Every published project record or milestone reflects direct verification by company leadership.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-                <div className="space-y-1">
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    No Unverified Promises
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Property and investment guidance is structured around research, due diligence, and clear risk disclosure.
-                  </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {CORPORATE_DOCUMENTS.map((doc) => {
+                    const Icon = doc.icon
+                    return (
+                      <div key={doc.title} className="bg-card border border-border rounded-lg p-5 space-y-2.5">
+                        <div className="flex items-center gap-2.5">
+                          <Icon className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                          <h3 className="font-display text-base font-semibold text-foreground">
+                            {doc.title}
+                          </h3>
+                        </div>
+                        <p className="text-xs text-muted-foreground">{doc.status}</p>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{doc.detail}</p>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="py-16 bg-background">
+        <section className="py-16 md:py-20 bg-primary text-primary-foreground">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
-            <h2 className="font-display text-3xl font-bold text-foreground">
-              Discuss Your Real Estate, Investment, or Development Mandate
+            <p className="text-xs font-medium text-secondary">Our Commitment</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">
+              We Are Not Simply Building Properties. We Are Building Assets, Partnerships and Opportunities for Generations to Come.
             </h2>
-            <p className="text-base text-muted-foreground">
-              Connect with our Abuja office to review property requirements, investor briefings, joint-venture proposals, or consultancy support.
+            <p className="text-sm md:text-base text-primary-foreground/85 leading-relaxed max-w-2xl mx-auto">
+              At Utedeco Global, we believe that every development opportunity represents a chance to create value, build relationships and transform communities—pursued with professionalism, integrity and a long-term perspective.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
-                href="/contact"
-                className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
+                href="/investments"
+                className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-secondary text-secondary-foreground text-sm font-semibold hover:bg-secondary/90 transition-colors"
               >
-                Schedule a Consultation
+                Investor Relations
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/services"
-                className="min-h-[46px] inline-flex items-center px-6 py-3 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-primary transition-colors"
+                href="/partnerships"
+                className="min-h-[46px] inline-flex items-center px-6 py-3 rounded-md border border-white/30 text-white text-sm font-medium hover:bg-white/10 transition-colors"
               >
-                Explore All Services
+                Explore Partnerships
               </Link>
             </div>
           </div>

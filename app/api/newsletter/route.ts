@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
   const result = await sendCorporateEmail({
     subject: `Newsletter Subscription — ${email}`,
     replyTo: email,
-    html: `<p style="font-family: Arial, sans-serif;">New newsletter subscriber from UTEDECO Properties footer: <strong>${escapeHtml(email)}</strong></p>`,
+    html: `<p style="font-family: Arial, sans-serif;">New newsletter subscriber from Utedeco Global footer: <strong>${escapeHtml(email)}</strong></p>`,
   })
 
   if (!result.ok) {
@@ -43,6 +43,6 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     success: true,
-    message: 'Thank you for subscribing to UTEDECO Properties updates.',
+    message: 'Thank you for subscribing to Utedeco Global updates.',
   })
 }

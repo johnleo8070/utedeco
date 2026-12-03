@@ -120,7 +120,7 @@ export function PropertyCatalog({ properties }: PropertyCatalogProps) {
           </h2>
           <p className="text-sm md:text-base text-muted-foreground mt-3 leading-relaxed max-w-xl mx-auto">
             {properties.length === 0
-              ? 'UTEDECO Properties only publishes properties after title and availability verification. While verified listings are being prepared for publication, our advisory desk handles direct residential, commercial, and land acquisition mandates.'
+              ? 'Utedeco Global only publishes properties after title and availability verification. While verified listings are being prepared for publication, our advisory desk handles direct residential, commercial, and land acquisition mandates.'
               : 'No verified listings matched your current filter selection. Try adjusting your criteria or contact our team directly.'}
           </p>
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -135,7 +135,7 @@ export function PropertyCatalog({ properties }: PropertyCatalogProps) {
               href="/list-your-property"
               className="min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 rounded-md border border-border bg-card text-foreground text-sm font-medium hover:border-primary transition-colors"
             >
-              List Your Property With UTEDECO
+              List Your Property With Utedeco Global
             </Link>
           </div>
         </div>

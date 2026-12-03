@@ -38,7 +38,7 @@ export default function AffiliateContent() {
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs font-medium text-primary">Affiliate Network</p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Refer Clients to UTEDECO Properties
+                Refer Clients to Utedeco Global
               </h1>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 Real estate consultants, digital marketers, and independent connectors can apply to collaborate on verified property purchases and development mandates. Looking for corporate or joint-venture partnerships? Visit our{' '}

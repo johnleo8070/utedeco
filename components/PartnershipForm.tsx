@@ -5,13 +5,14 @@ import Link from 'next/link'
 import { AlertCircle, CheckCircle2, FileText, Send, Trash2 } from 'lucide-react'
 
 const PARTNERSHIP_CATEGORIES = [
-  'Landowners Seeking Joint Ventures',
   'Private & Institutional Investors',
-  'Cooperative Societies & Staff Associations',
-  'International Business & Technical Partners',
-  'Construction & Development Companies',
+  'Real Estate Investment Groups & Cooperatives',
+  'Landowners & Property Developers (Joint Venture)',
+  'Financial Institutions',
+  'Construction & Infrastructure Companies',
+  'International Development Partners',
+  'Government & Private-Sector Institutions',
   'Real Estate Agents & Brokers',
-  'Materials Suppliers & Design Consultants',
   'Affiliate Referral Partner',
 ]
 
@@ -229,7 +230,7 @@ export function PartnershipForm() {
           required
           value={fields.proposalDescription}
           onChange={(e) => setFields({ ...fields, proposalDescription: e.target.value })}
-          placeholder="Outline how you wish to partner with UTEDECO Properties, project locations, or capabilities..."
+          placeholder="Outline how you wish to partner with Utedeco Global, project locations, or capabilities..."
           className="w-full p-3.5 rounded-md border border-border bg-input text-sm focus:outline-none focus:border-primary resize-y"
         />
       </div>
@@ -273,7 +274,7 @@ export function PartnershipForm() {
       </div>
 
       <div className="p-4 rounded-md bg-muted border border-border text-xs text-muted-foreground leading-relaxed">
-        Notice: Submitting a partnership application initiates a commercial and due diligence review. It does not automatically constitute a partnership, agency mandate, or binding contract with UTEDECO Properties.
+        Notice: Submitting a partnership application initiates a commercial and due diligence review. It does not automatically constitute a partnership, agency mandate, or binding contract with Utedeco Global (UTEDECO GLOBAL LIMITED).
       </div>
 
       <div className="space-y-2.5">
@@ -285,7 +286,7 @@ export function PartnershipForm() {
             className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
           />
           <span>
-            I acknowledge that submitting this application is subject to UTEDECO review and formal written agreement.
+            I acknowledge that submitting this application is subject to Utedeco Global review and formal written agreement.
           </span>
         </label>
         <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer">

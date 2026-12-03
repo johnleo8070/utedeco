@@ -3,7 +3,6 @@ export const BLOG_CATEGORIES = [
   'Real Estate Market Insights',
   'Property Investment Guides',
   'Construction and Development Tips',
-  'Interior and Exterior Design',
   'Nigerian Property Buying Advice',
   'Business and Commercial Real Estate',
   'Company News and Announcements',
@@ -43,7 +42,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     excerpt:
       'Key physical, documentation, and professional verification steps every buyer should organize before committing capital to land or residential property.',
-    author: 'UTEDECO Editorial Team',
+    author: 'Utedeco Global Editorial Team',
     coverImage: '/assets/aistudio/IMG-20261129-WA0006_0b39c4f9.jpg',
     coverImageAlt: 'On-site land measurement and terrain verification with grading equipment',
     coverIsIllustrative: false,
@@ -94,7 +93,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '6 min read',
     excerpt:
       'How early geotechnical review, realistic bill-of-quantities planning, and milestone supervision prevent costly rework during residential building projects.',
-    author: 'UTEDECO Editorial Team',
+    author: 'Utedeco Global Editorial Team',
     coverImage: '/assets/aistudio/IMG-20261129-WA0023_ca8fc13f.jpg',
     coverImageAlt: 'Multi-storey residential building structural shell and scaffolding during active construction',
     coverIsIllustrative: false,
@@ -138,12 +137,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '4 min read',
     excerpt:
       'Structured inspections, responsive maintenance, and clear tenant protocols safeguard building lifespan and preserve occupancy appeal.',
-    author: 'UTEDECO Editorial Team',
+    author: 'Utedeco Global Editorial Team',
     coverImage: '/assets/aistudio/IMG-20261129-WA0014_ac599d08.jpg',
     coverImageAlt: 'Completed contemporary residential building with paved driveway and perimeter gate',
     coverIsIllustrative: false,
     published: true,
-    relatedServiceSlugs: ['property-management', 'interior-design'],
+    relatedServiceSlugs: ['property-management', 'property-development'],
     sections: [
       {
         id: 'cost-of-deferred-maintenance',

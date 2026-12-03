@@ -8,9 +8,9 @@ import { ArchitecturalImage } from '@/components/ArchitecturalImage'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Real Estate, Construction & Property Services | UTEDECO Properties',
+  title: 'Business Areas & Services | Utedeco Global',
   description:
-    'Explore all 8 UTEDECO Properties service disciplines: real estate sales, property development, construction, investment advisory, property management, business consultancy, interior design, and exterior design.',
+    'Explore Utedeco Global business areas: Real Estate Development, Property Investment, Construction Management, Marketing, Joint Ventures & Asset Management.',
   path: '/services',
 })
 
@@ -19,8 +19,9 @@ export default function ServicesPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Services | UTEDECO Properties',
-          description: 'Comprehensive real estate, property development, construction, and consultancy services.',
+          title: 'Business Areas & Services | Utedeco Global',
+          description:
+            'Real estate development, property investment, construction and project management, marketing, joint ventures, and asset management.',
           path: '/services',
         })}
       />
@@ -35,12 +36,12 @@ export default function ServicesPage() {
       <main className="overflow-x-clip">
         <section className="bg-card border-b border-border py-14 md:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
-            <p className="text-xs font-medium text-primary">Our Capabilities</p>
+            <p className="text-xs font-medium text-primary">Our Business Areas · Utedeco Global</p>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-              Comprehensive Real Estate, Construction &amp; Advisory Services
+              Real Estate Development, Investment &amp; Business Solutions
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              Every service line is structured around practical due diligence, clear deliverables, and coordinated execution across Nigeria.
+              Six core corporate business divisions structured around sustainable real estate value creation, capital stewardship, and delivery across Nigeria.
             </p>
           </div>
         </section>

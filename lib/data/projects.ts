@@ -1,9 +1,9 @@
 export const PROJECT_CATEGORIES = [
   'All Projects',
+  'Development Partnerships',
   'Completed Projects',
   'Ongoing Developments',
   'Upcoming Projects',
-  'Development Partnerships',
   'Selected Advisory Engagements',
 ] as const
 
@@ -15,7 +15,9 @@ export interface ProjectItem {
   title: string
   category: ProjectCategory
   location: string
-  status: 'Completed' | 'Ongoing' | 'Upcoming' | 'Partnership' | 'Advisory'
+  status: 'Active Initiative' | 'Completed' | 'Ongoing' | 'Upcoming' | 'Partnership' | 'Advisory'
+  timeline?: string
+  partner?: string
   involvement: string
   published: boolean
   summary: string
@@ -39,6 +41,33 @@ export interface CompanyGalleryPhoto {
   objectTop?: boolean
 }
 
+export const VERIFIED_PROJECTS: ProjectItem[] = [
+  {
+    id: 'signature-gardens-kuje',
+    slug: 'signature-gardens-kuje-abuja',
+    title: 'Signature Gardens, Kuje, Abuja',
+    category: 'Development Partnerships',
+    location: 'Kuje, Federal Capital Territory, Abuja, Nigeria',
+    status: 'Active Initiative',
+    timeline: 'Active 2026 Corporate Initiative (detailed phase schedule available on request)',
+    partner: 'Jiba Construction Limited',
+    involvement:
+      'Structured estate development, strategic partnership & long-term investment delivery alongside Jiba Construction Limited',
+    published: true,
+    summary:
+      'Signature Gardens is a residential and commercial estate development initiative undertaken in partnership with Jiba Construction Limited. The project reflects our commitment to structured property development, strategic collaboration, and creating opportunities for land ownership and long-term property investment.',
+    scope: [
+      'Residential and commercial estate planning',
+      'Joint development execution with Jiba Construction Limited',
+      'Verified project documentation & corporate presentation available on request',
+    ],
+    image: {
+      src: '/assets/aistudio/IMG-20261129-WA0019_d843b886.jpg',
+      alt: 'Residential and commercial estate development site preparation and housing units',
+    },
+  },
+]
+
 // Curated authentic field, construction, and residential development photographs supplied by the company.
 export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
   {
@@ -47,7 +76,7 @@ export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
     alt: 'Completed white contemporary duplex with glass balcony and landscaped frontage',
     title: 'Contemporary Detached Residence',
     category: 'Completed Projects',
-    discipline: 'Residential Development',
+    discipline: 'Real Estate Development',
     location: 'Abuja, Nigeria',
     involvement: 'Residential build delivery & exterior compound finishing',
     portrait: true,
@@ -58,7 +87,7 @@ export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
     alt: 'Twin modern residential buildings with rooftop terraces and paved courtyard',
     title: 'Twin Rooftop Terrace Residences',
     category: 'Completed Projects',
-    discipline: 'Residential Development',
+    discipline: 'Real Estate Development',
     location: 'Abuja, Nigeria',
     involvement: 'Multi-unit residential execution & site paving works',
     portrait: true,
@@ -79,7 +108,7 @@ export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
     alt: 'Finished two-storey modern facade with black slate cladding and interlock driveway',
     title: 'Contemporary Corner Residence Facade',
     category: 'Completed Projects',
-    discipline: 'Exterior Design & Finishing',
+    discipline: 'Residential Construction & Finishing',
     location: 'Abuja, Nigeria',
     involvement: 'Exterior elevation finishing & compound interlock works',
     portrait: true,
@@ -93,17 +122,6 @@ export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
     discipline: 'Residential Estate',
     location: 'Abuja, Nigeria',
     involvement: 'Semi-detached construction & perimeter gatehouse execution',
-    portrait: true,
-  },
-  {
-    id: 'res-row-04',
-    src: '/assets/aistudio/IMG-20261129-WA0019_d843b886.jpg',
-    alt: 'Row of three modern residential units undergoing final site preparation',
-    title: 'Multi-Unit Residential Row',
-    category: 'Ongoing Developments',
-    discipline: 'Estate Construction',
-    location: 'Abuja, Nigeria',
-    involvement: 'Development management, construction supervision & site finishing',
     portrait: true,
   },
   {
@@ -123,7 +141,7 @@ export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
     alt: 'Structural steel I-beam canopy and concrete blockwork construction',
     title: 'Structural Concrete & Steel Canopy',
     category: 'Ongoing Developments',
-    discipline: 'Structural Engineering',
+    discipline: 'Construction & Project Management',
     location: 'Abuja, Nigeria',
     involvement: 'Structural steel framing, masonry & quality supervision',
     portrait: true,
@@ -173,9 +191,6 @@ export const COMPANY_GALLERY: CompanyGalleryPhoto[] = [
     objectTop: true,
   },
 ]
-
-// Formal named project dossiers remain separated until specific specifications and client approvals are supplied.
-export const VERIFIED_PROJECTS: ProjectItem[] = []
 
 export function getPublishedProjects(): ProjectItem[] {
   return VERIFIED_PROJECTS.filter((project) => project.published)

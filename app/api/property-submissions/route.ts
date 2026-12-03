@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
     <div style="font-family: Arial, sans-serif; max-width: 660px; margin: 0 auto; color: #141715;">
       <div style="background: #0B5D42; padding: 24px 28px; color: #FFFFFF;">
         <h1 style="margin: 0; font-size: 20px;">New Property Owner Submission</h1>
-        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">Pending Manual Verification by UTEDECO Properties</p>
+        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">Pending Manual Verification by Utedeco Global (UTEDECO GLOBAL LIMITED)</p>
       </div>
       <div style="background: #FFFFFF; padding: 24px 28px; border: 1px solid #E5E4DF;">
         <h2 style="font-size: 16px; color: #0B5D42; margin: 0 0 10px;">Owner Contact</h2>
@@ -144,6 +144,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     success: true,
     message:
-      'Your property submission has been sent to UTEDECO Properties for verification review. Listings are published only after direct verification.',
+      'Your property submission has been sent to Utedeco Global for verification review. Listings are published only after direct verification.',
   })
 }

@@ -6,9 +6,9 @@ import { ProjectPortfolio } from '@/components/ProjectPortfolio'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Projects Portfolio | UTEDECO Global',
+  title: 'Projects Portfolio | Utedeco Global',
   description:
-    'Explore completed projects, ongoing developments, development partnerships, and advisory engagements by UTEDECO Global Limited (UTEDECO Properties).',
+    'Explore completed projects, ongoing developments, development partnerships, and advisory engagements by Utedeco Global (UTEDECO GLOBAL LIMITED).',
   path: '/projects',
 })
 
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Projects Portfolio | UTEDECO Global',
+          title: 'Projects Portfolio | Utedeco Global',
           description: 'Completed builds, ongoing developments, partnership reviews, and advisory field operations.',
           path: '/projects',
         })}
@@ -40,7 +40,7 @@ export default function ProjectsPage() {
               Completed Builds, Ongoing Works &amp; Development Mandates
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              Authentic site photography organized by development stage, location context, and UTEDECO&apos;s direct operational role.
+              Authentic site photography organized by development stage, location context, and Utedeco Global&apos;s direct operational role.
             </p>
           </div>
         </section>

@@ -8,9 +8,9 @@ import { ContactForm } from '@/components/ContactForm'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Contact UTEDECO Global | Abuja Real Estate Advisory Desk',
+  title: 'Contact Utedeco Global | Abuja Real Estate Advisory Desk',
   description:
-    'Contact UTEDECO Global in Lugbe, Abuja. Call 07031045001, message on WhatsApp, or book a property acquisition, development, or investment briefing.',
+    'Contact Utedeco Global in Lugbe, Abuja. Call 07031045001, message on WhatsApp, or book a property acquisition, development, or investment briefing.',
   path: '/contact',
 })
 
@@ -30,7 +30,7 @@ export default async function ContactPage({
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Contact UTEDECO Properties',
+          title: 'Contact Utedeco Global',
           description: 'Verified Abuja office address, phone, WhatsApp, and enquiry form.',
           path: '/contact',
         })}
@@ -48,10 +48,10 @@ export default async function ContactPage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
             <p className="text-xs font-medium text-primary">Contact Us</p>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-              Speak With UTEDECO Properties
+              Speak With Utedeco Global
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              Reach our Abuja head office regarding property acquisitions, development projects, construction scopes, property management, or partnerships.
+              Reach our Abuja head office regarding real estate development, property investment, construction supervision, asset management, or strategic partnerships.
             </p>
           </div>
         </section>

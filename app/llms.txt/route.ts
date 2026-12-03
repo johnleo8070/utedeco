@@ -15,19 +15,23 @@ export async function GET() {
     .map((a) => `- [${a.title}](${SITE_CONFIG.url}/blog/${a.slug}): ${a.excerpt}`)
     .join('\n')
 
-  const content = `# UTEDECO Global Limited (UTEDECO Properties)
+  const content = `# Utedeco Global (UTEDECO GLOBAL LIMITED)
 
-> UTEDECO Global Limited (operating commercially as UTEDECO Properties) is a Nigerian real estate, property development, construction, investment advisory, property management, and business consultancy company operating from Lugbe, Abuja.
+> Building Assets. Creating Opportunities. Transforming Communities. Utedeco Global (registered corporate entity UTEDECO GLOBAL LIMITED) is a Nigerian real estate development, investment, and business solutions company headquartered in Abuja, Federal Capital Territory, Nigeria.
 
-## Verified Contact Information
+## Verified Leadership & Contact Information
+- Chief Executive Officer: ${SITE_CONFIG.leadership.ceoName}
 - Office Address: ${SITE_CONFIG.contact.address}
 - Phone / WhatsApp: ${SITE_CONFIG.contact.phoneDisplay} (${SITE_CONFIG.contact.phoneE164})
 - Email: ${SITE_CONFIG.contact.email}
 
+## Featured Project
+- Signature Gardens, Kuje, Abuja (in partnership with Jiba Construction Limited): Residential and commercial estate development initiative.
+
 ## Primary Pages
 - Home: ${SITE_CONFIG.url}
-- About Us & Corporate Governance: ${SITE_CONFIG.url}/about
-- Business Divisions / Services: ${SITE_CONFIG.url}/services
+- About Us, Leadership & Governance: ${SITE_CONFIG.url}/about
+- Business Areas / Services: ${SITE_CONFIG.url}/services
 - Investor Relations & Opportunities: ${SITE_CONFIG.url}/investments
 - Properties: ${SITE_CONFIG.url}/properties
 - Projects Portfolio: ${SITE_CONFIG.url}/projects
@@ -36,7 +40,7 @@ export async function GET() {
 - Insights / Blog: ${SITE_CONFIG.url}/blog
 - Contact: ${SITE_CONFIG.url}/contact
 
-## Services
+## Business Areas
 ${servicesList}
 
 ## Published Insights

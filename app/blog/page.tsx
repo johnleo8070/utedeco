@@ -6,9 +6,9 @@ import { BlogIndex } from '@/components/BlogIndex'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Real Estate Insights & Property Guides | UTEDECO Properties',
+  title: 'Real Estate Insights & Property Guides | Utedeco Global',
   description:
-    'Read practical Nigerian real estate buying checklists, construction tips, property management insights, and development guidance from UTEDECO Properties.',
+    'Read practical Nigerian real estate buying checklists, construction tips, property management insights, and development guidance from Utedeco Global.',
   path: '/blog',
 })
 
@@ -19,7 +19,7 @@ export default function BlogPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Insights & Guides | UTEDECO Properties',
+          title: 'Insights & Guides | Utedeco Global',
           description: 'Real estate insights, buying checklists, and construction guides.',
           path: '/blog',
         })}

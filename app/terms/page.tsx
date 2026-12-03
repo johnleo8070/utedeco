@@ -5,19 +5,19 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Terms of Service | UTEDECO Properties',
+  title: 'Terms of Service | Utedeco Global',
   description:
-    'Review the Terms of Service governing website access, property information disclaimers, user submissions, and Nigerian governing law for UTEDECO Properties.',
+    'Review the Terms of Service governing website access, property information disclaimers, user submissions, and Nigerian governing law for Utedeco Global (UTEDECO GLOBAL LIMITED).',
   path: '/terms',
 })
 
 const TERMS_SECTIONS = [
   {
     number: '01',
-    title: 'About UTEDECO PROPERTIES',
+    title: 'About Utedeco Global',
     paragraphs: [
-      'UTEDECO PROPERTIES is a Nigerian company providing real estate, property development, construction, investment advisory, property management, and business consultancy services.',
-      'This website provides corporate information and enables prospective clients, property owners, and partners to submit verified enquiries.',
+      'Utedeco Global (registered corporate entity UTEDECO GLOBAL LIMITED) is a Nigerian company providing real estate development, property investment, construction and project management, marketing and advisory, joint ventures, and asset management services.',
+      'This website provides corporate information and enables prospective clients, investors, property owners, and partners to submit verified enquiries.',
     ],
   },
   {
@@ -31,15 +31,15 @@ const TERMS_SECTIONS = [
     number: '03',
     title: 'Scope of Services',
     paragraphs: [
-      'Services described across this website—including real estate sales, property development, construction, investment advisory, property management, business consultancy, and interior or exterior design scoping—are subject to project feasibility, availability, location, and formal written agreements executed by UTEDECO PROPERTIES.',
+      'Services described across this website—including real estate development, property investment, construction and project management, real estate marketing and advisory, joint ventures, and property management—are subject to project feasibility, availability, location, and formal written agreements executed by UTEDECO GLOBAL LIMITED.',
     ],
   },
   {
     number: '04',
     title: 'Property Listings & Information Disclaimer',
     paragraphs: [
-      'Information displayed on this website—including descriptions, specifications, pricing, availability, and illustrative architectural imagery—is provided for general informational purposes and does not constitute a binding offer.',
-      'Prospective buyers, tenants, and partners are encouraged to confirm current specifications directly with UTEDECO PROPERTIES and engage independent legal and survey professionals prior to executing transactions.',
+      'Information displayed on this website—including descriptions, specifications, pricing, availability, and project imagery—is provided for general informational purposes and does not constitute a binding offer.',
+      'Prospective buyers, tenants, investors, and partners are encouraged to confirm current specifications directly with UTEDECO GLOBAL LIMITED and engage independent legal and survey professionals prior to executing transactions.',
     ],
   },
   {
@@ -60,14 +60,14 @@ const TERMS_SECTIONS = [
     number: '07',
     title: 'Intellectual Property & Acceptable Use',
     paragraphs: [
-      'All proprietary text, trademarks, logos, layouts, and verified brand assets belong to or are licensed by UTEDECO PROPERTIES and may not be copied or redistributed without prior written consent. Automated scraping, unauthorized access attempts, or malicious uploads are strictly prohibited.',
+      'All proprietary text, trademarks, logos, layouts, and verified brand assets belong to or are licensed by UTEDECO GLOBAL LIMITED and may not be copied or redistributed without prior written consent. Automated scraping, unauthorized access attempts, or malicious uploads are strictly prohibited.',
     ],
   },
   {
     number: '08',
     title: 'Limitation of Liability & Governing Law',
     paragraphs: [
-      'To the fullest extent permitted by law, UTEDECO PROPERTIES is not liable for indirect or consequential damages resulting from website use or reliance on general website content.',
+      'To the fullest extent permitted by law, UTEDECO GLOBAL LIMITED is not liable for indirect or consequential damages resulting from website use or reliance on general website content.',
       'These Terms are governed by the laws of the Federal Republic of Nigeria, and any disputes shall be subject to the jurisdiction of competent Nigerian courts.',
     ],
   },
@@ -78,8 +78,8 @@ export default function TermsPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Terms of Service | UTEDECO Properties',
-          description: 'Terms of Service for UTEDECO Properties.',
+          title: 'Terms of Service | Utedeco Global',
+          description: 'Terms of Service for Utedeco Global (UTEDECO GLOBAL LIMITED).',
           path: '/terms',
         })}
       />
@@ -100,7 +100,7 @@ export default function TermsPage() {
             </h1>
             <p className="text-sm text-muted-foreground">Last Updated: July 17, 2026</p>
             <p className="text-base text-muted-foreground leading-relaxed pt-2">
-              These Terms govern your access to and use of the UTEDECO PROPERTIES website and online submission channels.
+              These Terms govern your access to and use of the Utedeco Global (UTEDECO GLOBAL LIMITED) website and online submission channels.
             </p>
           </div>
         </section>

@@ -31,8 +31,8 @@ const googleVerificationToken = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 
 export const metadata: Metadata = {
   title: {
-    default: 'UTEDECO Global | Real Estate, Development & Investment',
-    template: '%s | UTEDECO Global',
+    default: 'Utedeco Global | Real Estate, Development & Investment',
+    template: '%s | Utedeco Global',
   },
   description: SITE_CONFIG.description,
   metadataBase: new URL(SITE_CONFIG.url),
@@ -40,24 +40,24 @@ export const metadata: Metadata = {
     ? { verification: { google: googleVerificationToken } }
     : {}),
   openGraph: {
-    title: 'UTEDECO Global | Real Estate, Development & Investment',
+    title: 'Utedeco Global | Real Estate, Development & Investment',
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.commercialBrand,
+    siteName: SITE_CONFIG.name,
     locale: 'en_NG',
     images: [
       {
         url: `${SITE_CONFIG.url}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'UTEDECO Global Limited — Real Estate, Property Development & Investment Solutions',
+        alt: 'Utedeco Global — Real Estate, Property Development & Investment Solutions',
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UTEDECO Global | Real Estate, Development & Investment',
+    title: 'Utedeco Global | Real Estate, Development & Investment',
     description: SITE_CONFIG.description,
     images: [`${SITE_CONFIG.url}/og-image.png`],
   },
@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   keywords: [
-    'UTEDECO Global Limited',
-    'UTEDECO Properties',
+    'Utedeco Global',
+    'UTEDECO GLOBAL LIMITED',
     'real estate investment Nigeria',
     'Abuja real estate',
     'property development Nigeria',

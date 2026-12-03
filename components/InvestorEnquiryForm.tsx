@@ -308,7 +308,7 @@ export function InvestorEnquiryForm({ selectedBrief = '' }: InvestorEnquiryFormP
       </div>
 
       <div className="p-4 rounded-md bg-muted border border-border text-xs text-muted-foreground leading-relaxed">
-        Compliance Notice: UTEDECO Global Limited does not advertise speculative or guaranteed investment returns. All investment discussions are supported by independent title verification, physical inspection access, and professional risk assessment.
+        Compliance Notice: Utedeco Global (UTEDECO GLOBAL LIMITED) does not advertise speculative or guaranteed investment returns. All investment discussions are supported by independent title verification, physical inspection access, and professional risk assessment.
       </div>
 
       <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer">
@@ -319,7 +319,7 @@ export function InvestorEnquiryForm({ selectedBrief = '' }: InvestorEnquiryFormP
           className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
         />
         <span>
-          I consent to UTEDECO processing my investor relations enquiry under the{' '}
+          I consent to Utedeco Global processing my investor relations enquiry under the{' '}
           <Link href="/privacy" className="text-primary underline hover:text-primary/80">
             Privacy Policy
           </Link>

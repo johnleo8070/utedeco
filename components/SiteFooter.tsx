@@ -49,17 +49,17 @@ export function SiteFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-block bg-white px-3 py-2 rounded-md">
+            <Link href="/" className="inline-block rounded-md overflow-hidden border border-white/10">
               <Image
                 src={SITE_CONFIG.logo.src}
                 alt={SITE_CONFIG.logo.alt}
-                width={148}
-                height={44}
-                className="h-9 w-auto object-contain"
+                width={200}
+                height={136}
+                className="h-20 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              UTEDECO Global Limited (operating commercially as UTEDECO Properties) delivers real estate, property development, construction, investment advisory, and business solutions built on transparency and long-term value.
+              Utedeco Global (UTEDECO GLOBAL LIMITED) is a Nigerian real estate development, investment and business solutions company. Building Assets. Creating Opportunities. Transforming Communities.
             </p>
             <div className="space-y-2.5 text-sm text-white/80">
               <p className="flex items-start gap-2.5">
@@ -219,7 +219,7 @@ export function SiteFooter() {
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/65">
           <p>
-            &copy; {new Date().getFullYear()} {SITE_CONFIG.legalName}. All rights reserved.
+            &copy; {new Date().getFullYear()} {SITE_CONFIG.name} ({SITE_CONFIG.legalName}). All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/affiliate" className="hover:text-white transition-colors">

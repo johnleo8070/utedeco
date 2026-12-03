@@ -32,7 +32,7 @@ export function ArchitecturalImage({
   className = 'object-cover',
   containerClassName = 'aspect-[4/3]',
   showPlaceholder = false,
-  placeholderTitle = 'UTEDECO Portfolio',
+  placeholderTitle = 'Utedeco Global Portfolio',
   placeholderSubtitle = 'Property documentation available on request',
 }: ArchitecturalImageProps) {
   const [hasError, setHasError] = useState(false)

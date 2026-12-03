@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     <div style="font-family: Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #141715;">
       <div style="background: #0B5D42; padding: 24px 28px; color: #FFFFFF;">
         <h1 style="margin: 0; font-size: 20px;">New Affiliate Application</h1>
-        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">UTEDECO Properties Affiliate Network</p>
+        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">Utedeco Global Affiliate Network</p>
       </div>
       <div style="background: #FFFFFF; padding: 24px 28px; border: 1px solid #E5E4DF;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
   `
 
   const result = await sendCorporateEmail({
-    subject: `UTEDECO Affiliate Application — ${fullName}`,
+    subject: `Utedeco Global Affiliate Application — ${fullName}`,
     replyTo: email,
     html,
   })

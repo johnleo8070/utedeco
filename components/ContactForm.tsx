@@ -229,7 +229,7 @@ export function ContactForm({
           className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
         />
         <span>
-          I consent to UTEDECO Properties processing my enquiry details in accordance with the{' '}
+          I consent to Utedeco Global (UTEDECO GLOBAL LIMITED) processing my enquiry details in accordance with the{' '}
           <Link href="/privacy" className="text-primary underline hover:text-primary/80">
             Privacy Policy
           </Link>

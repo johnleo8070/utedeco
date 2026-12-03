@@ -19,14 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const property = getPropertyBySlug(slug)
   if (!property) {
     return buildMetadata({
-      title: 'Property Not Found | UTEDECO Properties',
+      title: 'Property Not Found | Utedeco Global',
       description: 'Requested property listing is unavailable.',
       path: `/properties/${slug}`,
       noIndex: true,
     })
   }
   return buildMetadata({
-    title: `${property.title} — ${property.location} | UTEDECO Properties`,
+    title: `${property.title} — ${property.location} | Utedeco Global`,
     description: property.summary,
     path: `/properties/${property.slug}`,
   })
@@ -173,7 +173,7 @@ export default async function PropertyDetailPage({
                 </h2>
                 <a
                   href={`${SITE_CONFIG.contact.whatsappUrl}?text=${encodeURIComponent(
-                    `Hello UTEDECO Properties, I am interested in ${property.title} (${property.location}).`
+                    `Hello Utedeco Global, I am interested in ${property.title} (${property.location}).`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

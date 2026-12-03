@@ -5,9 +5,9 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Privacy Policy | UTEDECO Properties',
+  title: 'Privacy Policy | Utedeco Global',
   description:
-    'Read how UTEDECO Properties collects, processes, protects, and retains personal information submitted through our digital platforms.',
+    'Read how Utedeco Global (UTEDECO GLOBAL LIMITED) collects, processes, protects, and retains personal information.',
   path: '/privacy',
 })
 
@@ -56,7 +56,7 @@ const SECTIONS = [
     number: '04',
     title: 'Information Sharing',
     content:
-      'UTEDECO PROPERTIES does not sell, rent, or trade your personal information. We share data only when strictly required with professional consultants, licensed surveyors, legal advisers, financial institutions, technology infrastructure providers, or statutory authorities where required by law.',
+      'Utedeco Global (UTEDECO GLOBAL LIMITED) does not sell, rent, or trade your personal information. We share data only when strictly required with professional consultants, licensed surveyors, legal advisers, financial institutions, technology infrastructure providers, or statutory authorities where required by law.',
   },
   {
     number: '05',
@@ -83,8 +83,8 @@ export default function PrivacyPolicyPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Privacy Policy | UTEDECO Properties',
-          description: 'Privacy Policy for UTEDECO Properties.',
+          title: 'Privacy Policy | Utedeco Global',
+          description: 'Privacy Policy for Utedeco Global (UTEDECO GLOBAL LIMITED).',
           path: '/privacy',
         })}
       />
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
             </h1>
             <p className="text-sm text-muted-foreground">Effective Date: July 17, 2026</p>
             <p className="text-base text-muted-foreground leading-relaxed pt-2">
-              This Privacy Policy explains how UTEDECO PROPERTIES collects, uses, safeguards, and processes personal information provided through our website.
+              This Privacy Policy explains how Utedeco Global (registered corporate entity UTEDECO GLOBAL LIMITED) collects, uses, safeguards, and processes personal information provided through our website.
             </p>
           </div>
         </section>

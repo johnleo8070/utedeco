@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const article = getArticleBySlug(slug)
   if (!article) {
     return buildMetadata({
-      title: 'Article Not Found | UTEDECO Properties',
+      title: 'Article Not Found | Utedeco Global',
       description: 'Requested article was not found.',
       path: `/blog/${slug}`,
       noIndex: true,
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   return buildMetadata({
-    title: `${article.title} | UTEDECO Properties`,
+    title: `${article.title} | Utedeco Global`,
     description: article.excerpt,
     path: `/blog/${article.slug}`,
     type: 'article',
@@ -139,7 +139,7 @@ export default async function BlogArticlePage({
               {relatedServices.length > 0 && (
                 <div className="bg-card border border-border rounded-lg p-5 space-y-3">
                   <h2 className="font-display text-sm font-semibold text-foreground">
-                    Related UTEDECO Services
+                    Related Utedeco Global Services
                   </h2>
                   <ul className="space-y-2.5 text-sm">
                     {relatedServices.map((service) => (
@@ -184,7 +184,7 @@ export default async function BlogArticlePage({
                   Need Direct Guidance on a Property or Construction Plan?
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Speak with UTEDECO Properties in Lugbe, Abuja regarding property verification, acquisition, or development planning.
+                  Speak with Utedeco Global in Lugbe, Abuja regarding property verification, acquisition, or development planning.
                 </p>
                 <div className="pt-2">
                   <Link

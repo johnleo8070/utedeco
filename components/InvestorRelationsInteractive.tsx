@@ -5,7 +5,7 @@ import { FileText } from 'lucide-react'
 import { InvestorEnquiryForm } from './InvestorEnquiryForm'
 
 const BRIEF_OPTIONS = [
-  'UTEDECO Global Corporate Profile',
+  'Utedeco Global Corporate Profile',
   'Investment & Due Diligence Brief',
   'Joint-Venture & Cooperative Framework',
   'Abuja Residential & Corridor Market Overview',

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import {
   ArrowRight,
   Building,
+  Building2,
   CheckCircle2,
   Globe2,
   Handshake,
@@ -17,48 +18,54 @@ import { PartnershipForm } from '@/components/PartnershipForm'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Strategic Partnerships & Joint Ventures | UTEDECO Global',
+  title: 'Strategic Partnerships & Joint Ventures | Utedeco Global',
   description:
-    'Partner with UTEDECO Global in Nigeria—open to landowners, institutional investors, cooperative societies, contractors, brokers, and global firms.',
+    'Partner with Utedeco Global—welcoming investors, investment groups, landowners, financial institutions, construction firms, and global partners.',
   path: '/partnerships',
 })
 
 const PARTNER_TRACKS = [
   {
-    icon: Building,
-    title: 'Landowners Seeking Joint Ventures',
-    description:
-      'Collaborate on structured residential or mixed-use developments on verified urban and suburban plots with clear title documentation.',
-  },
-  {
     icon: Landmark,
     title: 'Private & Institutional Investors',
     description:
-      'Participate in structured project development and asset-backed real estate mandates supported by due diligence and stage reporting.',
+      'Unlock sustainable development opportunities backed by feasibility assessment, due diligence, and clear governance.',
   },
   {
     icon: Users,
-    title: 'Cooperative Societies',
+    title: 'Real Estate Investment Groups & Cooperatives',
     description:
-      'Structure member housing programmes, bulk serviced-plot allocations, and coordinated estate infrastructure delivery.',
+      'Structure coordinated estate acquisitions, residential housing programmes, and portfolio investments.',
   },
   {
-    icon: Globe2,
-    title: 'International Business Partners',
+    icon: Building,
+    title: 'Landowners & Property Developers',
     description:
-      'Co-deliver technical systems, cross-border capital mandates, diaspora housing initiatives, and specialized supply partnerships.',
+      'Collaborate through transparent joint ventures that align verified land assets with capital and technical execution.',
+  },
+  {
+    icon: Building2,
+    title: 'Financial Institutions',
+    description:
+      'Partner on structured real estate development financing, project asset backing, and institutional advisory.',
   },
   {
     icon: Layers,
-    title: 'Construction & Engineering Firms',
+    title: 'Construction & Infrastructure Companies',
     description:
-      'Engage on civil works, structural execution, architectural finishing, and verified procurement packages.',
+      'Execute residential estates, commercial builds, and civil infrastructure alongside accountable project oversight.',
+  },
+  {
+    icon: Globe2,
+    title: 'International Development Partners',
+    description:
+      'Bridge cross-border capital, technical capabilities, and Nigerian real estate and infrastructure growth.',
   },
   {
     icon: Handshake,
-    title: 'Real Estate Agents & Brokers',
+    title: 'Government & Private-Sector Institutions',
     description:
-      'Co-broker qualified buyers, corporate acquisitions, and institutional property mandates with transparent commercial terms.',
+      'Deliver housing, commercial workspaces, and community infrastructure under transparent commercial arrangements.',
   },
 ]
 
@@ -67,8 +74,9 @@ export default function PartnershipsPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Partnerships | UTEDECO Properties',
-          description: 'Apply for real estate, construction, joint venture, and brokerage partnerships.',
+          title: 'Partnerships | Utedeco Global',
+          description:
+            'Apply for joint ventures, institutional investments, construction collaborations, and strategic real estate partnerships.',
           path: '/partnerships',
         })}
       />
@@ -84,26 +92,28 @@ export default function PartnershipsPage() {
         <section className="bg-card border-b border-border py-14 md:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-medium text-primary">Strategic Collaborations</p>
+              <p className="text-xs font-medium text-primary">
+                Investment &amp; Partnership Opportunities · Utedeco Global
+              </p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                Partner With UTEDECO Properties
+                Partner With Utedeco Global
               </h1>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                We collaborate with landowners, real estate brokers, developers, engineering teams, suppliers, and corporate institutions committed to transparent execution.
+                Utedeco Global recognises the importance of strategic capital and partnerships in unlocking sustainable development opportunities. Our partnership philosophy is founded on transparency, mutual value creation, clearly defined responsibilities and commercially viable arrangements.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href="#partnership-application"
                   className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
                 >
-                  Apply for Partnership
+                  Submit Partnership Proposal
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <Link
-                  href="/affiliate"
+                  href="/investments"
                   className="min-h-[46px] inline-flex items-center px-5 py-3 rounded-md border border-border bg-background text-sm font-medium text-foreground hover:border-primary transition-colors"
                 >
-                  Affiliate Referral Program
+                  Investor Relations Desk
                 </Link>
               </div>
             </div>
@@ -122,9 +132,9 @@ export default function PartnershipsPage() {
         <section className="py-16 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-medium text-primary">Collaboration Tracks</p>
+              <p className="text-xs font-medium text-primary">Who We Engage With</p>
               <h2 className="font-display text-3xl font-bold text-foreground">
-                Who We Partner With
+                Strategic Collaboration Tracks
               </h2>
             </div>
 
@@ -145,9 +155,9 @@ export default function PartnershipsPage() {
 
             <div className="bg-card border border-border rounded-lg p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
               {[
-                'Initial screening of track record, land documents, or trade credentials',
-                'Clear written scope and commercial terms prior to project mobilization',
-                'Submission of an application does not automatically establish a formal partnership',
+                'Initial screening of track record, land documents, or institutional mandates',
+                'Clearly defined responsibilities and commercially viable governance terms',
+                'Submission of an application initiates due diligence and does not automatically bind a contract',
               ].map((note) => (
                 <div key={note} className="flex items-start gap-2.5 text-muted-foreground">
                   <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
@@ -163,7 +173,7 @@ export default function PartnershipsPage() {
             <div className="space-y-2">
               <p className="text-xs font-medium text-primary">Application</p>
               <h2 className="font-display text-3xl font-bold text-foreground">
-                Apply for Partnership
+                Submit a Partnership Proposal
               </h2>
               <p className="text-sm md:text-base text-muted-foreground">
                 Provide your contact details, partnership category, and proposal summary. Supporting PDF profiles or documents can also be attached below.

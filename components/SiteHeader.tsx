@@ -36,17 +36,20 @@ export function SiteHeader() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
         <Link
           href="/"
-          aria-label="UTEDECO Home"
-          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
+          aria-label="Utedeco Global Home"
+          className="flex items-center gap-2.5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm whitespace-nowrap"
         >
           <Image
-            src={SITE_CONFIG.logo.src}
-            alt={SITE_CONFIG.logo.alt}
-            width={156}
-            height={48}
+            src={SITE_CONFIG.mark.src}
+            alt={SITE_CONFIG.mark.alt}
+            width={40}
+            height={40}
             priority
-            className="h-9 md:h-11 w-auto object-contain"
+            className="h-9 w-9 md:h-10 md:w-10 rounded-md object-cover shrink-0"
           />
+          <span className="font-display text-lg md:text-xl font-bold tracking-tight text-foreground whitespace-nowrap shrink-0">
+            Utedeco Global
+          </span>
         </Link>
 
         <nav

@@ -8,16 +8,16 @@ import { InvestorRelationsInteractive } from '@/components/InvestorRelationsInte
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Investor Relations & Opportunities | UTEDECO Global',
+  title: 'Investor Relations & Opportunities | Utedeco Global',
   description:
-    'Explore verified Nigerian real estate investments, joint ventures, due diligence workflows, and investor consultations with UTEDECO Global in Abuja.',
+    'Explore verified Nigerian real estate investments, joint ventures, due diligence workflows, and investor consultations with Utedeco Global in Abuja.',
   path: '/investments',
   keywords: [
     'Nigeria real estate investment opportunities',
     'Abuja property investment advisory',
     'diaspora property investment Nigeria',
     'joint venture development Abuja',
-    'UTEDECO Global investor relations',
+    'Utedeco Global investor relations',
   ],
 })
 
@@ -96,7 +96,7 @@ const DUE_DILIGENCE_STEPS = [
   {
     step: '05. Handover or Stewardship',
     detail:
-      'Coordinate formal possession, commissioning documentation, or transition into UTEDECO ongoing property management.',
+      'Coordinate formal possession, commissioning documentation, or transition into Utedeco Global ongoing property management.',
   },
 ]
 
@@ -105,7 +105,7 @@ export default function InvestmentsPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Investor Relations & Opportunities | UTEDECO Global',
+          title: 'Investor Relations & Opportunities | Utedeco Global',
           description:
             'Investment structures, due diligence processes, corporate briefs, and consultation scheduling for local and international investors.',
           path: '/investments',
@@ -124,7 +124,7 @@ export default function InvestmentsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs font-medium text-primary">
-                Investor Relations · UTEDECO Global Limited
+                Investor Relations · Utedeco Global
               </p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
                 Structured Real Estate &amp; Development Opportunities in Nigeria
@@ -282,7 +282,7 @@ export default function InvestmentsPage() {
               {[
                 {
                   icon: Building2,
-                  title: 'UTEDECO Global Corporate Profile',
+                  title: 'Utedeco Global Corporate Profile',
                   status: 'Available on institutional request',
                 },
                 {

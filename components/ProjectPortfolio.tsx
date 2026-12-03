@@ -57,7 +57,7 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
             {selectedCategory} Briefings Available Upon Enquiry
           </h2>
           <p className="text-sm md:text-base text-muted-foreground mt-3 leading-relaxed max-w-xl mx-auto">
-            Verified project dossiers for <span className="font-medium text-foreground">{selectedCategory}</span> are being prepared for public release by UTEDECO management. Investors and partners may request early briefing notes directly.
+            Verified project dossiers for <span className="font-medium text-foreground">{selectedCategory}</span> are being prepared for public release by Utedeco Global management. Investors and partners may request early briefing notes directly.
           </p>
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
@@ -79,31 +79,68 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
       ) : (
         <div className="space-y-10">
           {filteredProjects.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="space-y-6">
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="bg-card border border-border rounded-lg overflow-hidden flex flex-col"
+                  className="bg-card border border-border rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
                 >
-                  <ArchitecturalImage
-                    src={project.image?.src}
-                    alt={project.image?.alt || project.title}
-                    showPlaceholder={!project.image}
-                    placeholderTitle={project.title}
-                    placeholderSubtitle={`${project.location} · ${project.status}`}
-                  />
-                  <div className="p-6 space-y-2.5 flex-1">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <span>{project.category}</span>
-                      <span aria-hidden="true">&middot;</span>
-                      <span>{project.status}</span>
+                  <div className="lg:col-span-5">
+                    <ArchitecturalImage
+                      src={project.image?.src}
+                      alt={project.image?.alt || project.title}
+                      showPlaceholder={!project.image}
+                      placeholderTitle={project.title}
+                      placeholderSubtitle={`${project.location} · ${project.status}`}
+                      containerClassName="h-full min-h-[260px]"
+                    />
+                  </div>
+                  <div className="lg:col-span-7 p-7 md:p-9 flex flex-col justify-between space-y-5">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span className="font-medium text-primary">{project.category}</span>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>{project.status}</span>
+                        {project.partner && (
+                          <>
+                            <span aria-hidden="true">&middot;</span>
+                            <span>Partner: {project.partner}</span>
+                          </>
+                        )}
+                      </div>
+                      <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                        {project.title}
+                      </h2>
+                      <p className="text-xs font-medium text-muted-foreground">
+                        {project.location}
+                        {project.timeline ? ` · ${project.timeline}` : ''}
+                      </p>
+                      <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                        {project.summary}
+                      </p>
+                      <ul className="space-y-1.5 pt-1 text-sm text-foreground">
+                        {project.scope.map((point) => (
+                          <li key={point} className="flex items-start gap-2">
+                            <span className="text-primary font-bold" aria-hidden="true">&bull;</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <h2 className="font-display text-lg font-semibold text-foreground">{project.title}</h2>
-                    <p className="text-xs text-muted-foreground">{project.location}</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{project.summary}</p>
-                    <p className="text-xs text-foreground pt-2 border-t border-border">
-                      UTEDECO Role: {project.involvement}
-                    </p>
+
+                    <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4">
+                      <p className="text-xs text-muted-foreground">
+                        <span className="font-medium text-foreground">Utedeco Global Involvement:</span>{' '}
+                        {project.involvement}
+                      </p>
+                      <Link
+                        href="/investments#investor-enquiry"
+                        className="min-h-[42px] inline-flex items-center gap-2 px-5 py-2 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Request Project Dossier
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -133,7 +170,7 @@ export function ProjectPortfolio({ projects }: ProjectPortfolioProps) {
                       </h2>
                     </div>
                     <p className="text-xs text-muted-foreground pt-2.5 border-t border-border leading-relaxed">
-                      <span className="font-medium text-foreground">UTEDECO Role:</span> {photo.involvement}
+                      <span className="font-medium text-foreground">Utedeco Global Role:</span> {photo.involvement}
                     </p>
                   </div>
                 </article>

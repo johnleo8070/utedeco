@@ -439,7 +439,7 @@ export function PropertySubmissionForm() {
         </h3>
         <fieldset className="space-y-2.5">
           <legend className="text-sm font-medium text-foreground mb-1">
-            Select how you would like UTEDECO Properties to engage <span className="text-destructive">*</span>
+            Select how you would like Utedeco Global to engage <span className="text-destructive">*</span>
           </legend>
           {[
             'Marketing & Sales Representation',
@@ -470,7 +470,7 @@ export function PropertySubmissionForm() {
               className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
             />
             <span>
-              I confirm that I am the property owner or authorized representative, the submitted details are accurate, and I understand UTEDECO Properties conducts manual verification prior to publishing any listing.
+              I confirm that I am the property owner or authorized representative, the submitted details are accurate, and I understand Utedeco Global (UTEDECO GLOBAL LIMITED) conducts manual verification prior to publishing any listing.
             </span>
           </label>
           <label className="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer">
@@ -481,7 +481,7 @@ export function PropertySubmissionForm() {
               className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
             />
             <span>
-              I consent to UTEDECO Properties processing this submission under our{' '}
+              I consent to Utedeco Global (UTEDECO GLOBAL LIMITED) processing this submission under our{' '}
               <Link href="/privacy" className="text-primary underline hover:text-primary/80">
                 Privacy Policy
               </Link>

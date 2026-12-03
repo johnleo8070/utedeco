@@ -194,16 +194,31 @@ export async function sendCorporateEmail(options: {
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    })
+    const smtpHost = process.env.SMTP_HOST?.trim()
+    const smtpPort = Number(process.env.SMTP_PORT || '465')
+    const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465
 
+    const transporter = smtpHost
+      ? nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpSecure,
+          auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS,
+          },
+        })
+      : nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASS,
+          },
+        })
+
+    const fromAddress = process.env.EMAIL_FROM?.trim() || process.env.EMAIL_USER
     await transporter.sendMail({
-      from: `"UTEDECO Properties Website" <${process.env.EMAIL_USER}>`,
+      from: `"Utedeco Global" <${fromAddress}>`,
       to: process.env.EMAIL_TO || process.env.EMAIL_USER,
       replyTo: options.replyTo,
       subject: options.subject,

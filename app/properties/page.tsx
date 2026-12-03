@@ -6,9 +6,9 @@ import { PropertyCatalog } from '@/components/PropertyCatalog'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'Properties for Sale & Lease in Nigeria | UTEDECO Properties',
+  title: 'Properties for Sale & Lease in Nigeria | Utedeco Global',
   description:
-    'Browse verified residential, commercial, and land listings from UTEDECO Properties, or submit an acquisition brief directly to our Abuja advisory team.',
+    'Browse verified residential, commercial, and land listings from Utedeco Global (UTEDECO GLOBAL LIMITED), or submit an acquisition brief directly.',
   path: '/properties',
 })
 
@@ -19,8 +19,8 @@ export default function PropertiesPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'Properties | UTEDECO Properties',
-          description: 'Verified residential, commercial, and land properties from UTEDECO Properties.',
+          title: 'Properties | Utedeco Global',
+          description: 'Verified residential, commercial, and land properties from Utedeco Global (UTEDECO GLOBAL LIMITED).',
           path: '/properties',
         })}
       />
@@ -40,7 +40,7 @@ export default function PropertiesPage() {
               Verified Properties &amp; Acquisition Mandates
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              Explore available residential, commercial, mixed-use, and land opportunities approved for publication by UTEDECO Properties.
+              Explore available residential, commercial, mixed-use, and land opportunities approved for publication by Utedeco Global.
             </p>
           </div>
         </section>

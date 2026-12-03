@@ -19,14 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = getServiceBySlug(slug)
   if (!service) {
     return buildMetadata({
-      title: 'Service Not Found | UTEDECO Properties',
+      title: 'Service Not Found | Utedeco Global',
       description: 'Requested service page was not found.',
       path: `/services/${slug}`,
       noIndex: true,
     })
   }
   return buildMetadata({
-    title: `${service.title} | UTEDECO Properties`,
+    title: `${service.title} | Utedeco Global`,
     description: service.summary,
     path: `/services/${service.slug}`,
   })

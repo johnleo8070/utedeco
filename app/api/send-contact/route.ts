@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
     <div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; color: #141715;">
       <div style="background: #0B5D42; padding: 24px 28px; color: #FFFFFF;">
         <h1 style="margin: 0; font-size: 20px;">New Corporate Enquiry — ${escapeHtml(categoryLabel)}</h1>
-        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">UTEDECO Global Limited (UTEDECO Properties)</p>
+        <p style="margin: 6px 0 0; font-size: 13px; opacity: 0.85;">Utedeco Global (UTEDECO GLOBAL LIMITED)</p>
       </div>
       <div style="background: #FFFFFF; padding: 24px 28px; border: 1px solid #E5E4DF;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
   `
 
   const result = await sendCorporateEmail({
-    subject: `UTEDECO Enquiry: ${categoryLabel} — ${fullName}`,
+    subject: `Utedeco Global Enquiry: ${categoryLabel} — ${fullName}`,
     replyTo: email,
     html,
   })
@@ -113,6 +113,6 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     success: true,
-    message: 'Your enquiry has been received by UTEDECO Properties. Our team will respond shortly.',
+    message: 'Your enquiry has been received by Utedeco Global (UTEDECO GLOBAL LIMITED). Our team will respond shortly.',
   })
 }

@@ -6,9 +6,9 @@ import { ListPropertyPathways } from '@/components/ListPropertyPathways'
 import { JsonLd } from '@/components/JsonLd'
 
 export const metadata = buildMetadata({
-  title: 'List Your Property With UTEDECO | UTEDECO Properties',
+  title: 'List Your Property | Utedeco Global',
   description:
-    'Submit your residential, commercial, or land asset for verification and structured marketing, or collaborate with UTEDECO Properties as an agent, developer, or landowner partner.',
+    'Submit your residential, commercial, or land asset for verification, or partner with Utedeco Global (UTEDECO GLOBAL LIMITED) in Nigeria.',
   path: '/list-your-property',
 })
 
@@ -17,7 +17,7 @@ export default function ListYourPropertyPage() {
     <>
       <JsonLd
         data={getWebPageSchema({
-          title: 'List Your Property With UTEDECO',
+          title: 'List Your Property With Utedeco Global',
           description: 'Property owner submission and agent/developer partnership pathways.',
           path: '/list-your-property',
         })}
@@ -36,10 +36,10 @@ export default function ListYourPropertyPage() {
             <div className="lg:col-span-7 space-y-4">
               <p className="text-xs font-medium text-primary">Property Onboarding</p>
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-                List Your Property With UTEDECO
+                List Your Property With Utedeco Global
               </h1>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                Submit a verified property for sales, leasing, management, or joint-venture development—or apply to collaborate with UTEDECO Properties as a brokerage or development partner.
+                Submit a verified property for sales, leasing, management, or joint-venture development—or apply to collaborate with Utedeco Global (UTEDECO GLOBAL LIMITED) as a brokerage or development partner.
               </p>
             </div>
             <div className="lg:col-span-5 bg-background border border-border rounded-lg p-6 space-y-3">
