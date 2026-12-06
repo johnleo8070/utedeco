@@ -3,23 +3,35 @@ import {
   checkRateLimit,
   escapeHtml,
   isValidEmail,
+  readJsonBodySafe,
   sanitizeText,
   sendCorporateEmail,
   validateSpamCheck,
+  verifySameOrigin,
 } from '@/lib/server/security'
 
 export async function POST(req: NextRequest) {
-  const limit = checkRateLimit(req, 'newsletter')
-  if (!limit.allowed) {
-    return NextResponse.json({ error: 'Please try again later.' }, { status: 429 })
+  const originCheck = verifySameOrigin(req)
+  if (!originCheck.ok) {
+    return NextResponse.json({ error: originCheck.error }, { status: 403 })
   }
 
-  let body: Record<string, unknown>
-  try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
+  const limit = checkRateLimit(req, 'newsletter', { maxRequests: 5, windowMs: 10 * 60 * 1000 })
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'Please try again later.' },
+      {
+        status: 429,
+        headers: limit.retryAfterSec ? { 'Retry-After': String(limit.retryAfterSec) } : undefined,
+      }
+    )
   }
+
+  const parsed = await readJsonBodySafe(req, 16 * 1024)
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: parsed.status })
+  }
+  const body = parsed.data
 
   const spamError = validateSpamCheck(body.website_url, body.formStartedAt)
   if (spamError) {

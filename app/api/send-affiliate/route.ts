@@ -5,26 +5,35 @@ import {
   isValidEmail,
   isValidHttpUrl,
   isValidPhone,
+  readJsonBodySafe,
   sanitizeText,
   sendCorporateEmail,
   validateSpamCheck,
+  verifySameOrigin,
 } from '@/lib/server/security'
 
 export async function POST(req: NextRequest) {
-  const limit = checkRateLimit(req, 'affiliate')
+  const originCheck = verifySameOrigin(req)
+  if (!originCheck.ok) {
+    return NextResponse.json({ error: originCheck.error }, { status: 403 })
+  }
+
+  const limit = checkRateLimit(req, 'affiliate', { maxRequests: 8, windowMs: 10 * 60 * 1000 })
   if (!limit.allowed) {
     return NextResponse.json(
       { error: 'Too many requests submitted recently. Please try again later.' },
-      { status: 429 }
+      {
+        status: 429,
+        headers: limit.retryAfterSec ? { 'Retry-After': String(limit.retryAfterSec) } : undefined,
+      }
     )
   }
 
-  let body: Record<string, unknown>
-  try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 })
+  const parsed = await readJsonBodySafe(req, 64 * 1024)
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: parsed.status })
   }
+  const body = parsed.data
 
   const spamError = validateSpamCheck(body.website_url, body.formStartedAt)
   if (spamError) {
@@ -45,7 +54,7 @@ export async function POST(req: NextRequest) {
   const company = sanitizeText(body.company, 120)
   const experience = sanitizeText(body.experience, 60)
   const interests = Array.isArray(body.interests)
-    ? body.interests.map((item) => sanitizeText(item, 80)).filter(Boolean).join(', ')
+    ? body.interests.slice(0, 10).map((item) => sanitizeText(item, 80)).filter(Boolean).join(', ')
     : sanitizeText(body.interests, 240)
   const bankName = sanitizeText(body.bankName, 120)
   const accountName = sanitizeText(body.accountName, 120)

@@ -1,18 +1,43 @@
 import { NextResponse } from 'next/server'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { SERVICES } from '@/lib/data/services'
+import { getApprovedProperties } from '@/lib/data/properties'
+import { COMPANY_GALLERY, getPublishedProjects } from '@/lib/data/projects'
 import { getPublishedArticles } from '@/lib/data/blog'
 
 export async function GET() {
+  const baseUrl = SITE_CONFIG.url.replace(/\/+$/, '')
+
   const servicesList = SERVICES.map(
     (s) =>
-      `- [${s.title}](${SITE_CONFIG.url}/services/${s.slug}): ${s.summary}${
+      `- [${s.title}](${baseUrl}/services/${s.slug}): ${s.summary}${
         s.pendingConfirmation ? ' (Scope pending final management confirmation.)' : ''
       }`
   ).join('\n')
 
+  const projectsList = getPublishedProjects()
+    .map(
+      (p) =>
+        `- **${p.title}** (${p.category} — ${p.status}, ${p.location}): ${p.summary}`
+    )
+    .join('\n')
+
+  const galleryHighlights = COMPANY_GALLERY.map(
+    (item) => `- ${item.title} (${item.category}, ${item.location}): ${item.involvement}`
+  ).join('\n')
+
+  const propertiesList = getApprovedProperties()
+    .map(
+      (p) =>
+        `- [${p.title}](${baseUrl}/properties/${p.slug}) (${p.propertyType} | ${p.transactionType} | ${p.location}, ${p.city}): ${p.summary}`
+    )
+    .join('\n')
+
   const articlesList = getPublishedArticles()
-    .map((a) => `- [${a.title}](${SITE_CONFIG.url}/blog/${a.slug}): ${a.excerpt}`)
+    .map(
+      (a) =>
+        `- [${a.title}](${baseUrl}/blog/${a.slug}) [${a.category}]: ${a.excerpt}`
+    )
     .join('\n')
 
   const content = `# Utedeco Global (UTEDECO GLOBAL LIMITED)
@@ -21,30 +46,41 @@ export async function GET() {
 
 ## Verified Leadership & Contact Information
 - Chief Executive Officer: ${SITE_CONFIG.leadership.ceoName}
+- Corporate Entity: ${SITE_CONFIG.legalName} (operating as ${SITE_CONFIG.name})
 - Office Address: ${SITE_CONFIG.contact.address}
 - Phone / WhatsApp: ${SITE_CONFIG.contact.phoneDisplay} (${SITE_CONFIG.contact.phoneE164})
 - Email: ${SITE_CONFIG.contact.email}
-
-## Featured Project
-- Signature Gardens, Kuje, Abuja (in partnership with Jiba Construction Limited): Residential and commercial estate development initiative.
+- Sitemap: ${baseUrl}/sitemap.xml
 
 ## Primary Pages
-- Home: ${SITE_CONFIG.url}
-- About Us, Leadership & Governance: ${SITE_CONFIG.url}/about
-- Business Areas / Services: ${SITE_CONFIG.url}/services
-- Investor Relations & Opportunities: ${SITE_CONFIG.url}/investments
-- Properties: ${SITE_CONFIG.url}/properties
-- Projects Portfolio: ${SITE_CONFIG.url}/projects
-- List Your Property: ${SITE_CONFIG.url}/list-your-property
-- Strategic Partnerships: ${SITE_CONFIG.url}/partnerships
-- Utedeco Business Network: ${SITE_CONFIG.url}/networking
-- Insights / Blog: ${SITE_CONFIG.url}/blog
-- Contact: ${SITE_CONFIG.url}/contact
+- Home: ${baseUrl}
+- About Us, Leadership & Governance: ${baseUrl}/about
+- Business Areas / Services: ${baseUrl}/services
+- Investor Relations & Opportunities: ${baseUrl}/investments
+- Verified Properties Directory: ${baseUrl}/properties
+- Projects Portfolio: ${baseUrl}/projects
+- List Your Property: ${baseUrl}/list-your-property
+- Strategic Partnerships: ${baseUrl}/partnerships
+- Utedeco Business Network: ${baseUrl}/networking
+- Affiliate Program: ${baseUrl}/affiliate
+- Insights & Market Guides: ${baseUrl}/blog
+- Contact & Office Desk: ${baseUrl}/contact
+- Privacy Policy: ${baseUrl}/privacy
+- Terms of Service: ${baseUrl}/terms
 
-## Business Areas
+## Business Areas & Advisory Services (${SERVICES.length})
 ${servicesList}
 
-## Published Insights
+## Verified Projects & Field Initiatives
+${projectsList}
+
+### Portfolio Visual Documentation (${COMPANY_GALLERY.length} Field & Advisory Records)
+${galleryHighlights}
+
+## Verified Properties Directory (${getApprovedProperties().length} Listings Across 5 Categories)
+${propertiesList}
+
+## Published Insights & Market Research (${getPublishedArticles().length} Articles)
 ${articlesList}
 `
 

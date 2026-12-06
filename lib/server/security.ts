@@ -8,36 +8,296 @@ interface RateLimitEntry {
 }
 
 const RATE_LIMIT_MAP = new Map<string, RateLimitEntry>()
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
-const RATE_LIMIT_MAX_REQUESTS = 10
+const DEFAULT_WINDOW_MS = 10 * 60 * 1000
+const DEFAULT_MAX_REQUESTS = 8
+const GLOBAL_BURST_WINDOW_MS = 10 * 60 * 1000
+const GLOBAL_BURST_MAX_REQUESTS = 25
+const MAX_RATE_LIMIT_ENTRIES = 5000
 
-export function getClientIp(req: NextRequest): string {
-  const forwardedFor = req.headers.get('x-forwarded-for')
-  if (forwardedFor) {
-    return forwardedFor.split(',')[0]?.trim() || 'unknown'
-  }
-  return req.headers.get('x-real-ip') || 'unknown'
+const IP_TOKEN_PATTERN = /^[a-fA-F0-9:.]{3,64}$/
+
+function normalizeIpCandidate(raw: string | null | undefined): string | null {
+  if (!raw) return null
+  const cleaned = raw.trim().replace(/^::ffff:/i, '').slice(0, 64)
+  if (!cleaned || !IP_TOKEN_PATTERN.test(cleaned)) return null
+  return cleaned
 }
 
-export function checkRateLimit(req: NextRequest, scope: string): { allowed: boolean; retryAfterSec?: number } {
-  const now = Date.now()
-  const key = `${scope}:${getClientIp(req)}`
+export function getClientIp(req: NextRequest): string {
+  // Prefer edge/platform-set headers before falling back to X-Forwarded-For.
+  const vercelIp = normalizeIpCandidate(req.headers.get('x-vercel-forwarded-for')?.split(',')[0])
+  if (vercelIp) return vercelIp
+
+  const cfIp = normalizeIpCandidate(req.headers.get('cf-connecting-ip'))
+  if (cfIp) return cfIp
+
+  const realIp = normalizeIpCandidate(req.headers.get('x-real-ip'))
+  if (realIp) return realIp
+
+  // For X-Forwarded-For, read the right-most proxy hop rather than index 0 so attackers cannot spoof IP headers.
+  const forwardedFor = req.headers.get('x-forwarded-for')
+  if (forwardedFor) {
+    const parts = forwardedFor
+      .split(',')
+      .map((part) => normalizeIpCandidate(part))
+      .filter((part): part is string => Boolean(part))
+    if (parts.length > 0) {
+      return parts[parts.length - 1]
+    }
+  }
+
+  return 'local-client'
+}
+
+function pruneRateLimitStore(now: number): void {
+  if (RATE_LIMIT_MAP.size < MAX_RATE_LIMIT_ENTRIES) return
+
+  for (const [key, entry] of RATE_LIMIT_MAP.entries()) {
+    if (now > entry.resetAt) {
+      RATE_LIMIT_MAP.delete(key)
+    }
+  }
+
+  while (RATE_LIMIT_MAP.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = RATE_LIMIT_MAP.keys().next().value
+    if (!oldestKey) break
+    RATE_LIMIT_MAP.delete(oldestKey)
+  }
+}
+
+function consumeBucket(
+  key: string,
+  maxRequests: number,
+  windowMs: number,
+  now: number
+): { allowed: boolean; retryAfterSec?: number } {
   const existing = RATE_LIMIT_MAP.get(key)
 
   if (!existing || now > existing.resetAt) {
-    RATE_LIMIT_MAP.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    pruneRateLimitStore(now)
+    RATE_LIMIT_MAP.set(key, { count: 1, resetAt: now + windowMs })
     return { allowed: true }
   }
 
-  if (existing.count >= RATE_LIMIT_MAX_REQUESTS) {
+  if (existing.count >= maxRequests) {
     return {
       allowed: false,
-      retryAfterSec: Math.ceil((existing.resetAt - now) / 1000),
+      retryAfterSec: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
     }
   }
 
   existing.count += 1
   return { allowed: true }
+}
+
+export function checkRateLimit(
+  req: NextRequest,
+  scope: string,
+  options?: { maxRequests?: number; windowMs?: number }
+): { allowed: boolean; retryAfterSec?: number } {
+  const now = Date.now()
+  const ip = getClientIp(req)
+  const maxRequests = options?.maxRequests ?? DEFAULT_MAX_REQUESTS
+  const windowMs = options?.windowMs ?? DEFAULT_WINDOW_MS
+
+  const globalBurst = consumeBucket(`global:${ip}`, GLOBAL_BURST_MAX_REQUESTS, GLOBAL_BURST_WINDOW_MS, now)
+  if (!globalBurst.allowed) {
+    return globalBurst
+  }
+
+  return consumeBucket(`${scope}:${ip}`, maxRequests, windowMs, now)
+}
+
+function extractHost(rawValue: string | null): string | null {
+  if (!rawValue) return null
+  const first = rawValue.split(',')[0]?.trim().toLowerCase()
+  if (!first) return null
+  return first.replace(/:\d+$/, '')
+}
+
+function getAllowedHostnames(req: NextRequest): Set<string> {
+  const hosts = new Set<string>()
+  const addHost = (host: string | null) => {
+    if (!host) return
+    hosts.add(host)
+    if (host.startsWith('www.')) {
+      hosts.add(host.slice(4))
+    } else if (host.includes('.')) {
+      hosts.add(`www.${host}`)
+    }
+  }
+
+  addHost(extractHost(req.headers.get('host')))
+  addHost(extractHost(req.headers.get('x-forwarded-host')))
+
+  try {
+    addHost(new URL(SITE_CONFIG.url).hostname.toLowerCase())
+  } catch {
+    // Ignore malformed optional env URL
+  }
+
+  if (process.env.NODE_ENV !== 'production') {
+    hosts.add('localhost')
+    hosts.add('127.0.0.1')
+  }
+
+  return hosts
+}
+
+export function verifySameOrigin(req: NextRequest): { ok: true } | { ok: false; error: string } {
+  const secFetchSite = req.headers.get('sec-fetch-site')?.trim().toLowerCase()
+  if (secFetchSite === 'cross-site') {
+    return { ok: false, error: 'Cross-site form submissions are not permitted.' }
+  }
+
+  const allowedHosts = getAllowedHostnames(req)
+  const originHeader = req.headers.get('origin')?.trim()
+  if (originHeader && originHeader !== 'null') {
+    try {
+      const originUrl = new URL(originHeader)
+      if (!allowedHosts.has(originUrl.hostname.toLowerCase())) {
+        return { ok: false, error: 'Request origin is not authorized.' }
+      }
+      return { ok: true }
+    } catch {
+      return { ok: false, error: 'Malformed request origin header.' }
+    }
+  }
+
+  const refererHeader = req.headers.get('referer')?.trim()
+  if (refererHeader) {
+    try {
+      const refererUrl = new URL(refererHeader)
+      if (!allowedHosts.has(refererUrl.hostname.toLowerCase())) {
+        return { ok: false, error: 'Request referer is not authorized.' }
+      }
+    } catch {
+      return { ok: false, error: 'Malformed request referer header.' }
+    }
+  }
+
+  return { ok: true }
+}
+
+const PROTOTYPE_POLLUTION_KEYS = new Set(['__proto__', 'constructor', 'prototype'])
+
+function hasUnsafeKeys(value: unknown, depth = 0): boolean {
+  if (depth > 8 || !value || typeof value !== 'object') return false
+  if (Array.isArray(value)) {
+    return value.some((item) => hasUnsafeKeys(item, depth + 1))
+  }
+  for (const key of Object.keys(value)) {
+    if (PROTOTYPE_POLLUTION_KEYS.has(key)) return true
+    if (hasUnsafeKeys((value as Record<string, unknown>)[key], depth + 1)) return true
+  }
+  return false
+}
+
+async function readBoundedBodyBytes(
+  req: NextRequest,
+  maxBytes: number
+): Promise<{ ok: true; bytes: Uint8Array } | { ok: false; status: number; error: string }> {
+  const contentLengthHeader = req.headers.get('content-length')
+  if (contentLengthHeader) {
+    const declaredLength = Number(contentLengthHeader)
+    if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+      return {
+        ok: false,
+        status: 413,
+        error: 'Request payload exceeds the maximum allowed size.',
+      }
+    }
+  }
+
+  if (!req.body) {
+    return { ok: false, status: 400, error: 'Empty request body.' }
+  }
+
+  const reader = req.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      if (!value) continue
+
+      totalBytes += value.byteLength
+      if (totalBytes > maxBytes) {
+        await reader.cancel().catch(() => {})
+        return {
+          ok: false,
+          status: 413,
+          error: 'Request payload exceeds the maximum allowed size.',
+        }
+      }
+      chunks.push(value)
+    }
+  } catch {
+    return { ok: false, status: 400, error: 'Unable to read request body.' }
+  }
+
+  const merged = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    merged.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
+  return { ok: true, bytes: merged }
+}
+
+export async function readJsonBodySafe(
+  req: NextRequest,
+  maxBytes = 64 * 1024
+): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; status: number; error: string }> {
+  const contentType = req.headers.get('content-type')?.toLowerCase() || ''
+  if (!contentType.includes('application/json')) {
+    return { ok: false, status: 415, error: 'Content-Type must be application/json.' }
+  }
+
+  const bodyResult = await readBoundedBodyBytes(req, maxBytes)
+  if (!bodyResult.ok) return bodyResult
+
+  try {
+    const rawText = new TextDecoder('utf-8', { fatal: true }).decode(bodyResult.bytes)
+    const parsed: unknown = JSON.parse(rawText)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || hasUnsafeKeys(parsed)) {
+      return { ok: false, status: 400, error: 'Invalid request payload structure.' }
+    }
+    return { ok: true, data: parsed as Record<string, unknown> }
+  } catch {
+    return { ok: false, status: 400, error: 'Invalid JSON request payload.' }
+  }
+}
+
+export async function readFormDataSafe(
+  req: NextRequest,
+  maxBytes: number
+): Promise<{ ok: true; formData: FormData } | { ok: false; status: number; error: string }> {
+  const contentType = req.headers.get('content-type')?.toLowerCase() || ''
+  if (!contentType.includes('multipart/form-data')) {
+    return { ok: false, status: 415, error: 'Content-Type must be multipart/form-data.' }
+  }
+
+  const bodyResult = await readBoundedBodyBytes(req, maxBytes)
+  if (!bodyResult.ok) return bodyResult
+
+  try {
+    const cloneHeaders = new Headers()
+    cloneHeaders.set('content-type', req.headers.get('content-type') || 'multipart/form-data')
+    const boundedBuffer = Buffer.from(bodyResult.bytes)
+    const syntheticRequest = new Request(req.url, {
+      method: 'POST',
+      headers: cloneHeaders,
+      body: boundedBuffer,
+    })
+    const formData = await syntheticRequest.formData()
+    return { ok: true, formData }
+  } catch {
+    return { ok: false, status: 400, error: 'Invalid multipart form submission format.' }
+  }
 }
 
 export function escapeHtml(input: string): string {
@@ -51,11 +311,21 @@ export function escapeHtml(input: string): string {
 
 export function sanitizeText(value: unknown, maxLength = 2000): string {
   if (typeof value !== 'string') return ''
-  return value.replace(/\r\n/g, '\n').trim().slice(0, maxLength)
+  return value
+    .replace(/\r\n/g, '\n')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLength)
+}
+
+export function sanitizeHeaderValue(value: string, maxLength = 200): string {
+  return value.replace(/[\r\n\0]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, maxLength)
 }
 
 export function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 254
+  if (!email || email.length > 254) return false
+  if (/[\r\n<>(),;:\s]/.test(email)) return false
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)
 }
 
 export function isValidPhone(phone: string): boolean {
@@ -125,7 +395,12 @@ export interface ValidatedAttachment {
 
 export async function validateUploadedFiles(
   files: File[],
-  options: { maxFiles: number; maxFileSizeBytes: number; allowPdf?: boolean }
+  options: {
+    maxFiles: number
+    maxFileSizeBytes: number
+    maxTotalBytes?: number
+    allowPdf?: boolean
+  }
 ): Promise<{ valid: true; attachments: ValidatedAttachment[] } | { valid: false; error: string }> {
   const nonEmptyFiles = files.filter((file) => file && file.size > 0)
   if (nonEmptyFiles.length > options.maxFiles) {
@@ -133,6 +408,8 @@ export async function validateUploadedFiles(
   }
 
   const allowedTypes = options.allowPdf ? DOCUMENT_MIME_TYPES : IMAGE_MIME_TYPES
+  const maxTotalBytes = options.maxTotalBytes ?? options.maxFiles * options.maxFileSizeBytes
+  let totalAttachmentBytes = 0
   const attachments: ValidatedAttachment[] = []
 
   for (const file of nonEmptyFiles) {
@@ -150,6 +427,15 @@ export async function validateUploadedFiles(
       return {
         valid: false,
         error: `Each file must be ${maxMb}MB or smaller.`,
+      }
+    }
+
+    totalAttachmentBytes += file.size
+    if (totalAttachmentBytes > maxTotalBytes) {
+      const totalMb = Math.round(maxTotalBytes / (1024 * 1024))
+      return {
+        valid: false,
+        error: `Combined attachment size cannot exceed ${totalMb}MB.`,
       }
     }
 
@@ -198,8 +484,17 @@ export async function sendCorporateEmail(options: {
     const smtpPort = Number(process.env.SMTP_PORT || '465')
     const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465
 
+    const sharedTransportOptions = {
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+      disableFileAccess: true,
+      disableUrlAccess: true,
+    }
+
     const transporter = smtpHost
       ? nodemailer.createTransport({
+          ...sharedTransportOptions,
           host: smtpHost,
           port: smtpPort,
           secure: smtpSecure,
@@ -209,6 +504,7 @@ export async function sendCorporateEmail(options: {
           },
         })
       : nodemailer.createTransport({
+          ...sharedTransportOptions,
           service: 'gmail',
           auth: {
             user: process.env.EMAIL_USER,
@@ -216,19 +512,26 @@ export async function sendCorporateEmail(options: {
           },
         })
 
-    const fromAddress = process.env.EMAIL_FROM?.trim() || process.env.EMAIL_USER
+    const fromAddress = sanitizeHeaderValue(process.env.EMAIL_FROM?.trim() || process.env.EMAIL_USER || '', 254)
+    const toAddress = sanitizeHeaderValue(process.env.EMAIL_TO?.trim() || process.env.EMAIL_USER || '', 254)
+    const safeReplyTo = options.replyTo && isValidEmail(options.replyTo) ? options.replyTo : undefined
+    const safeSubject = sanitizeHeaderValue(options.subject, 180)
+
     await transporter.sendMail({
       from: `"Utedeco Global" <${fromAddress}>`,
-      to: process.env.EMAIL_TO || process.env.EMAIL_USER,
-      replyTo: options.replyTo,
-      subject: options.subject,
+      to: toAddress,
+      replyTo: safeReplyTo,
+      subject: safeSubject,
       html: options.html,
       attachments: options.attachments,
     })
 
     return { ok: true }
   } catch (err) {
-    console.error('Corporate email delivery failed:', err)
+    console.error(
+      'Corporate email delivery failed:',
+      err instanceof Error ? err.message : 'Unexpected SMTP transport error'
+    )
     return {
       ok: false,
       status: 500,

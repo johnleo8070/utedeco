@@ -4,30 +4,41 @@ import {
   escapeHtml,
   isValidEmail,
   isValidPhone,
+  readFormDataSafe,
   sanitizeText,
   sendCorporateEmail,
   validateSpamCheck,
   validateUploadedFiles,
+  verifySameOrigin,
 } from '@/lib/server/security'
 
 const MAX_DOCS = 3
 const MAX_DOC_BYTES = 5 * 1024 * 1024
+const MAX_TOTAL_DOC_BYTES = 12 * 1024 * 1024
+const MAX_MULTIPART_BYTES = 16 * 1024 * 1024
 
 export async function POST(req: NextRequest) {
-  const limit = checkRateLimit(req, 'partnerships')
+  const originCheck = verifySameOrigin(req)
+  if (!originCheck.ok) {
+    return NextResponse.json({ error: originCheck.error }, { status: 403 })
+  }
+
+  const limit = checkRateLimit(req, 'partnerships', { maxRequests: 4, windowMs: 15 * 60 * 1000 })
   if (!limit.allowed) {
     return NextResponse.json(
       { error: 'Too many partnership applications submitted. Please try again shortly.' },
-      { status: 429 }
+      {
+        status: 429,
+        headers: limit.retryAfterSec ? { 'Retry-After': String(limit.retryAfterSec) } : undefined,
+      }
     )
   }
 
-  let formData: FormData
-  try {
-    formData = await req.formData()
-  } catch {
-    return NextResponse.json({ error: 'Invalid form submission format.' }, { status: 400 })
+  const parsed = await readFormDataSafe(req, MAX_MULTIPART_BYTES)
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: parsed.status })
   }
+  const formData = parsed.formData
 
   const spamError = validateSpamCheck(formData.get('website_url'), formData.get('formStartedAt')?.toString())
   if (spamError) {
@@ -71,11 +82,12 @@ export async function POST(req: NextRequest) {
   const fileValidation = await validateUploadedFiles(rawDocs, {
     maxFiles: MAX_DOCS,
     maxFileSizeBytes: MAX_DOC_BYTES,
+    maxTotalBytes: MAX_TOTAL_DOC_BYTES,
     allowPdf: true,
   })
 
   if (!fileValidation.valid) {
-    return NextResponse.json({ error: fileValidation.error }, { status: fileValidation.valid ? 400 : 400 })
+    return NextResponse.json({ error: fileValidation.error }, { status: 400 })
   }
 
   const html = `
