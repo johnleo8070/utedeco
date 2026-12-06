@@ -157,11 +157,12 @@ export default function AboutPage() {
             </div>
             <div className="lg:col-span-6">
               <ArchitecturalImage
-                src="/assets/aistudio/IMG-20261129-WA0050_ec6d34e2.jpg"
-                alt="Corporate consultation over residential estate architectural master plan"
+                src="/images/editorial/about-hero-desktop.webp"
+                mobileSrc="/images/editorial/about-hero-mobile.webp"
+                alt="Utedeco Global directors and development advisors reviewing site master plans around a sunlit Abuja boardroom table"
                 priority
-                containerClassName="aspect-[16/10] rounded-lg"
-                className="object-cover object-top"
+                containerClassName="aspect-[16/9] rounded-lg"
+                className="object-cover"
               />
             </div>
           </div>

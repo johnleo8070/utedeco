@@ -68,6 +68,7 @@ export function BlogIndex({ articles }: BlogIndexProps) {
                   alt={article.coverImageAlt}
                   isIllustrative={article.coverIsIllustrative}
                   containerClassName="aspect-[16/10]"
+                  className={article.coverObjectTop ? 'object-cover object-top' : 'object-cover'}
                 />
               </Link>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

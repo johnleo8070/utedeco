@@ -162,8 +162,8 @@ export default function InvestmentsPage() {
           </div>
         </section>
 
-        {/* Compound Value & Sustainable Asset Growth Visuals */}
-        <section className="py-16 md:py-20 bg-background border-b border-border">
+        {/* Compound Value & Sustainable Asset Growth Visuals (5 Growth Narratives) */}
+        <section className="py-16 md:py-22 bg-background border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-medium text-primary">Asset Growth &amp; Stewardship</p>
@@ -208,6 +208,62 @@ export default function InvestmentsPage() {
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Like living investments cultivated in fertile ground, well-titled real estate matures through careful planning, infrastructure delivery, and preventive property management rather than short-term speculation.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <article className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
+                <ArchitecturalImage
+                  src="/images/editorial/investment-growth-bars-desktop.webp"
+                  mobileSrc="/images/editorial/investment-growth-bars-mobile.webp"
+                  alt="Ascending brushed-gold and solid architectural glass growth columns rising beside a thriving green plant on honed limestone"
+                  containerClassName="aspect-[16/9]"
+                />
+                <div className="p-6 space-y-2 flex-1">
+                  <p className="text-xs font-medium text-primary">03 · Cumulative Equity Trajectory</p>
+                  <h3 className="font-display text-lg font-semibold text-foreground">
+                    Milestone-Driven Development Value
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Each civil stage—survey clearance, perimeter grading, utilities, and completion—compounds underlying land utility over successive project phases.
+                  </p>
+                </div>
+              </article>
+
+              <article className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
+                <ArchitecturalImage
+                  src="/images/editorial/investment-horizon-compass-desktop.webp"
+                  mobileSrc="/images/editorial/investment-horizon-compass-mobile.webp"
+                  alt="Brushed-gold architectural compass, neatly stacked gold coins, ivory linen folio, and green sapling on sunlit travertine"
+                  containerClassName="aspect-[16/9]"
+                />
+                <div className="p-6 space-y-2 flex-1">
+                  <p className="text-xs font-medium text-primary">04 · Precision Mandate Planning</p>
+                  <h3 className="font-display text-lg font-semibold text-foreground">
+                    Measured Risk Calibration &amp; Preservation
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Independent title screening, realistic cost planning, and currency-conscious horizon structuring anchor capital safety first.
+                  </p>
+                </div>
+              </article>
+
+              <article className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
+                <ArchitecturalImage
+                  src="/images/editorial/vision-community-impact-desktop.webp"
+                  mobileSrc="/images/editorial/vision-community-impact-mobile.webp"
+                  alt="Modern Nigerian residential community with paved roads, shaded walkways, and lush neighborhood landscaping"
+                  containerClassName="aspect-[16/9]"
+                />
+                <div className="p-6 space-y-2 flex-1">
+                  <p className="text-xs font-medium text-primary">05 · Urban Corridor Growth</p>
+                  <h3 className="font-display text-lg font-semibold text-foreground">
+                    Community Infrastructure &amp; Demand
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Growing residential districts with reliable access roads and neighbourhood planning reinforce durable occupancy and resale appeal.
                   </p>
                 </div>
               </article>

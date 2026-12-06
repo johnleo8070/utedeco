@@ -37,10 +37,10 @@ export default function PropertiesPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl space-y-4">
             <p className="text-xs font-medium text-primary">Property Discovery</p>
             <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight">
-              Verified Properties &amp; Acquisition Mandates
+              Property Mandates &amp; Acquisition Briefs
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              Explore available residential, commercial, mixed-use, and land opportunities approved for publication by Utedeco Global.
+              Explore residential, commercial, land, mixed-use, and industrial property opportunities curated by Utedeco Global. Full pricing terms, survey coordinates, and statutory title disclosures are issued directly upon formal enquiry.
             </p>
           </div>
         </section>

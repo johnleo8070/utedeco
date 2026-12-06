@@ -72,8 +72,8 @@ export const SERVICES: ServiceItem[] = [
       'Identifying property investment opportunities and structuring viable investment propositions with a focus on long-term value creation.',
     description:
       'We identify high-potential Nigerian property investment opportunities and structure viable propositions for local, diaspora, and institutional investors based on research, transparency, and professional risk assessment.',
-    image: '/assets/aistudio/IMG-20261129-WA0050_ec6d34e2.jpg',
-    imageAlt: 'Real estate investment consultation over an estate architectural scale model',
+    image: '/images/editorial/investors-hero-desktop.webp',
+    imageAlt: 'Nigerian real estate investment executive reviewing mandate documents beside stone architectural samples, green plant, and stacked gold coins',
     imageClassName: 'object-cover object-top',
     enquiryCategory: 'investment-advisory',
     deliverables: [

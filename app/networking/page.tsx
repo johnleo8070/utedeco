@@ -62,27 +62,58 @@ const ELIGIBLE_MEMBERS = [
 const PARTICIPATION_STEPS = [
   {
     step: '01',
-    title: 'Register & Complete Screening',
+    title: 'Register & Complete Advisor Screening',
     detail:
       'Submit your profile through our network onboarding desk so we confirm your contact details and alignment with ethical representation standards.',
+    src: '/images/editorial/networking-walkthrough-studio-desktop.webp',
+    mobileSrc: '/images/editorial/networking-walkthrough-studio-mobile.webp',
+    alt: 'Young Nigerian real estate advisors collaborating over tablets and onboarding briefs inside a modern studio',
+    objectTop: true,
   },
   {
     step: '02',
     title: 'Access Approved Opportunity Briefs',
     detail:
-      'Receive factual property sheets, site inspection schedules, and verified project summaries approved by management.',
+      'Receive factual property sheets, site inspection windows, and verified project summaries approved by management before outreach.',
+    src: '/images/editorial/investors-hero-desktop.webp',
+    mobileSrc: '/images/editorial/investors-hero-mobile.webp',
+    alt: 'Advisor reviewing verified property dossiers, stone material samples, and portfolio planning notes',
+    objectTop: true,
   },
   {
     step: '03',
-    title: 'Introduce Qualified Clients or Mandates',
+    title: 'Coordinate Guided Physical Site Walkthroughs',
     detail:
-      'Connect prospective buyers, investors, or landowners with our Abuja advisory desk for physical inspections and due diligence.',
+      'Bring prospective buyers, investors, or diaspora representatives to active estates and development corridors alongside our Abuja team.',
+    src: '/assets/aistudio/IMG-20261129-WA0037_c629dcb4.jpg',
+    alt: 'Utedeco site engineers and network advisors inspecting active construction works with stakeholders',
+    objectTop: true,
   },
   {
     step: '04',
-    title: 'Track Milestones Through Closing',
+    title: 'Support Legal & Survey Verification',
     detail:
-      'Stay updated as independent legal verification, documentation, and formal transaction settlement conclude.',
+      'Every prospect introduced through the network is guided to independent title review and boundary verification prior to commitment.',
+    src: '/assets/aistudio/IMG-20261129-WA0006_0b39c4f9.jpg',
+    alt: 'Technical land surveying and perimeter boundary check on site',
+    objectTop: true,
+  },
+  {
+    step: '05',
+    title: 'Plot Allocation & Document Execution',
+    detail:
+      'Track milestone progress transparently as formal buyer agreements and plot allocation documents are issued in Abuja.',
+    src: '/assets/aistudio/IMG-20261129-WA0053_749d6ee1.jpg',
+    alt: 'Formal property plot allocation documentation handover on a residential estate site',
+    objectTop: true,
+  },
+  {
+    step: '06',
+    title: 'Completed Handover & Commission Settlement',
+    detail:
+      'Once transactions settle and documentation concludes, agreed commission terms are fulfilled cleanly with ongoing relationship support.',
+    src: '/assets/aistudio/IMG-20261129-WA0014_ac599d08.jpg',
+    alt: 'Completed modern residential property with paved courtyard prepared for homeowner handover',
   },
 ]
 
@@ -226,31 +257,40 @@ export default function NetworkingPage() {
           </div>
         </section>
 
-        {/* 3. How Members Participate */}
+        {/* 3. How Members Participate — 6-Image Walkthrough */}
         <section id="how-it-works" className="py-16 md:py-22 bg-card border-b border-border scroll-mt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-medium text-primary">03 · Participation Pathway</p>
+              <p className="text-xs font-medium text-primary">03 · Step-by-Step Visual Walkthrough</p>
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
-                How Members Participate
+                How the Utedeco Business Network Works
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Participation follows a clear, accountable sequence from initial registration through client handover.
+                Follow the six practical stages from member onboarding through verified site inspection, buyer due diligence, and transaction settlement.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {PARTICIPATION_STEPS.map((item) => (
-                <div
+                <article
                   key={item.step}
-                  className="bg-background border border-border rounded-lg p-6 space-y-3"
+                  className="bg-background border border-border rounded-lg overflow-hidden flex flex-col"
                 >
-                  <p className="font-mono text-xs font-semibold text-primary tabular-nums">
-                    {item.step}
-                  </p>
-                  <h3 className="font-display text-lg font-semibold text-foreground">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.detail}</p>
-                </div>
+                  <ArchitecturalImage
+                    src={item.src}
+                    mobileSrc={item.mobileSrc}
+                    alt={item.alt}
+                    containerClassName="aspect-[16/10]"
+                    className={item.objectTop ? 'object-cover object-top' : 'object-cover'}
+                  />
+                  <div className="p-6 space-y-2.5 flex-1">
+                    <p className="font-mono text-xs font-semibold text-primary tabular-nums">
+                      Step {item.step}
+                    </p>
+                    <h3 className="font-display text-lg font-semibold text-foreground">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.detail}</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>

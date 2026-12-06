@@ -111,6 +111,7 @@ export default async function BlogArticlePage({
             src={article.coverImage}
             alt={article.coverImageAlt}
             containerClassName="aspect-[21/9] max-h-[440px] rounded-lg"
+            className={article.coverObjectTop ? 'object-cover object-top' : 'object-cover'}
             priority
           />
 
