@@ -61,6 +61,7 @@ export const SITE_CONFIG = {
     { label: 'Properties', href: '/properties' },
     { label: 'Investors', href: '/investments' },
     { label: 'Partnerships', href: '/partnerships' },
+    { label: 'Networking', href: '/networking' },
     { label: 'Insights', href: '/blog' },
   ] as NavItem[],
   enquiryCategories: [

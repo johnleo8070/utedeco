@@ -129,6 +129,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/networking" className="hover:text-secondary transition-colors">
+                  Business Network
+                </Link>
+              </li>
+              <li>
                 <Link href="/list-your-property" className="hover:text-secondary transition-colors">
                   List Your Property
                 </Link>

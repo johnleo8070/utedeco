@@ -37,6 +37,7 @@ export async function GET() {
 - Projects Portfolio: ${SITE_CONFIG.url}/projects
 - List Your Property: ${SITE_CONFIG.url}/list-your-property
 - Strategic Partnerships: ${SITE_CONFIG.url}/partnerships
+- Utedeco Business Network: ${SITE_CONFIG.url}/networking
 - Insights / Blog: ${SITE_CONFIG.url}/blog
 - Contact: ${SITE_CONFIG.url}/contact
 

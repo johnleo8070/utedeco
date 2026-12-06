@@ -83,14 +83,17 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 space-y-2.5">
                 <ArchitecturalImage
-                  src="/assets/aistudio/IMG-20261129-WA0022_747d60ca.jpg"
-                  alt="Completed contemporary white detached residence with glass balcony and landscaped frontage"
+                  src="/images/editorial/hero-utedeco-vision-desktop.webp"
+                  mobileSrc="/images/editorial/hero-utedeco-vision-mobile.webp"
+                  alt="Architectural vision of contemporary residential and commercial African urban development with landscaped promenades and distant Abuja skyline"
                   priority
-                  containerClassName="h-full min-h-[320px] sm:min-h-[400px] lg:min-h-[480px] rounded-lg"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  containerClassName="h-full min-h-[300px] sm:min-h-[380px] lg:min-h-[460px] rounded-lg"
                 />
+                <p className="text-xs text-muted-foreground">
+                  Architectural vision reflecting Utedeco Global&apos;s international development standard.
+                </p>
               </div>
             </div>
           </div>
@@ -515,6 +518,44 @@ export default function HomePage() {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9B. Vision, Community Impact & Business Network */}
+        <section className="py-16 md:py-22 bg-background border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6">
+              <ArchitecturalImage
+                src="/images/editorial/vision-community-impact-desktop.webp"
+                mobileSrc="/images/editorial/vision-community-impact-mobile.webp"
+                alt="Well-planned contemporary Nigerian residential community with paved roads, green parks, family homes, and pedestrian walkways"
+                containerClassName="aspect-[16/9] rounded-lg"
+              />
+            </div>
+            <div className="lg:col-span-6 space-y-5">
+              <p className="text-xs font-medium text-primary">Long-Term Vision &amp; Community Impact</p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                Developments Designed Around Enduring Nigerian Communities
+              </h2>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                Responsible property development extends beyond individual structures to orderly internal roads, green spaces, neighbourhood liveability, and pathways for everyday professionals to participate in industry growth through the Utedeco Business Network.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                <Link
+                  href="/networking"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors"
+                >
+                  Explore Business Network
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/about"
+                  className="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-md border border-border bg-card text-sm font-medium text-foreground hover:border-primary transition-colors"
+                >
+                  Read Our Corporate Profile
+                </Link>
+              </div>
             </div>
           </div>
         </section>

@@ -56,10 +56,10 @@ export default function AffiliateContent() {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <Link
-                  href="/partnerships"
+                  href="/networking"
                   className="min-h-[46px] inline-flex items-center px-5 py-3 rounded-md border border-border bg-background text-sm font-medium text-foreground hover:border-primary transition-colors"
                 >
-                  Explore Strategic Partnerships
+                  Explore Business Network &amp; App
                 </Link>
               </div>
             </div>

@@ -151,17 +151,71 @@ export default function InvestmentsPage() {
 
             <div className="lg:col-span-6">
               <ArchitecturalImage
-                src="/assets/aistudio/IMG-20261129-WA0050_ec6d34e2.jpg"
-                alt="Architectural master-plan consultation for real estate development investors"
+                src="/images/editorial/investors-hero-desktop.webp"
+                mobileSrc="/images/editorial/investors-hero-mobile.webp"
+                alt="Nigerian real estate investment executive reviewing mandate documents beside stone architectural samples, a thriving green plant, and ascending brushed-gold coin stacks"
                 priority
-                containerClassName="aspect-[16/10] rounded-lg"
+                containerClassName="aspect-[16/10] md:aspect-[16/9] rounded-lg"
                 className="object-cover object-top"
               />
             </div>
           </div>
         </section>
 
-        <section className="py-16 md:py-22 bg-background border-b border-border">
+        {/* Compound Value & Sustainable Asset Growth Visuals */}
+        <section className="py-16 md:py-20 bg-background border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-medium text-primary">Asset Growth &amp; Stewardship</p>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight">
+                Structured Real Estate Value Built Over Time
+              </h2>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                Sustainable property wealth follows steady accumulation, sound land verification, and patient stewardship—turning disciplined asset allocation into resilient long-term equity.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <article className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
+                <ArchitecturalImage
+                  src="/images/editorial/investment-coins-growth-desktop.webp"
+                  mobileSrc="/images/editorial/investment-coins-growth-mobile.webp"
+                  alt="Ascending staircase progression of brushed-gold coins with young green plant shoots growing progressively taller beside each column on warm stone"
+                  containerClassName="aspect-[16/9]"
+                />
+                <div className="p-6 md:p-7 space-y-2.5 flex-1">
+                  <p className="text-xs font-medium text-primary">01 · Phased Value Accumulation</p>
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    Disciplined Capital Positioning &amp; Tangible Appreciation
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Whether entering through serviced estate plots, direct residential acquisitions, or joint-venture construction stages, structured asset selection aligns capital entry with progressive site development milestones.
+                  </p>
+                </div>
+              </article>
+
+              <article className="bg-card border border-border rounded-lg overflow-hidden flex flex-col">
+                <ArchitecturalImage
+                  src="/images/editorial/investment-plant-growth-desktop.webp"
+                  mobileSrc="/images/editorial/investment-plant-growth-mobile.webp"
+                  alt="Three progressive growth stages of green plants from a tender sprout to a thriving leafy plant in charcoal and brushed-gold planters on sunlit stone"
+                  containerClassName="aspect-[16/9]"
+                />
+                <div className="p-6 md:p-7 space-y-2.5 flex-1">
+                  <p className="text-xs font-medium text-primary">02 · Sustainable Multi-Year Stewardship</p>
+                  <h3 className="font-display text-xl font-semibold text-foreground">
+                    Nurturing Assets From Acquisition to Mature Yields
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Like living investments cultivated in fertile ground, well-titled real estate matures through careful planning, infrastructure delivery, and preventive property management rather than short-term speculation.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-22 bg-card/50 border-b border-border">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-medium text-primary">Participation Frameworks</p>

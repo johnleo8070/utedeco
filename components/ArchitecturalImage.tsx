@@ -6,6 +6,7 @@ import { Building2 } from 'lucide-react'
 
 interface ArchitecturalImageProps {
   src?: string
+  mobileSrc?: string
   alt: string
   width?: number
   height?: number
@@ -23,9 +24,10 @@ interface ArchitecturalImageProps {
 
 export function ArchitecturalImage({
   src,
+  mobileSrc,
   alt,
-  width = 1200,
-  height = 800,
+  width = 1376,
+  height = 774,
   fill = true,
   sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
   priority = false,
@@ -54,6 +56,23 @@ export function ArchitecturalImage({
             {placeholderSubtitle}
           </p>
         </div>
+      ) : mobileSrc ? (
+        <picture className="block w-full h-full">
+          <source media="(max-width: 767px)" srcSet={mobileSrc} type="image/webp" />
+          <source media="(min-width: 768px)" srcSet={src} type="image/webp" />
+          <img
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'sync' : 'async'}
+            fetchPriority={priority ? 'high' : undefined}
+            referrerPolicy="no-referrer"
+            onError={() => setHasError(true)}
+            className={`w-full h-full ${className}`}
+          />
+        </picture>
       ) : fill ? (
         <Image
           src={src}

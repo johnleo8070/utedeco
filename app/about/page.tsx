@@ -368,6 +368,37 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <section className="py-16 md:py-20 bg-card border-b border-border">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6">
+              <ArchitecturalImage
+                src="/images/editorial/vision-community-impact-desktop.webp"
+                mobileSrc="/images/editorial/vision-community-impact-mobile.webp"
+                alt="Thoughtfully planned Nigerian residential estate vision featuring paved roads, family homes, parks, and walkable green spaces"
+                containerClassName="aspect-[16/9] rounded-lg"
+              />
+            </div>
+            <div className="lg:col-span-6 space-y-4">
+              <p className="text-xs font-medium text-primary">Community Impact &amp; Ecosystem</p>
+              <h2 className="font-display text-3xl font-bold text-foreground tracking-tight">
+                Transforming Living Standards and Creating Shared Opportunity
+              </h2>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                From well-planned neighbourhoods with orderly roads and green public spaces to our expanding Utedeco Business Network, every initiative is oriented toward durable economic participation and community transformation across Nigeria.
+              </p>
+              <div className="pt-1">
+                <Link
+                  href="/networking"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                >
+                  Discover the Utedeco Business Network
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="py-16 md:py-20 bg-primary text-primary-foreground">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
             <p className="text-xs font-medium text-secondary">Our Commitment</p>

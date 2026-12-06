@@ -54,7 +54,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-5"
+          className="hidden xl:flex items-center gap-4 2xl:gap-5"
         >
           {SITE_CONFIG.navItems.map((item) => {
             const active = isActive(item.href)
